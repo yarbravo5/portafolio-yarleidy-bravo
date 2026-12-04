@@ -7,3 +7,12 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Cloudflare credentials and account-specific local deployment files
+.dev.vars
+.dev.vars.*
+/cloudflare/wrangler.local.jsonc
+
+# Archivos de despliegue y CV privado: nunca subir a GitHub.
+/.openai/
+/private-cv/

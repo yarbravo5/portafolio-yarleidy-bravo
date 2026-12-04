@@ -1,6 +1,6 @@
 # Publicación pública sin marca de la plataforma original
 
-La opción propuesta es **Cloudflare Workers Free con un subdominio `workers.dev`**, un enlace web con HTTPS que no depende de una computadora encendida. El nombre definitivo depende de la cuenta y disponibilidad. Es un subdominio gratuito, no una compra de un dominio propio ni una promesa de disponibilidad permanente. Consulta [precios y límites](https://developers.cloudflare.com/workers/platform/pricing/) y [subdominios](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/).
+La opción propuesta es **Cloudflare Workers Free con un subdominio `workers.dev`**, un enlace web con HTTPS que no depende de una computadora encendida. El nombre definitivo depende de la cuenta y disponibilidad. Véase [la configuración portable y el inicio privado sin permisos del repositorio](../cloudflare/README.md). Es un subdominio gratuito, no una compra de un dominio propio ni una promesa de disponibilidad permanente. Consulta [precios y límites](https://developers.cloudflare.com/workers/platform/pricing/) y [subdominios](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/).
 
 ## Antes de migrar
 

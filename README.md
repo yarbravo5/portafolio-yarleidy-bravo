@@ -28,7 +28,7 @@ npm run build
 
 Abre la dirección que muestra Vite. La vista local de Vite no crea una base alojada ni otorga permisos de propietaria. Se puede revisar la interfaz pública sin una cuenta. Para probar cambios privados en local, usa los datos ficticios de las pruebas y una configuración separada: no copies datos, credenciales ni sesión de producción.
 
-El build separa los recursos del navegador (`dist/client`) del Worker (`dist/server`). Si GitHub distribuye una copia sin recursos binarios, restaura los recursos desde el ZIP autorizado antes de evaluar fidelidad visual; no descargues ni subas archivos privados para completar el build.
+El build separa los recursos del navegador (`dist/client`) del Worker (`dist/server`). Esta copia incluye los recursos visuales versionados. No descargues ni subas archivos privados para ejecutar el proyecto localmente.
 
 ## Organización
 
@@ -58,4 +58,4 @@ GitHub versiona el código, los recursos redistribuibles y los documentos técni
 
 ## Historial de esta copia
 
-Este repositorio conserva sus commits de integración. Las versiones originales previas están en un respaldo privado no publicado; no se añadieron a `main`. El PDF original y los datos privados del alojamiento no forman parte de esta copia.
+Este repositorio conserva sus commits de integración. Las versiones originales previas quedan en un respaldo privado no publicado; no se agregaron a `main`. El CV original y los archivos privados del alojamiento no forman parte de este repositorio.
