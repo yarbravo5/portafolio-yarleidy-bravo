@@ -209,15 +209,120 @@ async function currentCv(env,assets){
  const source=assets.privateCvProfile||assets.publicCvProfile
  return source?{revision:null,profile:JSON.parse(new TextDecoder().decode(assetBytes(source)))}:null
 }
-function presentCv(record,owner,assets){
+const cvFileKey='vista-rapida/hoja-de-vida.pdf'
+const maxCvPdf=8*1024*1024
+const flag=value=>value===true||value==='true'
+const cvD1Prefix='cv-pdf:'
+const cvD1Meta=cvD1Prefix+'meta'
+function cvStorage(env){
+ if(env.CV_FILES)return env.CV_FILES
+ if(!env.DB||env.CV_D1_FILES==='false'||env.CV_D1_FILES===false)return null
+ // D1 fallback: small chunks avoid the per-value limit. Only used when R2 isn't available.
+ return {
+  async head(){
+   const meta=await env.DB.prepare('SELECT payload FROM portfolio_projects WHERE id=?').bind(cvD1Meta).first()
+   return meta?{customMetadata:JSON.parse(meta.payload)}:null
+  },
+  async get(){
+   const {results}=await env.DB.prepare("SELECT id,payload FROM portfolio_projects WHERE id LIKE 'cv-pdf:%' ORDER BY id").all()
+   const meta=results.find(row=>row.id===cvD1Meta)
+   if(!meta)return null
+   const customMetadata=JSON.parse(meta.payload)
+   const chunks=results.filter(row=>row.id!==cvD1Meta)
+   if(chunks.length!==customMetadata.count)return null
+   const body=new ReadableStream({start(controller){
+    for(const chunk of chunks)controller.enqueue(assetBytes([null,chunk.payload]))
+    controller.close()
+   }})
+   return {body,customMetadata}
+  },
+  async put(_key,bytes,{customMetadata}){
+   const chunkSize=384*1024,count=Math.ceil(bytes.length/chunkSize)
+   const timestamp=Date.now()
+   const insert=env.DB.prepare('INSERT INTO portfolio_projects (id,payload,created_at) VALUES (?,?,?)')
+   const statements=[env.DB.prepare("DELETE FROM portfolio_projects WHERE id LIKE 'cv-pdf:%'"),
+    insert.bind(cvD1Meta,JSON.stringify({...customMetadata,count}),timestamp)]
+   for(let i=0;i<count;i++){
+    const chunk=bytes.subarray(i*chunkSize,(i+1)*chunkSize)
+    let binary=''
+    for(let k=0;k<chunk.length;k+=8192)binary+=String.fromCharCode(...chunk.subarray(k,k+8192))
+    statements.push(insert.bind(cvD1Prefix+String(i).padStart(3,'0'),btoa(binary),timestamp))
+   }
+   await env.DB.batch(statements)
+  },
+ }
+}
+async function cvMetadata(env,storage=cvStorage(env)){return storage?await storage.head(cvFileKey):null}
+function cvPdfInfo(file,owner,env,assets){
+ const inStorage=Boolean(file)
+ const visibility=inStorage?(file.customMetadata?.visibility==='public'?'public':'private'):(flag(env.CV_PUBLIC)&&assets.privateCvPdf?'public':'private')
+ const available=Boolean(file||assets.privateCvPdf)
+ return {pdfAvailable:available&&(owner||(flag(env.CV_PUBLIC)&&visibility==='public')),
+  ...(owner&&available?{pdfVisibility:visibility}:{})}
+}
+async function presentCv(record,owner,env,assets){
  const {phone,email,...safe}=record.profile
- return {profile:owner?record.profile:safe,canEdit:owner,revision:owner?record.revision:null,pdfAvailable:owner&&Boolean(assets.privateCvPdf)}
+ let pdf
+ try{pdf=cvPdfInfo(await cvMetadata(env),owner,env,assets)}
+ catch{pdf={pdfAvailable:false}}
+ return {profile:owner?record.profile:safe,canEdit:owner,revision:owner?record.revision:null,...pdf}
+}
+const pdfHeaders={'Content-Type':'application/pdf','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex',
+ 'Content-Disposition':'attachment; filename="CV_Yarleidy_Bravo.pdf"'}
+function validCvPdf(chunks,size){
+ const bytes=new Uint8Array(size)
+ let offset=0
+ for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
+ const decoder=new TextDecoder()
+ const header=decoder.decode(bytes.subarray(0,8))
+ const end=decoder.decode(bytes.subarray(Math.max(0,size-1024)))
+ return /^%PDF-[12]\.\d/.test(header)&&/%%EOF[\t\r\n\f ]*$/.test(end)?bytes:null
+}
+async function updateCvPdf(req,url,env){
+ if(!originAllowed(req,url,env))return json({error:'Solo la propietaria puede reemplazar el PDF.'},403)
+ if(!/^application\/pdf(?:\s*;|$)/i.test(req.headers.get('content-type')||''))return json({error:'Sube un PDF válido.'},415)
+ const storage=cvStorage(env)
+ if(!storage)return json({error:'El almacenamiento de archivos no está disponible.'},503)
+ const visibility=req.headers.get('x-cv-visibility')
+ if(!['private','public'].includes(visibility))return json({error:'Elige quién puede descargar el PDF.'},400)
+ if(Number(req.headers.get('content-length'))>maxCvPdf)return json({error:'El máximo es de 8 MB.'},413)
+ try{
+  const reader=req.body?.getReader();if(!reader)return json({error:'El archivo está vacío.'},400)
+  const chunks=[];let size=0
+  while(true){
+   const {value,done}=await reader.read();if(done)break
+   if((size+=value.byteLength)>maxCvPdf){await reader.cancel();return json({error:'El máximo es de 8 MB.'},413)}
+   chunks.push(value)
+  }
+  const bytes=validCvPdf(chunks,size)
+  if(!bytes)return json({error:'El archivo no parece un PDF válido.'},400)
+  await storage.put(cvFileKey,bytes,{httpMetadata:{contentType:'application/pdf'},customMetadata:{visibility}})
+  return json({pdfAvailable:true,pdfVisibility:visibility})
+ }catch{return json({error:'No se pudo guardar el PDF. El archivo anterior no se reemplazó.'},503)}
+}
+async function cvPdf(req,url,env,assets){
+ if(req.method==='PUT')return updateCvPdf(req,url,env)
+ if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD, PUT'}})
+ const owner=allowed(req,env)
+ if(!owner&&!flag(env.CV_PUBLIC))return json({error:'Acceso exclusivo de la propietaria.'},403)
+ try{
+  const storage=cvStorage(env),file=await cvMetadata(env,storage), info=cvPdfInfo(file,owner,env,assets)
+  if(!info.pdfAvailable)return new Response(null,{status:404})
+  if(req.method==='HEAD')return new Response(null,{headers:pdfHeaders})
+  if(file){
+   // Verify the metadata of the exact object fetched, in case the owner replaced it concurrently.
+   const object=await storage.get(cvFileKey)
+   if(!object||!cvPdfInfo(object,owner,env,{}).pdfAvailable){await object?.body?.cancel();return new Response(null,{status:404})}
+   return new Response(object.body,{headers:pdfHeaders})
+  }
+  return new Response(assetBytes(assets.privateCvPdf),{headers:pdfHeaders})
+ }catch{return json({error:'No se pudo leer el PDF.'},503)}
 }
 async function manageCv(req,url,env,assets){
  if(req.method==='GET'){
   try{
    const current=await currentCv(env,assets)
-   return current?json(presentCv(current,allowed(req,env),assets)):json({error:'Perfil no disponible.'},404)
+   return current?json(await presentCv(current,allowed(req,env),env,assets)):json({error:'Perfil no disponible.'},404)
   }catch{return json({error:'No se pudo leer la Vista rápida.'},503)}
  }
  if(req.method!=='PUT')return json({error:'Método no permitido.'},405)
@@ -245,23 +350,14 @@ async function manageCv(req,url,env,assets){
    await env.DB.prepare("UPDATE portfolio_projects SET payload=? WHERE id=? AND json_extract(payload,'$.revision')=?")
     .bind(encoded,cvKey,value.revision).run()
   if(!result.meta?.changes)return json({error:'El perfil cambió en otra pestaña. Copia los cambios que quieras conservar y vuelve a abrir el editor.'},409)
-  return json(presentCv(newRecord,true,assets))
+  return json(await presentCv(newRecord,true,env,assets))
  }catch{return json({error:'No se pudo guardar la Vista rápida.'},503)}
 }
 
 export async function handle(req,env,assets={}){
  const url=new URL(req.url)
  if(url.pathname==='/api/vista-rapida/datos')return manageCv(req,url,env,assets)
- if(url.pathname==='/api/vista-rapida/hoja-de-vida.pdf'){
-  if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
-  if(!allowed(req,env))return json({error:'Acceso exclusivo de la propietaria.'},403)
-  const item=assets.privateCvPdf
-  if(!Array.isArray(item))return new Response(null,{status:404})
-  return new Response(req.method==='HEAD'?null:assetBytes(item),{headers:{
-   'Content-Type':item[0],'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex',
-   'Content-Disposition':'attachment; filename="CV_Yarleidy_Bravo.pdf"'
-  }})
- }
+ if(url.pathname==='/api/vista-rapida/hoja-de-vida.pdf')return cvPdf(req,url,env,assets)
  if(url.pathname==='/api/history')return listHistory(req,env)
  const undo=url.pathname.match(/^\/api\/history\/([^/]+)\/undo$/)
  if(undo)return undoHistory(req,url,env,undo[1])
@@ -275,7 +371,7 @@ export async function handle(req,env,assets={}){
   if(req.method!=='GET')return createRecord(req,url,env,'proyectos')
   const canEdit=allowed(req,env)
   try{
-   const {results}=await env.DB.prepare("SELECT payload FROM portfolio_projects WHERE substr(id,1,8)!='history-' AND id!='cv-profile-v1' ORDER BY created_at DESC,id").all()
+   const {results}=await env.DB.prepare("SELECT payload FROM portfolio_projects WHERE substr(id,1,8)!='history-' AND id!='cv-profile-v1' AND id NOT LIKE 'cv-pdf:%' ORDER BY created_at DESC,id").all()
    const projects=[],entries=emptyEntries()
    for(const row of results){
     const item=JSON.parse(row.payload)

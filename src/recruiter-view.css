@@ -163,3 +163,6 @@
 .cv-editor footer{justify-content:end;padding-top:.5rem;border-top:1px dashed #a79e84;margin-top:.6rem}
 .cv-editor button:disabled{cursor:default;opacity:.55}
 @media(max-width:460px){.cv-editor-grid{grid-template-columns:1fr}}
+.cv-pdf-upload{max-width:610px}
+.cv-pdf-upload .cv-pdf-publish{display:flex;align-items:center;gap:.58rem;margin:.75rem 0 .35rem}
+.cv-pdf-publish input[type=checkbox]{width:1.18rem;height:1.18rem;flex:none;accent-color:#735b17;margin:0}

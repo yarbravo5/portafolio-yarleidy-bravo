@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {profile} from './data.js'
 import QuickCvEditor from './QuickCvEditor.jsx'
+import QuickCvPdfUpload from './QuickCvPdfUpload.jsx'
 import './recruiter-view.css'
 
 const featuredIds=['gps','tracker','avances']
@@ -59,7 +60,7 @@ export default function RecruiterView({projects=[],extraExperience=[],onBack}){
  const extras=extraExperience.map(job=>({company:job.company,role:job.role,date:job.period,items:[job.note]}))
  return <main className="recruiter-view" aria-labelledby="cv-title">
   <div className="cv-shell">
-   <div className="cv-toolbar">{record?.canEdit&&<QuickCvEditor record={record} onSaved={setRecord}/>}<button type="button" className="cv-return" onClick={onBack}>Volver al casillero</button></div>
+   <div className="cv-toolbar">{record?.canEdit&&<><QuickCvEditor record={record} onSaved={setRecord}/><QuickCvPdfUpload record={record} onChanged={result=>setRecord(previous=>({...previous,...result}))}/></>}<button type="button" className="cv-return" onClick={onBack}>Volver al casillero</button></div>
    <header className="cv-masthead">
     <h1 id="cv-title" tabIndex={-1} ref={title}><em>Hoja</em> de vida</h1>
     <span>Vista rápida · Portafolio</span>

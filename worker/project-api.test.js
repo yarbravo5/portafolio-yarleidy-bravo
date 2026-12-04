@@ -279,3 +279,53 @@ sqlTest('Vista rápida permite altas, ediciones y bajas únicamente por la propi
  assert.deepEqual(publicEntries.projects,[])
  assert.equal(db.prepare("SELECT COUNT(*) n FROM portfolio_projects WHERE id='cv-profile-v1'").get().n,1)
 })
+test('reemplazo de CV: permisos, formato, copia binaria intacta y consentimiento de publicación',async()=>{
+ const sample='%PDF-1.7\nobj original\n%%EOF\n'
+ const next='%PDF-1.7\nobj actualizado\n%%EOF\n'
+ const visible='%PDF-2.0\nobj publicado\n%%EOF\n'
+ const pdf=new URL('/api/vista-rapida/hoja-de-vida.pdf',root)
+ const assets={privateCvPdf:['application/pdf',btoa(sample)],publicCvProfile:['application/json',btoa('{"name":"Ejemplo"}')]}
+ let stored=null
+ const env={PROJECT_OWNER_EMAIL:'owner@example.com',CV_FILES:{
+  async head(){return stored?{customMetadata:stored.meta}:null},
+  async put(key,bytes,options){assert.equal(key,'vista-rapida/hoja-de-vida.pdf');stored={bytes:new Uint8Array(bytes),meta:options.customMetadata}},
+  async get(){return stored?{body:new Response(stored.bytes).body,customMetadata:stored.meta}:null},
+ }}
+ const upload=(body,visibility,headers=owner)=>new Request(pdf,{method:'PUT',headers:{Origin:root,'Content-Type':'application/pdf','X-CV-Visibility':visibility,...headers},body})
+ const get=(headers={})=>new Request(pdf,{headers})
+ assert.equal((await handle(upload(next,'public',{}),env,assets)).status,403)
+ assert.equal((await handle(upload(next,'public',{...owner,Origin:'https://other.example'}),env,assets)).status,403)
+ assert.equal((await handle(upload(next,'public',{...owner,'Content-Type':'text/html'}),env,assets)).status,415)
+ assert.equal((await handle(upload(next,'public',{...owner,'Content-Length':String(9*1024*1024)}),env,assets)).status,413)
+ assert.equal((await handle(upload('not a pdf','public'),env,assets)).status,400)
+ assert.equal(stored,null)
+ const protectedOriginal=await handle(get(owner),env,assets)
+ assert.equal(await protectedOriginal.text(),sample)
+ assert.equal((await handle(get(),env,assets)).status,403)
+ const replaced=await handle(upload(next,'private'),env,assets)
+ assert.deepEqual(await replaced.json(),{pdfAvailable:true,pdfVisibility:'private'})
+ assert.equal(await (await handle(get(owner),env,assets)).text(),next)
+ const publicEnv={...env,CV_PUBLIC:'true'}
+ assert.equal((await handle(get(),publicEnv,assets)).status,404)
+ const result=await handle(upload(visible,'public'),env,assets)
+ assert.equal(result.status,200)
+ assert.equal((await handle(get(),env,assets)).status,403)
+ assert.equal(await (await handle(get(),publicEnv,assets)).text(),visible)
+ const profile=await (await handle(new Request(root+'/api/vista-rapida/datos'),publicEnv,assets)).json()
+ assert.equal(profile.pdfAvailable,true)
+ assert.equal(profile.canEdit,false)
+ assert.equal(profile.pdfVisibility,undefined)
+})
+sqlTest('la alternativa D1 guarda un PDF fragmentado sin incorporarlo al listado de fichas',async()=>{
+ const {env,db}=fixture()
+ env.CV_D1_FILES='true';env.CV_PUBLIC='true'
+ const pdf=root+'/api/vista-rapida/hoja-de-vida.pdf'
+ const upload=text=>new Request(pdf,{method:'PUT',headers:{...owner,Origin:root,'Content-Type':'application/pdf','X-CV-Visibility':'public'},body:text})
+ const text='%PDF-1.4\n'+('ab\x00'.repeat(180000))+'\n%%EOF\n'
+ assert.equal((await handle(upload(text),env)).status,200)
+ assert.ok(db.prepare("SELECT COUNT(*) n FROM portfolio_projects WHERE id LIKE 'cv-pdf:%'").get().n>2)
+ assert.deepEqual(await (await handle(make('GET'),env)).json(),{canEdit:false,projects:[],entries:{experiencia:[],estudios:[],tecnologias:[],areas:[]}})
+ assert.equal(await (await handle(new Request(pdf),env)).text(),text)
+ assert.equal((await handle(upload('%PDF-1.5\nnuevo\n%%EOF\n'),env)).status,200)
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM portfolio_projects WHERE id LIKE 'cv-pdf:%'").get().n,2)
+})

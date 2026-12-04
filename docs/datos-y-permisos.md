@@ -28,3 +28,8 @@ En Sites se puede usar la identidad que inyecta y verifica la plataforma. **Al m
 2. Verificar el respaldo en una base separada y comprobar que el despliegue privado sigue pudiendo editar.
 3. Si el código falla, revertir al commit o despliegue anterior; los datos no se revierten solos. Para una ficha, recuperar desde el historial cuando esa función esté disponible o aplicar una corrección de contenido.
 4. Ante un archivo o credencial que se hubiera subido por error, revocar o rotar primero cuando corresponda. Borrarlo en el último commit no lo elimina del historial de Git.
+
+
+## PDF descargable
+
+El botón **Reemplazar PDF** solo se muestra a la propietaria. El servidor verifica de nuevo su identidad y el origen de la petición; valida que el archivo tenga encabezado y fin de PDF, con un máximo de 8 MB. Un archivo inválido no reemplaza el anterior. Se conserva el PDF exacto, sin regenerarlo ni modificar el texto web. La configuración actual guarda el PDF en D1 como fragmentos, con metadatos de acceso. R2 puede configurarse como almacenamiento alternativo privado. En ambos casos, la descarga pasa por el Worker. Para que visitantes descarguen un PDF, la publicación del alojamiento y la preferencia de visibilidad del archivo deben permitirlo. El PDF privado, la configuración del alojamiento y las credenciales no forman parte de GitHub.

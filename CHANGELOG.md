@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Iteración 72
+
+- Reemplazo del PDF desde Vista rápida, con validación y permiso exclusivo de propietaria.
+- El PDF se guarda de forma fragmentada en D1 junto con el texto editable, las fichas y las revisiones. R2 es una opción de despliegue. Se distingue entre descarga privada y descarga de visitantes.
+- La documentación describe el backend, los controles de acceso y la preparación para alojamiento externo.
+
 ## Iteración 71
 
 - Editor de Vista rápida exclusivo de la propietaria: perfil, experiencia, estudios, certificaciones y habilidades; los cambios guardados sobreviven a la recarga.
