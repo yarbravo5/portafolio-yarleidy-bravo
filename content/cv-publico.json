@@ -1,0 +1,132 @@
+{
+  "name": "Yarleidy Johana",
+  "surname": "Bravo Argote",
+  "headline": "Ingeniería de Sistemas | Desarrollo Web | Datos | Soluciones TI",
+  "city": "Bogotá D.C.",
+  "intro": [
+    "Profesional de tecnología con formación en Ingeniería de Sistemas y experiencia laboral en entornos tecnológicos y empresariales, participando en proyectos de desarrollo de soluciones web, gestión y análisis de datos, procesos TI y soporte. Experiencia en análisis de requerimientos, identificación de necesidades y resolución de problemas mediante la construcción y mantenimiento de soluciones, implementación de lógica de negocio, automatización de procesos y gestión, transformación y validación de información.",
+    "También he participado en procesos de reporting y atención de requerimientos técnicos, trabajando de manera colaborativa y adaptándome a diferentes entornos y proyectos. Me caracterizo por mi pensamiento analítico, capacidad de aprendizaje y adaptación, con disposición para asumir nuevos retos, aportar en diferentes áreas de tecnología y contribuir a la solución de necesidades dentro de entornos empresariales."
+  ],
+  "jobs": [
+    {
+      "company": "Clínica Colsanitas - Gerencia de Gestión de la Información",
+      "role": "Practicante de arquitectura y modelamiento de datos",
+      "date": "Octubre 2025 – Marzo 2026",
+      "city": "Bogotá D.C.",
+      "items": [
+        "Desarrollé una aplicación web llamada “Gestión de Proyectos” para centralizar la creación, organización y seguimiento de proyectos, subproyectos y actividades. Implementé funcionalidades dinámicas, filtros, validaciones y gestión de tareas utilizando Google Apps Script, React, HTML5 y CSS3, con integración a Google Sheets para estructurar y gestionar la información y Power BI para el seguimiento de indicadores. La solución facilitó al equipo la organización de proyectos, el seguimiento de responsables y estados, y la consulta de avances en un solo entorno, mejorando la trazabilidad de la información.",
+        "Desarrolle y ajuste la lógica de negocio para la web de “Gestor de Auditoría” conectando la aplicación con BigQuery para consultar modelos de tarifas y determinar automáticamente valores según fechas de atención y rangos configurados, incluyendo validaciones para escenarios con múltiples rangos aplicables.",
+        "Participé en el proyecto “Listas de Referencia”, construyendo y optimizando consultas en BigQuery mediante sentencias MERGE para actualizar estados y fechas y transformaciones PIVOT para reorganizar relaciones jerárquicas entre sucursales y entidades. Estructuré fuentes y relaciones para soportar el modelo final, aplicando criterios de modelamiento, normalización y calidad de datos, con apoyo de Google Cloud Storage y Google Sheets, facilitando la consulta y análisis de información jerárquica, facilitando al equipo la consulta, organización y análisis de información jerárquica de forma más estructurada.",
+        "Apoyé la reingeniería de los procesos de información de cirugía y urgencias, realizando levantamiento AS IS, definición TO BE, identificación de fuentes y oportunidades de mejora. Trabajé con CSV, Excel y archivos externos, realizando limpieza, normalización y validación de datos, incluyendo reglas de negocio implementadas en Python, antes de su procesamiento en BigQuery. También realice la estructuración de información para procedimientos y en la creación de una taxonomía para urgencias, aplicando criterios de calidad y modelamiento de datos con BigQuery y Google Cloud Storage, facilitando al equipo la gestión de información más estructurada y consistente.",
+        "Actualice y realice seguimiento de información en Power BI, incluyendo el tablero diario de disponibilidad de citas y procesos de reporting, realizando actualización, validación y publicación de la información."
+      ]
+    },
+    {
+      "company": "Gestión de Seguridad Electrónica S.A. (GSE)",
+      "role": "Semillero TI",
+      "date": "2026",
+      "city": "Bogotá D.C.",
+      "items": [
+        "Desarrollé, modifiqué y mantuve componentes y funcionalidades frontend de acuerdo con los requerimientos de los proyectos, utilizando HTML5, CSS3, JavaScript, Java, React y Angular. Realicé ajustes sobre código existente, estructuré componentes y resolví errores de implementación, trabajando en equipo para integrar los cambios correctamente. También desarrollé y adapté funcionalidades para proyectos web y móviles con Flutter, utilizando Figma para interpretar y llevar los requerimientos de diseño a la implementación.",
+        "Analicé y modifiqué estructuras y arquitecturas de proyectos para identificar la relación entre carpetas, módulos, componentes y archivos y determinar dónde realizar los cambios requeridos. Trabajé además con PostgreSQL, MySQL y MongoDB para consultar y gestionar la información utilizada por las aplicaciones, realizando ajustes de acuerdo con las necesidades de cada proyecto.",
+        "Utilicé OpenCode potenciado por Claude AI como herramienta de apoyo durante el desarrollo, generando, revisando y arreglando el codigo para resolver errores, explorar alternativas e implementar ajustes con mayor agilidad. Apliqué estas herramientas en proyectos web y móviles como parte del flujo de desarrollo, revisando y adaptando las propuestas obtenidas a los requerimientos de cada solución.",
+        "Gestioné código y cambios mediante Git y Azure DevOps, realizando clonación de repositorios, creación y actualización de ramas, commits e integración de modificaciones dentro del flujo de trabajo de los proyectos. También instalé y configuré entornos Linux, incluyendo Omarchy, utilizando la terminal y comandos para preparar el entorno de trabajo y realizar tareas técnicas del sistema."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Ingeniería de Sistemas",
+      "institution": "Institución Universitaria de Colombia",
+      "period": "Marzo 2023 – Actualidad",
+      "note": "En etapa de finalización académica"
+    },
+    {
+      "title": "Bachiller con énfasis comercial",
+      "institution": "Liceo Latinoamericano del Sur",
+      "period": "Graduación: 2022"
+    }
+  ],
+  "certifications": [
+    "Introducción a Linux — 2026",
+    "Operating Systems Basics — 2025",
+    "Programming Essentials in C++ – CPA — 2025",
+    "Introducción a la Ciencia de Datos — 2025",
+    "Dispositivos de Red y Configuración Cisco — 2024",
+    "Hardware de Computadora — 2024",
+    "Sistemas Operativos — 2024",
+    "Programming Essentials in C++ – CPA — 2024"
+  ],
+  "skills": [
+    {
+      "area": "Desarrollo",
+      "tools": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Java",
+        "C++",
+        "Python",
+        "Google Apps Script",
+        "React",
+        "Angular",
+        "Flutter"
+      ]
+    },
+    {
+      "area": "Bases de datos y gestión de datos",
+      "tools": [
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "BigQuery",
+        "modelamiento de datos",
+        "normalización y calidad de datos"
+      ]
+    },
+    {
+      "area": "Herramientas de IA",
+      "tools": [
+        "OpenCode",
+        "Claude AI"
+      ]
+    },
+    {
+      "area": "Analítica y BI",
+      "tools": [
+        "Power BI",
+        "análisis y validación de datos",
+        "reporting"
+      ]
+    },
+    {
+      "area": "Cloud y herramientas",
+      "tools": [
+        "Google Cloud Storage",
+        "Google Sheets",
+        "Google Workspace",
+        "Microsoft Office",
+        "Figma"
+      ]
+    },
+    {
+      "area": "Control de versiones",
+      "tools": [
+        "Git",
+        "Azure DevOps"
+      ]
+    },
+    {
+      "area": "Sistemas y redes",
+      "tools": [
+        "Linux",
+        "sistemas operativos",
+        "hardware de computadores",
+        "Cisco Networking",
+        "Cisco Packet Tracer",
+        "omarchy"
+      ]
+    }
+  ]
+}

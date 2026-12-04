@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {profile} from './data.js'
+import QuickCvEditor from './QuickCvEditor.jsx'
 import './recruiter-view.css'
 
 const featuredIds=['gps','tracker','avances']
@@ -37,19 +38,20 @@ function Record({entry}){
   <h3>{entry.company}</h3>
   <p className="cv-role">{entry.role}</p>
   <p className="cv-meta">{[entry.city,entry.date].filter(Boolean).join(' · ')}</p>
-  <ul className="cv-notes">{entry.items.map(item=><li key={item}>{item}</li>)}</ul>
+  <ul className="cv-notes">{entry.items.map((item,index)=><li key={item+index}>{item}</li>)}</ul>
  </li>
 }
 export default function RecruiterView({projects=[],extraExperience=[],onBack}){
  const title=useRef(null)
- const [cv,setCv]=useState(null)
+ const [record,setRecord]=useState(null)
+ const cv=record?.profile
  const [cvState,setCvState]=useState('loading')
  useEffect(()=>{
   title.current?.focus({preventScroll:true})
   const controller=new AbortController()
-  fetch(base+'api/vista-rapida/datos',{signal:controller.signal})
+  fetch('/api/vista-rapida/datos',{signal:controller.signal})
    .then(r=>{if(!r.ok)throw new Error();return r.json()})
-   .then(data=>{setCv(data);setCvState('ready')})
+   .then(data=>{setRecord(data);setCvState('ready')})
    .catch(()=>{if(!controller.signal.aborted)setCvState('unavailable')})
   return ()=>controller.abort()
  },[])
@@ -57,7 +59,7 @@ export default function RecruiterView({projects=[],extraExperience=[],onBack}){
  const extras=extraExperience.map(job=>({company:job.company,role:job.role,date:job.period,items:[job.note]}))
  return <main className="recruiter-view" aria-labelledby="cv-title">
   <div className="cv-shell">
-   <div className="cv-toolbar"><button type="button" className="cv-return" onClick={onBack}>Volver al casillero</button></div>
+   <div className="cv-toolbar">{record?.canEdit&&<QuickCvEditor record={record} onSaved={setRecord}/>}<button type="button" className="cv-return" onClick={onBack}>Volver al casillero</button></div>
    <header className="cv-masthead">
     <h1 id="cv-title" tabIndex={-1} ref={title}><em>Hoja</em> de vida</h1>
     <span>Vista rápida · Portafolio</span>
@@ -70,10 +72,10 @@ export default function RecruiterView({projects=[],extraExperience=[],onBack}){
       <p className="cv-kicker">Sobre mí</p>
       <h2 id="cv-name">{cv?<>{cv.name}<em>{cv.surname}</em></>:profile.name}</h2>
       <p className="cv-headline">{cv?.headline||'Ingeniería de Sistemas | Desarrollo Web | Datos | Soluciones TI'}</p>
-      {cv&&<address className="cv-contacts"><span>{cv.city}</span><span>{cv.phone}</span><span>{cv.email}</span></address>}
-      {cv&&<a className="cv-download" href={base+'api/vista-rapida/hoja-de-vida.pdf'} download="CV_Yarleidy_Bravo.pdf">Descargar hoja de vida <span aria-hidden="true">↓</span></a>}
-      {cv?.intro.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
-      {cvState!=='ready'&&<p className="cv-meta" role="status">{cvState==='loading'?'Cargando la hoja de vida…':'Inicia sesión como propietaria para ver el perfil completo y descargar la hoja de vida.'}</p>}
+      {cv&&<address className="cv-contacts">{[cv.city,cv.phone,cv.email].filter(Boolean).map(value=><span key={value}>{value}</span>)}</address>}
+      {record?.pdfAvailable&&<a className="cv-download" href="/api/vista-rapida/hoja-de-vida.pdf" download="CV_Yarleidy_Bravo.pdf">Descargar hoja de vida <span aria-hidden="true">↓</span></a>}
+      {cv?.intro.map((paragraph,index)=><p key={paragraph+index}>{paragraph}</p>)}
+      {cvState!=='ready'&&<p className="cv-meta" role="status">{cvState==='loading'?'Cargando la hoja de vida…':'No se pudo cargar el perfil. Intenta recargar la página.'}</p>}
      </div>
     </section>
     <div className="cv-columns">
@@ -86,18 +88,18 @@ export default function RecruiterView({projects=[],extraExperience=[],onBack}){
       {cv&&<>
       <section aria-labelledby="cv-study">
        <h2 id="cv-study">Educación</h2>
-       <ol className="cv-timeline">{cv.education.map(e=><li className="cv-event" key={e.title}>
+       <ol className="cv-timeline">{cv.education.map((e,index)=><li className="cv-event" key={e.title+index}>
         <h3>{e.title}</h3><p>{e.institution}</p><p className="cv-meta">{e.period}</p>{e.note&&<p className="cv-meta">{e.note}</p>}
        </li>)}</ol>
       </section>
       <section aria-labelledby="cv-skills">
        <h2 id="cv-skills">Habilidades</h2>
        <div className="cv-skill-badges" aria-hidden="true">{skillShort.map(label=><b key={label}>{label}</b>)}</div>
-       <dl className="cv-skills">{cv.skills.map(({area,tools})=><div key={area}><dt>{area}</dt><dd>{tools.join(' · ')}</dd></div>)}</dl>
+       <dl className="cv-skills">{cv.skills.map(({area,tools},index)=><div key={area+index}><dt>{area}</dt><dd>{tools.join(' · ')}</dd></div>)}</dl>
       </section>
       <section aria-labelledby="cv-certifications">
        <h2 id="cv-certifications">Certificaciones</h2>
-       <ul className="cv-timeline">{cv.certifications.map(label=><li className="cv-event" key={label}>{label}</li>)}</ul>
+       <ul className="cv-timeline">{cv.certifications.map((label,index)=><li className="cv-event" key={label+index}>{label}</li>)}</ul>
       </section></>}
       <section aria-labelledby="cv-portfolio">
        <h2 id="cv-portfolio">Portafolio</h2>

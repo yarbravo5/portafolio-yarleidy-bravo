@@ -1,0 +1,30 @@
+# Datos, permisos y privacidad
+
+## Qué se versiona y qué se guarda al editar
+
+- **Git:** interfaz, recursos visuales redistribuibles, documentación y contenido inicial. Un commit no respalda lo escrito después desde la página.
+- **Cloudflare D1:** ediciones hechas desde la interfaz de administración y su historial cuando corresponda. Es una base administrada con SQL compatible con SQLite. No corre en el navegador y no requiere el portátil de la propietaria encendido.
+- **Archivos y datos privados:** no subir el PDF original del CV, texto privado de perfil, credenciales, tokens, copias de D1, sesiones ni archivos de trabajo a GitHub. Si se publica un PDF para reclutadores, usar una copia explicitamente aprobada para ese público. Los visitantes no deben poder acceder a datos privados simplemente porque conocen una URL.
+
+El contenido mutable de las fichas se guarda con identificadores estables. Las revisiones guardan el estado necesario para deshacer sin reemplazar cambios posteriores y no forman parte de la respuesta pública. Una transacción de D1 vincula la mutación y su revisión. Las fichas base incluidas en código y el contenido editable de la Vista rápida tienen propósitos distintos; modificar una sección no debe cambiar otra por accidente.
+
+## Matriz de acceso
+
+| Acción | Visitante | Propietaria autorizada |
+|---|---|---|
+| Abrir el sitio y leer los datos expresamente publicados | Sí en el despliegue público | Sí |
+| Leer el CV original o una copia de datos privados | No | Sí en la versión privada |
+| Añadir, editar o eliminar desde el formulario de Vista rápida | No | Sí |
+| Gestionar fichas del casillero y consultar su historial | No | Sí |
+| Usar enlaces a fuentes externas ya públicas | Sí | Sí |
+
+El servidor es quien aplica el permiso. Mostrar u ocultar botones en React no reemplaza la autenticación. Verificar identidad en el servidor, comparar con la única propietaria autorizada y rechazar escrituras sin ese permiso o de otro origen. Mantener las respuestas privadas sin caché y no registrar cuerpos de peticiones con datos personales.
+
+En Sites se puede usar la identidad que inyecta y verifica la plataforma. **Al mover el Worker a una cuenta externa de Cloudflare, no confiar en encabezados de identidad recibidos del cliente**. Usar un proveedor de identidad verificado por el servidor, comprobar su audiencia y expiración, y definir explícitamente la propietaria permitida. Hasta hacerlo, las escrituras deben rechazarse. No implementar la verificación en el frontend ni reutilizar una cookie o contraseña del proyecto GPS Control.
+
+## Copias y recuperación
+
+1. Respaldar D1 fuera del repositorio y con acceso restringido. La copia de los datos de producción no se entrega como parte del código.
+2. Verificar el respaldo en una base separada y comprobar que el despliegue privado sigue pudiendo editar.
+3. Si el código falla, revertir al commit o despliegue anterior; los datos no se revierten solos. Para una ficha, recuperar desde el historial cuando esa función esté disponible o aplicar una corrección de contenido.
+4. Ante un archivo o credencial que se hubiera subido por error, revocar o rotar primero cuando corresponda. Borrarlo en el último commit no lo elimina del historial de Git.

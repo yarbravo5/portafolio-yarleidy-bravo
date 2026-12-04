@@ -1,19 +1,12 @@
-# Hosting, dominio y datos
+# Publicación pública sin marca de la plataforma original
 
-**Primera opción:** conservar el subdominio HTTPS que ya sirve el portafolio en ChatGPT Sites. No hace falta registrar un dominio para usarlo. Su alojamiento no depende de tener abierto el portátil. No equivale a una garantía de disponibilidad permanente ni a un dominio propio. El enlace actual está limitado a la propietaria; cualquier cambio de visibilidad debe decidirse aparte.
+La opción propuesta es **Cloudflare Workers Free con un subdominio `workers.dev`**, un enlace web con HTTPS que no depende de una computadora encendida. El nombre definitivo depende de la cuenta y disponibilidad. Es un subdominio gratuito, no una compra de un dominio propio ni una promesa de disponibilidad permanente. Consulta [precios y límites](https://developers.cloudflare.com/workers/platform/pricing/) y [subdominios](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/).
 
-## Antes de abrir el sitio a visitantes
+## Antes de migrar
 
-1. Revisar qué correo, teléfono, fotografías, CV e imágenes de terceros se quieren mostrar. Mantener el material interno de Colsanitas fuera de la publicación: solo usar capturas autorizadas y sin datos confidenciales. No publicar claves ni sesiones de GPS Control.
-2. Comprobar en una sesión anónima que funciona la lectura, pero que no se puede abrir el editor, escribir en la API, ni consultar el historial. Probar también como propietaria que las ediciones sobreviven al recargar.
-3. Mantener `private-cv/` fuera de GitHub y de exportaciones compartibles. Las rutas del perfil completo y del PDF requieren la identidad propietaria incluso si se cambia la audiencia. Antes de ofrecer un CV a visitantes, revisar privacidad y crear una versión y ruta pública aparte, si corresponde.
-4. Guardar código y cambios de contenido por separado. Git y el ZIP restauran el código, pero no contienen los registros escritos desde la página.
+1. Usar la cuenta de la propietaria en Cloudflare. No conectar todos los repositorios, registrar un dominio de pago ni pasar a un plan de pago. Crear el Worker y una base D1 en el plan gratuito cuando la cuenta esté disponible.
+2. Conservar el sitio actual como versión privada hasta verificar el reemplazo. Exportar las fichas, el historial y los datos publicados de la Vista rápida; no subir volcados a GitHub. [D1 Free y sus cuotas](https://developers.cloudflare.com/d1/platform/pricing/).
+3. Separar la lectura pública del editor. Configurar identidad verificable para las rutas de administración (por ejemplo, [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) si la cuenta lo permite) y limitarla a la propietaria. **No usar encabezados de identidad de Sites como autenticación en un Worker público fuera de Sites.** Si no hay identidad verificable, no habilitar escrituras en el nuevo alojamiento. Zero Trust Free puede requerir datos de pago en su alta; no se debe elegir un plan de pago para este proyecto.
+4. Migrar y probar antes del cambio: carga sin iniciar sesión, experiencia móvil, navegación y enlaces, ausencia de controles de edición para visitantes, rechazo de escrituras anónimas, y edición persistente con la cuenta propietaria. Mantener el PDF original y los datos de contacto privados fuera de GitHub y de la publicación; revisar cualquier PDF público por separado.
 
-## Si se requiere alojamiento independiente
-
-- Evaluar Cloudflare Workers con un subdominio de `workers.dev` y su plan gratis sujeto a cuotas. Un dominio propio es opcional y normalmente se registra y renueva aparte.
-- Mantener D1 para proyectos, tecnologías, estudios, experiencia e historial. El contenido inicial y los recursos gráficos viven en Git. Exportar y verificar los registros de D1 antes de migrar; usar una copia protegida y nunca incorporarla al repositorio.
-- El editor de Sites usa identidad de su plataforma. En otro alojamiento no reutilizar los encabezados de identidad enviados por visitantes: adaptar el Worker para validar en servidor una identidad de propietaria verificada y vincularla a la autorización de escritura y lectura de historial. Mantener la lectura pública aparte. No almacenar claves en el código.
-- Probar restauración de la base, propietario vs. visitante, HTTPS y navegación en ambos tamaños antes de cambiar el enlace recomendado. Mantener el sitio actual hasta completar la verificación.
-
-Referencias: [subdominio de Workers](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), [precios y cuotas](https://developers.cloudflare.com/workers/platform/pricing/), [dominios propios](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+El enlace actual de Sites es privado. Esta guía no implica que se haya comprado un dominio, creado una cuenta Cloudflare o activado ya un despliegue público.

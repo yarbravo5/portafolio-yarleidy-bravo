@@ -175,17 +175,92 @@ async function undoHistory(req,url,env,id){
   return json({area,recordId,item:before?JSON.parse(before.payload):null})
  }catch{return json({error:'No se pudo deshacer el cambio.'},503)}
 }
+const cvKey='cv-profile-v1'
+const assetBytes=asset=>Uint8Array.from(atob(asset[1]),char=>char.charCodeAt(0))
+function validateCv(value){
+ const invalid=()=>{throw new Error('Revisa los campos, conserva tu nombre y acorta los textos demasiado largos.')}
+ const obj=x=>{if(!x||typeof x!=='object'||Array.isArray(x))invalid();return x}
+ const str=(x,n,required=false)=>{
+  if(typeof x!=='string'||x.length>n||(required&&!x.trim()))invalid()
+  return x.trim()
+ }
+ const list=(x,n,clean)=>{
+  if(!Array.isArray(x)||x.length>n)invalid()
+  return x.map(clean)
+ }
+ const {name,surname,headline,city,phone,email,intro,jobs,education,certifications,skills}=obj(value)
+ return {
+  name:str(name,55,true),surname:str(surname,55),headline:str(headline,180),city:str(city,90),
+  phone:str(phone??'',100),email:str(email??'',130),
+  intro:list(intro,7,x=>str(x,2400,true)),
+  jobs:list(jobs,16,j=>{
+   obj(j);return {company:str(j.company,130,true),role:str(j.role,100),city:str(j.city,90),date:str(j.date,100),items:list(j.items,16,t=>str(t,2100,true))}
+  }),
+  education:list(education,24,e=>{
+   obj(e);return {title:str(e.title,140,true),institution:str(e.institution,140),period:str(e.period,100),note:str(e.note??'',300)}
+  }),
+  certifications:list(certifications,50,c=>str(c,220,true)),
+  skills:list(skills,20,g=>{obj(g);return {area:str(g.area,90,true),tools:list(g.tools,45,t=>str(t,130,true))}})
+ }
+}
+async function currentCv(env,assets){
+ const row=env.DB?await env.DB.prepare('SELECT payload FROM portfolio_projects WHERE id=?').bind(cvKey).first():null
+ if(row)return JSON.parse(row.payload)
+ const source=assets.privateCvProfile||assets.publicCvProfile
+ return source?{revision:null,profile:JSON.parse(new TextDecoder().decode(assetBytes(source)))}:null
+}
+function presentCv(record,owner,assets){
+ const {phone,email,...safe}=record.profile
+ return {profile:owner?record.profile:safe,canEdit:owner,revision:owner?record.revision:null,pdfAvailable:owner&&Boolean(assets.privateCvPdf)}
+}
+async function manageCv(req,url,env,assets){
+ if(req.method==='GET'){
+  try{
+   const current=await currentCv(env,assets)
+   return current?json(presentCv(current,allowed(req,env),assets)):json({error:'Perfil no disponible.'},404)
+  }catch{return json({error:'No se pudo leer la Vista rápida.'},503)}
+ }
+ if(req.method!=='PUT')return json({error:'Método no permitido.'},405)
+ if(!originAllowed(req,url,env))return json({error:'Solo la propietaria puede editar la Vista rápida.'},403)
+ if(!isJson(req))return json({error:'Formato inválido.'},415)
+ if(!env.DB)return json({error:'No hay almacenamiento disponible.'},503)
+ let value
+ try{
+  const reader=req.body?.getReader(); if(!reader)throw new Error()
+  const decoder=new TextDecoder();let text='',bytes=0
+  while(true){
+   const {value:chunk,done}=await reader.read();if(done)break
+   if((bytes+=chunk.byteLength)>60000){await reader.cancel();return json({error:'El perfil supera el tamaño máximo.'},413)}
+   text+=decoder.decode(chunk,{stream:true})
+  }
+  const body=JSON.parse(text+decoder.decode())
+  if(body.revision!==null&&!/^[a-f0-9-]{36}$/.test(body.revision||''))throw new Error()
+  value={profile:validateCv(body.profile),revision:body.revision}
+ }catch{return json({error:'Revisa los campos y la longitud de los textos.'},400)}
+ try{
+  const newRecord={profile:value.profile,revision:crypto.randomUUID()}
+  const encoded=JSON.stringify(newRecord)
+  const result=value.revision===null?
+   await env.DB.prepare('INSERT OR IGNORE INTO portfolio_projects (id,payload,created_at) VALUES (?,?,?)').bind(cvKey,encoded,Date.now()).run():
+   await env.DB.prepare("UPDATE portfolio_projects SET payload=? WHERE id=? AND json_extract(payload,'$.revision')=?")
+    .bind(encoded,cvKey,value.revision).run()
+  if(!result.meta?.changes)return json({error:'El perfil cambió en otra pestaña. Copia los cambios que quieras conservar y vuelve a abrir el editor.'},409)
+  return json(presentCv(newRecord,true,assets))
+ }catch{return json({error:'No se pudo guardar la Vista rápida.'},503)}
+}
+
 export async function handle(req,env,assets={}){
  const url=new URL(req.url)
- if(url.pathname==='/api/vista-rapida/datos'||url.pathname==='/api/vista-rapida/hoja-de-vida.pdf'){
+ if(url.pathname==='/api/vista-rapida/datos')return manageCv(req,url,env,assets)
+ if(url.pathname==='/api/vista-rapida/hoja-de-vida.pdf'){
   if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
   if(!allowed(req,env))return json({error:'Acceso exclusivo de la propietaria.'},403)
-  const pdf=url.pathname.endsWith('.pdf')
-  const item=assets[pdf?'privateCvPdf':'privateCvProfile']
+  const item=assets.privateCvPdf
   if(!Array.isArray(item))return new Response(null,{status:404})
-  const headers={'Content-Type':item[0],'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'}
-  if(pdf)headers['Content-Disposition']='attachment; filename="CV_Yarleidy_Bravo.pdf"'
-  return new Response(req.method==='HEAD'?null:Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0)),{headers})
+  return new Response(req.method==='HEAD'?null:assetBytes(item),{headers:{
+   'Content-Type':item[0],'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex',
+   'Content-Disposition':'attachment; filename="CV_Yarleidy_Bravo.pdf"'
+  }})
  }
  if(url.pathname==='/api/history')return listHistory(req,env)
  const undo=url.pathname.match(/^\/api\/history\/([^/]+)\/undo$/)
@@ -200,7 +275,7 @@ export async function handle(req,env,assets={}){
   if(req.method!=='GET')return createRecord(req,url,env,'proyectos')
   const canEdit=allowed(req,env)
   try{
-   const {results}=await env.DB.prepare("SELECT payload FROM portfolio_projects WHERE substr(id,1,8)!='history-' ORDER BY created_at DESC,id").all()
+   const {results}=await env.DB.prepare("SELECT payload FROM portfolio_projects WHERE substr(id,1,8)!='history-' AND id!='cv-profile-v1' ORDER BY created_at DESC,id").all()
    const projects=[],entries=emptyEntries()
    for(const row of results){
     const item=JSON.parse(row.payload)
@@ -214,5 +289,5 @@ export async function handle(req,env,assets={}){
  if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405})
  const item=assets[url.pathname==='/'?'/index.html':url.pathname]
  if(!Array.isArray(item))return new Response('Página no encontrada',{status:404})
- return new Response(req.method==='HEAD'?null:Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0)),{headers:{'Content-Type':item[0],'Cache-Control':item[0].startsWith('text/html')?'private, no-cache':'private, max-age=3600','X-Content-Type-Options':'nosniff'}})
+ return new Response(req.method==='HEAD'?null:assetBytes(item),{headers:{'Content-Type':item[0],'Cache-Control':item[0].startsWith('text/html')?'private, no-cache':'private, max-age=3600','X-Content-Type-Options':'nosniff'}})
 }

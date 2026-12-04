@@ -12,6 +12,7 @@ function walk(dir,prefix=''){
 walk('dist/client')
 // Private source attachments intentionally never enter dist/client or the static asset namespace.
 for(const [key,path,type] of [
+ ['publicCvProfile','content/cv-publico.json','application/json;charset=utf-8'],
  ['privateCvPdf','private-cv/cv-yarleidy-bravo.pdf','application/pdf'],
  ['privateCvProfile','private-cv/perfil.json','application/json;charset=utf-8'],
 ]){

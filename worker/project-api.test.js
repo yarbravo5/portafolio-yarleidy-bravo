@@ -227,18 +227,55 @@ sqlTest('una escritura fallida no deja una revisión huérfana',async()=>{
  const {projects}=await (await call('/api/projects')).json()
  assert.equal(projects[0].name,draft.name)
 })
-test('el perfil completo y el PDF original solo se sirven a la propietaria, nunca como archivos estáticos',async()=>{
+test('el PDF original solo se sirve a la propietaria y los contactos no salen en la lectura pública',async()=>{
  const sample='%PDF-ejemplo intacto';
- const assets={privateCvPdf:['application/pdf',btoa(sample)],privateCvProfile:['application/json',btoa('{"ok":true}')]};
+ const assets={privateCvPdf:['application/pdf',btoa(sample)],privateCvProfile:['application/json',btoa('{"name":"Ejemplo","phone":"solo propietaria","email":"privado@example.test"}')]};
  const env={PROJECT_OWNER_EMAIL:'owner@example.com'};
  const path='/api/vista-rapida/hoja-de-vida.pdf'
  assert.equal((await handle(new Request(root+path),env,assets)).status,403)
  assert.equal((await handle(new Request(root+path,{headers:{...owner,'oai-authenticated-user-email':'persona@example.com'}}),env,assets)).status,403)
  assert.equal((await handle(new Request(root+'/privateCvPdf',{headers:owner}),env,assets)).status,404)
- assert.equal((await handle(new Request(root+'/api/vista-rapida/datos'),env,assets)).status,403)
+ const reader=await (await handle(new Request(root+'/api/vista-rapida/datos'),env,assets)).json()
+ assert.equal(reader.canEdit,false)
+ assert.equal(reader.pdfAvailable,false)
+ assert.deepEqual(reader.profile,{name:'Ejemplo'})
  const found=await handle(new Request(root+path,{headers:owner}),env,assets)
  assert.equal(found.headers.get('Content-Disposition'),'attachment; filename="CV_Yarleidy_Bravo.pdf"')
  assert.equal(found.headers.get('Cache-Control'),'private, no-store')
  assert.equal(await found.text(),sample)
- assert.deepEqual(await (await handle(new Request(root+'/api/vista-rapida/datos',{headers:owner}),env,assets)).json(),{ok:true})
+ const editor=await (await handle(new Request(root+'/api/vista-rapida/datos',{headers:owner}),env,assets)).json()
+ assert.equal(editor.canEdit,true)
+ assert.equal(editor.profile.email,'privado@example.test')
+})
+sqlTest('Vista rápida permite altas, ediciones y bajas únicamente por la propietaria y persiste la última revisión',async()=>{
+ const {env,db}=fixture()
+ const base={name:'Ejemplo',surname:'Persona',headline:'Perfil',city:'Bogotá',email:'owner@example.com',phone:'privado',
+  intro:['Perfil base'],jobs:[],education:[],certifications:['Linux'],skills:[]}
+ const assets={publicCvProfile:['application/json',btoa(JSON.stringify({...base,city:'Bogota'}))]}
+ const path=root+'/api/vista-rapida/datos'
+ const put=(profile,revision,headers={})=>new Request(path,{method:'PUT',headers:{'Content-Type':'application/json',Origin:root,...headers},body:JSON.stringify({profile,revision})})
+ assert.equal((await handle(put(base,null),env,assets)).status,403)
+ assert.equal((await handle(put(base,null,{...owner,Origin:'https://other.example'}),env,assets)).status,403)
+ assert.equal((await handle(put({...base,name:''},null,owner),env,assets)).status,400)
+ const job={company:'Demo',role:'Desarrollo',date:'2026',city:'Bogotá',items:['Documenté el despliegue']}
+ const add=await (await handle(put({...base,jobs:[job],certifications:['Linux','Accesibilidad']},null,owner),env,assets)).json()
+ assert.equal(add.canEdit,true)
+ assert.match(add.revision,/^[a-f0-9-]{36}$/)
+ assert.equal(add.profile.jobs[0].company,'Demo')
+ assert.equal((await handle(put(base,null,owner),env,assets)).status,409)
+ const edit=await (await handle(put({...add.profile,jobs:[{...job,role:'Frontend'}],certifications:['Linux']},add.revision,owner),env,assets)).json()
+ assert.notEqual(edit.revision,add.revision)
+ assert.equal((await handle(put(base,add.revision,owner),env,assets)).status,409)
+ assert.equal(edit.profile.jobs[0].role,'Frontend')
+ assert.deepEqual(edit.profile.certifications,['Linux'])
+ const remove=await handle(put({...edit.profile,jobs:[]},edit.revision,owner),env,assets)
+ assert.equal(remove.status,200)
+ const visitor=await (await handle(new Request(path),env,assets)).json()
+ assert.deepEqual(visitor.profile.jobs,[])
+ assert.equal(visitor.profile.email,undefined)
+ assert.equal(visitor.profile.phone,undefined)
+ assert.equal(visitor.canEdit,false)
+ const publicEntries=await (await handle(make('GET'),env,assets)).json()
+ assert.deepEqual(publicEntries.projects,[])
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM portfolio_projects WHERE id='cv-profile-v1'").get().n,1)
 })
