@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Iteración 71
+
+- Editor de Vista rápida exclusivo de la propietaria: perfil, experiencia, estudios, certificaciones y habilidades; los cambios guardados sobreviven a la recarga.
+- Validación en servidor, permiso de escritura verificado, perfil público sin sus campos privados de contacto, y aviso si otra pestaña guardó una revisión anterior.
+- Guías técnicas de diseño, datos, permisos, pruebas, Git y publicación. Se preserva el PDF original como descarga privada sin modificarlo.
+
 ## Iteración 70
 
 - Vista rápida con diseño editorial de collage, perfil ampliado, experiencia, formación, certificaciones y habilidades.

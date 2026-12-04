@@ -58,4 +58,4 @@ GitHub versiona el código, los recursos redistribuibles y los documentos técni
 
 ## Historial anterior y respaldo
 
-El historial inicial de este repositorio se mantiene. La serie original hasta v68 está preservada como bundle Git en el [borrador privado de respaldo](https://github.com/yarbravo5/portafolio-yarleidy-bravo/releases/edit/untagged-e9474e82f43f98d23fdd); sus identificadores no se reintrodujeron en `main`. El ZIP del borrador no incluye el CV original.
+El historial inicial de este repositorio se mantiene. La serie original hasta v68 está preservada como bundle Git en el [borrador privado de respaldo](https://github.com/yarbravo5/portafolio-yarleidy-bravo/releases); sus identificadores no se reintrodujeron en `main`. El ZIP del borrador no incluye el CV original.
