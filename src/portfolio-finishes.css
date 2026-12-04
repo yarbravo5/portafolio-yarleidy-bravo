@@ -1,0 +1,195 @@
+/* A larger book with four tactile, text-only index slips. */
+@media(min-width:761px){
+ .cabinet-stage .locker-dossier:has(.journal-profile){max-width:none}
+ .journal-scene.journal-profile{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:clamp(12px,2.3vw,34px)}
+ .journal-profile .journal-book{aspect-ratio:1.44}
+}
+.journal-profile .journal-photo-story .journal-preview{
+ width:clamp(105px,15.8vw,187px);aspect-ratio:.82;padding:7px 7px 9px;
+}
+.journal-profile .journal-photo-story p{font-size:.965rem;line-height:1.38}
+.journal-profile .journal-prints.total-4 .journal-note{
+ position:relative;display:grid;grid-template:1fr/1fr;place-items:center;width:100%;height:70%;padding:8% 7%;
+ background:var(--note-paper);border-color:var(--note-edge);border-radius:2px;
+ box-shadow:1px 2px 2px #2c1a158c,inset 0 0 0 1px #fff2d14d;
+}
+.journal-profile .journal-note .journal-caption{
+ font:900 clamp(.62rem,1.42vw,1.1rem)/1.04 var(--sans);letter-spacing:.035em;color:var(--note-ink);
+}
+.journal-note-0{--note-paper:repeating-linear-gradient(0deg,#e4ceb47d 0 1px,transparent 1px 13px),#f3e0b5;--note-edge:#cfa77d;--note-ink:#392a22}
+.journal-note-1{--note-paper:linear-gradient(135deg,#efdce4,#deb2bc);--note-edge:#b68091;--note-ink:#572b42}
+.journal-note-2{--note-paper:repeating-linear-gradient(90deg,#6a8a782c 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,#6a8a782c 0 1px,transparent 1px 12px),#dce1cf;--note-edge:#98a58c;--note-ink:#263f33}
+.journal-note-3{--note-paper:linear-gradient(125deg,#dcb9a0,#a97466);--note-edge:#9b6156;--note-ink:#392023}
+.journal-profile .journal-note::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;left:var(--ornament-x,12%);top:var(--ornament-y,-13%);
+ width:var(--ornament-width,18%);height:var(--ornament-height,40%);min-width:6px;aspect-ratio:auto;
+ border-radius:999px;transform:rotate(var(--ornament-angle,13deg));border:2px solid #ace6e2;
+ border-color:#fff0d0 #827471 #5d5455 #c0b7b2;box-shadow:1px 1px 1px #271f23;
+ clip-path:none;background:none;filter:none;
+}
+.journal-profile :is(.journal-note-1,.journal-note-3)::after{
+ width:20%;height:auto;aspect-ratio:1;left:auto;right:5%;top:-14%;border:0;box-shadow:none;
+ clip-path:polygon(50% 0,63% 33%,100% 38%,74% 60%,82% 98%,50% 78%,16% 98%,23% 60%,0 38%,37% 33%);
+ background:conic-gradient(#fff4bb,#c49451,#ffe4ab,#ab7748,#fff4bb);
+}
+.journal-profile .journal-note-2::after{--ornament-x:17%;--ornament-y:-16%;--ornament-width:22%;--ornament-height:37%;--ornament-angle:-19deg;border-color:#b9c3b7 #465a52 #42554b #9dad9c}
+.journal-profile .journal-note-3::after{background:conic-gradient(#ede5ed,#785c7f,#f8e8ed,#8c6087,#ede5ed)}
+@media(max-width:760px){
+ .journal-profile .journal-photo-story .journal-preview{width:clamp(96px,30vw,145px);margin-right:.65rem}
+ .journal-profile .journal-photo-story p{font-size:.94rem}
+ .journal-profile .journal-prints.total-4 .journal-note{height:100%;padding:3px .5rem}
+ .journal-profile .journal-note .journal-caption{font-size:clamp(.62rem,2.55vw,.84rem)}
+}
+@media(max-width:760px) and (max-height:780px){
+ .journal-profile .journal-book{height:134px}
+}
+@media(max-width:365px) and (max-height:620px){
+ .journal-profile .journal-book{height:100px}
+ .journal-profile .journal-photo-story .journal-preview{width:94px}
+ .journal-profile .journal-photo-story p{font-size:.9rem;line-height:1.32}
+}
+
+/* Red enamel, inset seams and grounded shelf shadows. */
+.cabinet-stage .locker-scene .cabinet-cavity::after{
+ background:
+  repeating-linear-gradient(98deg,#e8a98e09 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 48% 3%,#ffa28746,transparent 54%),
+  linear-gradient(90deg,#29080cf0 0%,#b5543b95 2%,#5212193b 6%,transparent 12% 87%,#44151b75 94%,#aa42349c 97%,#2c070bf7 100%);
+ box-shadow:inset 1px 2px #ef9a7f,inset -2px -3px #360911,inset 0 0 0 5px #6a2622,inset 0 0 20px 5px #310d11dc;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row::before{
+ background-image:linear-gradient(105deg,#270710ce 0%,#4e19275c 9%,#ffaf8330 29%,transparent 48%,#4b141756 83%,#21080ccd 100%),var(--steel-interior);
+ box-shadow:inset 0 10px 12px -6px #240609d4,inset 0 -13px 8px -6px #25060de0,inset 0 0 0 1px #f6926940;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row::after{
+ height:7%;max-height:13px;border-radius:3px 2px 2px 1px;
+ background:linear-gradient(#e6a085 0 14%,#b35c45 20%,#823122 36%,#9e4437 50%,#64191e 68%,#2d090f 93%);
+ box-shadow:inset 0 1px #ffddbaac,1px 5px 5px #1c040ae6,1px 8px 9px #23050c7c;
+}
+.cabinet-stage .depth-shelves .shelf-folders{position:relative;isolation:isolate}
+.cabinet-stage .depth-shelves .shelf-folders::before{
+ content:"";position:absolute;pointer-events:none;inset:auto 0 -2px 0;height:11%;z-index:-1;
+ background:radial-gradient(ellipse at 17% 97%,#1e040cd5 5%,transparent 38%),radial-gradient(ellipse at 41% 99%,#1e040cdd 4%,transparent 38%),radial-gradient(ellipse at 80% 95%,#190309e0 10%,transparent 53%);
+ filter:blur(1.7px);
+}
+.cabinet-stage .depth-shelves .folder-photo{filter:drop-shadow(2px 1px 2px #10020cb3) drop-shadow(2px 2px 1px #3b1617ba)}
+.cabinet-stage .depth-shelves .fixed-shelf-props img{filter:drop-shadow(2px 3px 2px #1a050b) drop-shadow(4px 2px 2px #32070e7d)}
+.cabinet-stage .locker-scene .cavity-header::before{background:
+ linear-gradient(90deg,#310c10a6,transparent 15% 85%,#2b090cbb),
+ linear-gradient(#f6ad8b 0 4%,#a54a3b 5% 11%,#652027 16%,#8d302a 62%,#511820 86%,#2c0a11 96%)}
+
+/* Type and badge treatments match each door rather than duplicating a template. */
+.retro-door .cover-namecard b{
+ font:950 3.95cqw/1.04 var(--sans);font-style:normal;letter-spacing:.09em;text-shadow:.17cqw .25cqw #97384c;
+}
+.retro-door .cover-polaroid figcaption{font:850 2.48cqw/1.15 var(--sans);letter-spacing:.035em;color:#382a2d}
+.rock-side-punk .rs-zine-tape{font-family:var(--sans);font-weight:900;letter-spacing:.09em;line-height:1.2}
+.themed-locker .locker-decal{box-sizing:border-box;filter:drop-shadow(2px 2px 2px #321216ba);z-index:2}
+.themed-locker .decal-art{width:91%;max-height:8svh}
+.themed-locker .locker-decal-tape{font:850 clamp(.29rem,.67vw,.66rem)/1.08 var(--sans);letter-spacing:.05em;z-index:3}
+.themed-locker .themed-mini-decal{position:absolute;display:block;z-index:1;width:16%;aspect-ratio:1;filter:drop-shadow(1px 2px 1px #271017)}
+.decal-skater.themed-locker .locker-decal{
+ left:18%;top:49%;width:50%;background:#222923;border-color:#afbb8a;color:#f0dfaf;
+ clip-path:polygon(4% 5%,36% 2%,63% 6%,98% 0,94% 96%,21% 98%,1% 91%);
+}
+.decal-skater.themed-locker .locker-decal b{font-family:ui-monospace,monospace;font-weight:950;letter-spacing:.075em}
+.decal-skater.themed-locker .locker-decal-tape{left:auto;right:9%;top:77%;rotate:6deg;background:#c1cb8c}
+.decal-skater .themed-mini-decal{left:17%;top:37%;rotate:-18deg;background:conic-gradient(#f7ebbb 0 25%,#231e24 0 50%,#f7ebbb 0 75%,#231e24 0) 0 0/45% 45%;border:2px solid #e7dbb6}
+.decal-soft.themed-locker .locker-decal{right:13%;top:43%;width:51%;border-radius:43% 35% 27% 39%;clip-path:none;background:#f3dbe0}
+.decal-soft.themed-locker .locker-decal b{font-family:Georgia,serif;letter-spacing:.07em}
+.decal-soft.themed-locker .locker-decal-tape{left:10%;top:76%;rotate:-7deg;background:#fae4ee}
+.decal-soft .themed-mini-decal{left:20%;top:41%;width:17%;rotate:-12deg;background:#f1bfd0;clip-path:polygon(50% 0,63% 33%,100% 38%,74% 60%,82% 98%,50% 78%,16% 98%,23% 60%,0 38%,37% 33%)}
+.decal-basket.themed-locker .locker-decal{left:39%;top:49%;width:51%;clip-path:none;background:#552d3b;border:2px solid #f6c377;border-radius:26% 26% 43% 43%}
+.decal-basket.themed-locker .locker-decal b{font-family:Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.095em}
+.decal-basket.themed-locker .locker-decal-tape{left:11%;top:80%;rotate:-6deg;background:#f9d99d}
+.decal-basket .themed-mini-decal{left:17%;top:46%;width:15%;aspect-ratio:1.2;rotate:-14deg;background:linear-gradient(114deg,#fff0d1 12%,#e18446 14% 38%,#5a3340 41% 68%,#efd596 72%);border:1px solid #f9dab0}
+@media(max-width:1050px){
+ .journal-profile .journal-directions{grid-template-columns:1fr;gap:.35rem}
+ .journal-profile .journal-directions :is(dt,dd){display:inline}
+ .journal-profile .journal-directions dt::after{content:": "}
+}
+@media(max-width:365px) and (max-height:620px){
+ .journal-profile .journal-directions{font-size:.8rem;line-height:1.22}
+ .journal-profile .journal-directions div{padding:.19rem .36rem}
+ .journal-profile .journal-text-title+p{font-size:.88rem;line-height:1.26}
+}
+@media(max-width:365px) and (max-height:620px){
+ .cabinet-stage .locker-dossier:has(.journal-profile .journal-text-title){width:calc(100% - 6px)}
+ .journal-modal:has(.journal-profile .journal-text-title){padding:8px 9px}
+ .journal-profile .journal-summary:has(.journal-text-title) h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .journal-profile .journal-directions{gap:.26rem}
+}
+.organizer-door .inside-photo-note span{
+ font:900 clamp(.64rem,2.05vw,1.25rem)/1.1 var(--sans);letter-spacing:.14em;word-spacing:.13em;
+}
+
+/* Mount the full photograph inside the mat. The caption has its own row. */
+.journal-profile .journal-photo-story .journal-preview{
+ box-sizing:border-box;aspect-ratio:auto;grid-template-rows:auto auto;
+ grid-template-columns:minmax(0,1fr);padding:6px 6px 9px;gap:5px;
+ border:1px solid #d6c3a5;border-radius:2px;overflow:hidden;rotate:0deg;
+}
+.journal-profile .journal-preview .journal-print{
+ position:relative;display:block;overflow:hidden;min-width:0;width:100%;height:auto;aspect-ratio:var(--frame-ratio,1);background:#3b312d;
+}
+.journal-profile .journal-preview .journal-print img{
+ position:static;display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+}
+.journal-profile .journal-frame-portrait{--frame-ratio:3/4}
+.journal-profile .journal-frame-landscape{--frame-ratio:4/3}
+.journal-profile .journal-frame-desk{--frame-ratio:600/592}
+.journal-profile .journal-preview figcaption{white-space:normal;overflow-wrap:normal;max-width:100%;margin:0}
+@media(min-width:761px){
+ .journal-modal:has(.journal-profile){padding-inline:clamp(12px,1.55vw,26px)}
+ .journal-scene.journal-profile{grid-template-columns:minmax(min(40vw,24rem),1fr) minmax(0,1.27fr);gap:clamp(9px,1.55vw,30px)}
+ .journal-profile .journal-perspective{padding-inline:0}
+ .journal-profile .journal-book{aspect-ratio:1.36;--book-rest:rotateX(6deg) rotateY(-10deg) rotateZ(-4deg)}
+}
+@media(max-width:760px) and (min-height:701px) and (max-height:780px){
+ .journal-profile .journal-book{height:146px}
+}
+@media(max-width:760px) and (min-height:781px){
+ .journal-profile .journal-perspective{width:min(100%,410px)}
+}
+
+/* Landscape folders sit on the shelf. Only the jacket tilts from its base. */
+.cabinet-stage .depth-shelves.interior-shelves .shelf-folders{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.24fr);gap:2.7%;
+}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder{
+ align-self:stretch;display:grid;align-items:end;justify-items:center;justify-content:stretch;
+ perspective:320px;
+}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder .landscape-folder{
+ display:block;position:relative;align-self:end;width:100%;height:auto;max-width:176px;max-height:none;
+ min-height:0;aspect-ratio:1.9;transform-origin:50% 100%;
+}
+.cabinet-stage .depth-shelves.interior-shelves .landscape-folder .folder-photo{
+ position:absolute;inset:0;object-fit:contain;object-position:center bottom;
+}
+.cabinet-stage .depth-shelves.interior-shelves .landscape-folder .object-caption{
+ position:absolute;bottom:13%;top:auto;max-width:91%;min-width:0;white-space:nowrap;
+ transform:translateX(-50%);rotate:-1deg;padding:.19em .32em;
+ font-size:clamp(.55rem,1.13vw,.83rem);line-height:1.06;
+}
+@media(max-width:650px){
+ .cabinet-stage .depth-shelves.interior-shelves .landscape-folder .object-caption{font-size:clamp(.47rem,2.1vw,.72rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cabinet-stage .depth-shelves.interior-shelves .object-folder .landscape-folder{
+  transition:transform .28s cubic-bezier(.17,.75,.2,1),filter .2s ease;
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .cabinet-stage .depth-shelves.interior-shelves .object-folder:hover .landscape-folder{
+  transform:rotateX(-21deg) translateY(-3px);filter:brightness(1.13);
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .cabinet-stage .depth-shelves.interior-shelves .object-folder:focus-visible .landscape-folder{
+  transform:rotateX(-13deg) translateY(-2px);
+ }
+}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder:has(.landscape-folder){
+ align-self:end;height:auto;min-height:44px;
+}

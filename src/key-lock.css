@@ -1,0 +1,60 @@
+.photo-stage {
+ background:#4e2024;
+}
+/* Independent scene layer: the cabinet and controls are never recolored. */
+.school-locker-wall {
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-color:#927d69;
+ background-image:linear-gradient(180deg,#39241b0a 0%,transparent 38%,#32241d14 100%),url('/pasillo-retro.webp');
+ background-position:center,center 58%;
+ background-size:cover;
+ background-repeat:no-repeat;
+}
+@media(max-width:650px) {
+ .school-locker-wall{background-position:center,83% 55%}
+}
+@media(prefers-reduced-data:reduce){
+ .school-locker-wall{background-image:none}
+}
+.cover-polaroid{
+ position:absolute;z-index:1;left:71.2%;top:67.85%;width:21.22%;height:14.1%;
+ transform:translate(-50%,-50%) rotate(12.6deg);
+ overflow:hidden;background:#94867d;
+ clip-path:polygon(0 0,36% 0,36% 5%,76% 5%,76% 0,100% 0,100% 100%,0 100%);
+}
+.cover-polaroid img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.retro-lock {
+ position:absolute;z-index:3;left:17%;top:88.7%;transform:translate(-50%,-50%);
+ display:block;width:17%;height:11.4%;min-width:44px;min-height:44px;
+ border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;
+}
+.retro-lock::before,.retro-lock::after {
+ content:"";position:absolute;inset:7%;border-radius:50%;pointer-events:none;opacity:0;
+}
+.retro-lock::before {
+ background:radial-gradient(circle at 38% 30%,#ffe8ad49,transparent 60%);
+ box-shadow:inset 0 0 0 1px #ffebafaa,0 0 8px #ffd08193;
+ transition:opacity .2s;
+}
+.retro-lock::after{border:1px solid #ffdda9;box-shadow:0 0 8px #ffe0a672}
+.retro-lock:is(:hover,:focus-visible)::before,.unlocking .retro-lock::before{opacity:1}
+.retro-lock:is(:hover,:focus-visible)::after{animation:lock-nudge .9s ease-out both}
+.retro-lock[aria-disabled="true"]{cursor:progress}
+.lock-key-motion {
+ position:absolute;z-index:4;left:16%;top:84.7%;width:25%;height:8%;pointer-events:none;
+ display:grid;align-items:center;opacity:0;transform-origin:5% 50%;filter:drop-shadow(2px 3px 3px #260e0bec);
+}
+.lock-key{display:block;width:100%;height:auto;overflow:visible}
+.unlocking .lock-key-motion{animation:key-unlock 1.06s cubic-bezier(.27,.58,.27,1) both}
+@keyframes lock-nudge {
+ 0%{opacity:.76;transform:scale(.9)}
+ 100%{opacity:0;transform:scale(1.23)}
+}
+@keyframes key-unlock {
+ 0%{opacity:0;transform:translate(42%,-70%) rotate(-33deg)}
+ 26%{opacity:1;transform:translate(16%,-10%) rotate(2deg)}
+ 42%{opacity:1;transform:translate(0,0) rotate(0) scaleX(.88)}
+ 68%,78%{opacity:1;transform:rotate(39deg) scaleX(.85)}
+ 93%{opacity:1;transform:rotate(33deg) translateX(12%) scaleX(.9)}
+ 100%{opacity:0;transform:rotate(33deg) translateX(27%)}
+}

@@ -1,0 +1,80 @@
+/* Phone-specific physical framing. The original desktop assets and framing remain unchanged. */
+@media (max-width: 650px) and (orientation: portrait) {
+ .cabinet-stage {
+  /* The floor starts at y=89% in pasillo-salon214.webp; the photo is bottom-aligned. */
+  --photo-width:max(100vw,150svh);
+  --bank-bottom:calc(var(--photo-width) * .0733333 - 10px);
+ }
+ .cabinet-stage.camera-wide .hall-rack::after {
+  height:12px;
+  background:linear-gradient(#632824,#3c1619 78%,#291316);
+  box-shadow:0 4px 4px -1px #25150cd9, 0 7px 10px -3px #4423108f;
+ }
+ .cabinet-stage.camera-wide .hall-rack {
+  filter:drop-shadow(5px 1px 4px #31100f92);
+ }
+}
+@media (max-width: 620px){
+ .pc-dialog:has(.pc-photo-machine){width:min(calc(100vw - 12px),530px)}
+ .pc-photo-machine{
+  width:100%;aspect-ratio:auto;height:min(91dvh,605px);container-type:inline-size;
+  background:#050913;--glass-top:7.75cqw;--glass-bottom:31cqw;--glass-left:13.2%;--glass-right:13.05%;
+ }
+ .pc-photo-machine::before {
+  position:absolute;inset:0;content:"";pointer-events:none;
+  background:
+   url('/proyectos/mobile/tapa.webp') center top / 100% 8.125cqw no-repeat,
+   url('/proyectos/mobile/base.webp') center bottom / 100% 31.34cqw no-repeat,
+   url('/proyectos/mobile/marco.webp') center 8.125cqw / 100% calc(100% - 39.465cqw) no-repeat;
+ }
+ .pc-photo-machine .pc-physical-decals {inset:auto 12.5% 12.6cqw;z-index:1}
+ .pc-photo-machine .pc-lid{z-index:2}
+ .pc-photo-machine .pc-folders button {min-width:0;min-height:68px;overflow-wrap:anywhere}
+ .pc-photo-machine .pc-folders button > span:not(.pc-folder-icon) {font-size:clamp(.65rem,2.6vw,.81rem);padding-inline:.14rem}
+ .pc-photo-machine .pc-folders button > small {font-size:clamp(.55rem,2.45vw,.69rem);overflow-wrap:normal}
+ .pc-photo-machine .pc-taskbar :is(.pc-start,.pc-exit){min-height:39px}
+}
+@media (max-width: 360px) {
+ .pc-photo-machine .pc-folders button>small{display:none}
+ .pc-photo-machine .pc-folders .pc-folder-icon{width:36px}
+}
+@media (max-width: 640px) {
+ /* One complete leaf, not a narrow crop of the two-page desktop photograph. */
+ .experience-pages {
+  --exp-photo:url('/libro-hoja-movil.webp');
+  background-size:100% 100%;background-position:center;
+ }
+ #experience-current {inset:8.5% 9% 10%}
+ .experience-spread{overflow:visible;perspective:none}
+ .paper-single{background:none}
+ .paper-single .experience-notes{inset:24px .12rem 35px}
+ .experience-leaf.leaf-single {
+  overflow:hidden;transform-origin:center left;will-change:clip-path;
+  animation:mobile-leaf-turn .44s cubic-bezier(.42,.06,.57,.93) both;
+ }
+ .experience-leaf.leaf-single.leaf-left {animation-name:mobile-leaf-return}
+ .leaf-single .face-back{display:none}
+ .leaf-single .face-front{background:#e8d6ae url('/libro-hoja-movil.webp') center/122% 123% no-repeat;background-clip:border-box}
+ .leaf-single .face-front::after{animation:none;background:linear-gradient(90deg,transparent 86%,#694a3370);box-shadow:inset -2px 0 #ad8858}
+ .leaf-single.leaf-left .face-front::after{background:linear-gradient(270deg,transparent 86%,#694a3370);box-shadow:inset 2px 0 #ad8858}
+}
+@keyframes mobile-leaf-turn {
+ from{clip-path:inset(0)}
+ 62%{clip-path:polygon(0 0,45% 0,38% 100%,0 100%)}
+ to{clip-path:inset(0 100% 0 0)}
+}
+@keyframes mobile-leaf-return {
+ from{clip-path:inset(0)}
+ 62%{clip-path:polygon(55% 0,100% 0,100% 100%,62% 100%)}
+ to{clip-path:inset(0 0 0 100%)}
+}
+@media (max-width: 485px) {
+ .locker-dossier[data-bound-book="formacion"] .study-pages {
+  background:url('/libro-hoja-movil.webp') center / 100% 100% no-repeat;
+  padding-inline:10%; min-height:min(420px,calc(100dvh - 80px));
+ }
+ .study-pages::before{display:none}
+}
+@media (prefers-reduced-motion: reduce) {
+ .experience-leaf.leaf-single{animation:none;display:none}
+}

@@ -1,0 +1,139 @@
+/* Inlaid enclosure: a photographed steel recess, working shelves, and real DOM controls. */
+.cabinet-stage .locker-scene .open-contents.cabinet-cavity{
+ --steel-interior:url("/locker-steel-recess.webp");isolation:isolate;border-color:#922c2b #5c161c #50171b #a84139;
+ background:radial-gradient(ellipse at 44% 3%,#e98e71 0,#a0302c 41%,#641319 76%,#391015);
+ box-shadow:inset 1px 2px 3px #ffc3a59c,0 0 0 2px #381518,0 12px 27px #210e16b8;
+}
+.cabinet-stage .locker-scene .cabinet-cavity::before{
+ inset:0;width:auto;height:auto;border-radius:0;filter:none;z-index:-2;
+ background:linear-gradient(103deg,#5a16172e 1%,transparent 35%,#290d12a8 100%),
+  linear-gradient(#8e2419,#4f1016 45% 90%,#391116);
+}
+.cabinet-stage .locker-scene .cabinet-cavity::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:2px;
+ background:radial-gradient(ellipse at 33% 0%,#ffc0a637,transparent 51%),
+  linear-gradient(95deg,#31101574,transparent 19% 83%,#23050a8c),
+  linear-gradient(0deg,#26040b95,transparent 17% 83%,#31040943);
+ box-shadow:inset 2px 2px #ffc7a67d,inset -3px -3px #2e0a10,inset 0 0 0 7px #551a2447,inset 7px 12px 23px #33071091;
+}
+.cabinet-stage .locker-scene .cavity-tag{
+ width:max-content;padding:.35em .55em;border:1px solid #bd77637d;border-radius:2px;
+ color:#fff4dc;box-shadow:0 2px 4px #340c13b3;background:#492b2be0;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row{
+ padding:0 4.5% 4.1%;background:none;box-shadow:none;min-height:0;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row::before{
+ inset:0 -3% 0 -3%;height:auto;z-index:0;border-radius:0;clip-path:none;
+ background-image:linear-gradient(90deg,#47131a3c,transparent 22% 74%,#21070c63),var(--steel-interior);
+ background-size:100% 100%,100% var(--recess-scale,375%);
+ background-position:center,var(--recess-position,center top);
+ background-repeat:no-repeat;
+ box-shadow:inset 0 -6px 5px #2b0a1160,inset 1px 1px #df765331;
+}
+.depth-shelves .shelf-row[data-row="1"]{--recess-position:center 54.5%;--recess-scale:194.5%}
+.depth-shelves .shelf-row[data-row="2"]{--recess-position:center bottom;--recess-scale:452%}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row::after{
+ z-index:3;bottom:0;left:-1.5%;right:-1.5%;min-height:4px;height:5%;max-height:10px;
+ background:linear-gradient(#ffd0b5 0 10%,#c86e59 17%,#9d302e 54%,#550f18 87%,#3b1115 100%);
+ border-color:#7b2825 #8d3838 #4d1518 #b34f44;
+ box-shadow:inset 0 1px #ffd6b282,0 3px 6px #2f0d14c8;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-name{display:none}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-folders{
+ height:94%;width:100%;grid-template-columns:repeat(2,minmax(0,.72fr)) minmax(0,1.3fr);
+ gap:2.2%;padding:0;
+}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder{
+ --folder-lean:0deg;align-self:end;align-items:center;height:100%;max-height:none;z-index:3;
+ transform:none;transition:filter .15s ease;filter:none;
+}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder:nth-child(2){--folder-lean:0deg;height:100%;transform:none}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder:is(:hover,:focus-visible,:active){transform:none;filter:brightness(1.1)}
+.cabinet-stage .depth-shelves.interior-shelves .object-folder .standing-folder{
+ display:block;width:100%;max-width:125px;height:98%;max-height:169px;min-height:40px;
+ aspect-ratio:auto;transform:none;min-width:0;isolation:isolate;filter:none;
+}
+.folder-photo,.fixed-shelf-props img{
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(1px 2px 1px #200708b5);pointer-events:none;user-select:none;
+}
+.cabinet-stage .depth-shelves.interior-shelves .standing-folder .object-caption{
+ top:auto;bottom:35%;left:50%;right:auto;transform:translateX(-50%);max-width:none;min-width:max-content;
+ rotate:-2deg;text-align:center;font-size:clamp(.61rem,1.05vw,.83rem);overflow-wrap:normal;padding:.24em .29em;
+ background:linear-gradient(115deg,#fcf0dc,#ddc8a6);border-color:#5d3f2d87;
+ box-shadow:0 1px 1px #2c120b63;
+}
+.fixed-shelf-props{
+ width:100%;height:98%;align-self:end;justify-self:center;pointer-events:none;min-width:0;
+}
+.fixed-shelf-props img{filter:drop-shadow(2px 4px 2px #1a0709aa)}
+.cabinet-stage .locker-scene .organizer-door{
+ background:#651913;border-color:#6c241a;
+ box-shadow:inset 0 0 0 1px #d9774a80,4px 9px 19px #271216ad;
+}
+.interior-door-photo{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;
+}
+.inside-photo-rail{
+ position:absolute;left:14%;width:72%;top:49%;height:22%;display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8%;z-index:4;
+}
+.organizer-door .inside-photo-rail .inside-polaroid{
+ position:relative;inset:auto;width:100%;height:100%;aspect-ratio:auto;padding:6% 6% 12%;rotate:0;min-height:0;
+ border-color:#a5806d;background:#f2e7d4;box-shadow:2px 4px 5px #361419a0;
+}
+.organizer-door .inside-photo-rail .inside-polaroid::before{display:none}
+.organizer-door .inside-polaroid-portrait img{object-position:50% 22%}
+.silver-stars{position:absolute;display:flex;align-items:center;justify-content:space-between;inset:-9% 12% auto;z-index:2;filter:drop-shadow(1px 2px 1px #352627)}
+.silver-stars i{
+ display:block;width:22%;aspect-ratio:1;rotate:8deg;
+ clip-path:polygon(50% 0,62% 34%,100% 36%,71% 60%,80% 98%,50% 77%,20% 98%,29% 60%,0 36%,38% 34%);
+ background:conic-gradient(from 12deg,#f4e7e3,#6f7075 14%,#f7f0e9 28%,#a5a2a5 46%,#f0e5e4 63%,#757278 80%,#e3d8d7);
+}
+.silver-stars i:nth-child(2){width:16%;rotate:-7deg}
+.silver-stars i:nth-child(3){rotate:12deg}
+.cabinet-stage .locker-scene .organizer-door .inside-photo-note{top:74%;left:18%;width:62%;min-height:8%;rotate:-3deg}
+.organizer-door .inside-rock-vinyl{inset:25% 3% 55% 78%}
+.organizer-door .inside-rock-vinyl .rs-web-sticker{width:78%}
+.organizer-door .inside-spider-sticker{left:6%;top:29%;width:15%;rotate:-8deg}
+.organizer-door .inside-archive-stamp{left:8%;top:43%;rotate:0}
+@media(max-width:650px){
+ .cabinet-stage .depth-shelves.interior-shelves .standing-folder .object-caption{font-size:clamp(.54rem,2vw,.76rem)}
+ .cabinet-stage .depth-shelves.interior-shelves .shelf-row{padding-inline:4%}
+}
+/* The view, not the physical files, moves toward the reader. */
+@media(prefers-reduced-motion:no-preference){
+ .locker-dossier[open] .dossier-paper{animation:archive-focus-in .19s ease-out both}
+ @keyframes archive-focus-in{from{opacity:.65;transform:scale(.975)}to{opacity:1;transform:none}}
+}
+
+/* Die-cut pieces sit on the steel where the taped slogan used to go. */
+.organizer-door .inside-rock-cluster{
+ position:absolute;z-index:5;top:75%;left:13%;width:73%;height:12%;pointer-events:none;
+}
+.inside-rock-cluster svg{position:absolute;height:100%;overflow:visible;filter:drop-shadow(1px 3px 2px #350d16bb)}
+.inside-rock-cluster .rock-matte{fill:#202026;stroke:#efdfbe;stroke-width:4;stroke-linejoin:round}
+.inside-rock-guitar{left:3%;top:-6%;width:40%;rotate:-20deg}
+.inside-rock-bolt{left:38%;top:17%;width:22%;height:68%!important;rotate:10deg}
+.inside-rock-pick{left:60%;top:4%;width:36%;height:80%!important;rotate:15deg}
+
+/* Photographic die cuts on the door: neither the portrait nor the mirror is covered. */
+.organizer-door :is(.door-calca-heart,.door-calca-tape,.inside-rock-cluster img){
+ position:absolute;object-fit:contain;filter:drop-shadow(1px 2px 2px #350b13bf);pointer-events:none;
+}
+.organizer-door .door-calca-heart{top:29%;left:4%;width:15%;height:12%;rotate:-9deg}
+.organizer-door .door-calca-tape{top:25%;right:4%;width:19%;height:12%;rotate:9deg}
+.organizer-door .inside-rock-cluster{left:13%;width:71%;top:73.5%;height:13%}
+.inside-rock-cluster .door-calca-guitar{left:4%;top:0;width:51%;height:96%;rotate:-9deg}
+.inside-rock-cluster .door-calca-pick{right:4%;top:9%;width:36%;height:80%;rotate:12deg}
+
+/* The selected STOP artwork sits where the sample's logo was. */
+.organizer-door .door-stop-shadow{
+ position:absolute;left:9%;top:48%;width:30%;aspect-ratio:1;z-index:3;
+ pointer-events:none;rotate:-7deg;filter:drop-shadow(1px 3px 2px #3a100ec9);
+}
+.organizer-door .door-stop-decal{
+ display:block;width:100%;height:100%;object-fit:contain;
+ clip-path:polygon(5.1% 30%,33% 5.9%,67.6% 6.4%,94.6% 34.1%,94.5% 72%,69% 94.6%,29.7% 94.6%,5% 73%);
+}

@@ -1,0 +1,74 @@
+/* Printed gig-pass lettering, metal latch, and personal details on the neighboring doors. */
+.retro-door .cover-namecard{
+ left:31.8%;width:39%;height:12.3%;rotate:2deg;grid-template-rows:29% 1fr;
+ border:.4cqw solid #262025;border-radius:0;
+ background:repeating-linear-gradient(112deg,#ffeeda08 0 .3cqw,transparent .3cqw .75cqw),#232126;
+ color:#fff2d7;box-shadow:.65cqw .85cqw #530a15,1cqw 1.3cqw 2cqw #420b14bf;
+}
+.retro-door .cover-namecard span{
+ background:#eedac1;color:#2a2126;font:900 2.65cqw/1 ui-monospace,monospace;letter-spacing:.18em
+}
+.retro-door .cover-namecard b{
+ place-items:center;white-space:nowrap;text-transform:uppercase;
+ font:950 5.05cqw/.9 Impact,'Arial Narrow',system-ui,sans-serif;font-style:italic;letter-spacing:-.028em;
+ text-shadow:.32cqw .30cqw #aa344d;
+}
+.cabinet-stage .cavity-header{justify-content:space-between;gap:.3rem}
+.cabinet-latch{
+ position:relative;display:inline-flex;align-items:center;gap:.32rem;z-index:4;
+ min-width:44px;min-height:44px;padding:3px 6px;
+ border:1px solid #711e27;border-radius:5px;
+ background:linear-gradient(149deg,#541823,#2a1518);box-shadow:inset 0 1px #b55e59,2px 3px 5px #4a1114;
+ color:#fff4dd;font:850 clamp(.74rem,1.6vw,.89rem)/1 var(--sans);cursor:pointer;
+}
+.latch-hardware{
+ display:grid;place-items:center;width:clamp(26px,4.5vw,37px);aspect-ratio:1;
+ color:#292028;border:1px solid #643526;border-radius:4px;transform-origin:right;
+ background:repeating-linear-gradient(92deg,transparent 0 2px,#634a2b15 2px 3px),linear-gradient(150deg,#f4d4a3,#aa7e4d 72%,#ecd2ac);
+ box-shadow:inset 1px 1px #fff1d4,1px 2px #200e11;transition:transform .22s ease,filter .22s ease;
+}
+.latch-hardware svg{width:76%;height:76%}
+@media(hover:hover){.cabinet-latch:hover .latch-hardware{transform:perspective(60px) rotateY(-20deg);filter:brightness(1.15)}}
+.cabinet-latch:active .latch-hardware{transform:perspective(60px) rotateY(-32deg) scale(.94)}
+.cabinet-latch:focus-visible{outline:3px solid #fff1b8;outline-offset:3px}
+.hall-neighbor{position:relative;overflow:hidden;isolation:isolate}
+.hall-slot{grid-row:2;grid-column:1}
+.locker-decal,.locker-decal-tape{position:absolute;filter:drop-shadow(1px 2px 2px #260d15b8)}
+.locker-decal{
+ display:grid;justify-items:center;width:42%;padding:1.5% 1% 5%;
+ color:#eee5bf;background:#23302a;border:1px solid #ecd8b0;
+ clip-path:polygon(2% 1%,95% 0,100% 91%,92% 100%,1% 97%,0 10%)
+}
+.decal-art{width:79%;display:block;max-height:7svh}
+.locker-decal b,.locker-decal-tape{font:900 clamp(.32rem,.78vw,.72rem)/1 'Arial Narrow',system-ui,sans-serif;letter-spacing:.06em;text-align:center}
+.locker-decal-tape{padding:3% 4%;background:#d3b787;color:#322620;max-width:78%;white-space:nowrap}
+.decal-skater .locker-decal{left:16%;top:53%;rotate:-13deg}
+.decal-skater .locker-decal-tape{left:49%;top:78%;rotate:11deg;background:#c9d5a1}
+.decal-soft .locker-decal{right:12%;top:48%;rotate:11deg;background:#f4d1dc;color:#602a4f;border-color:#fff0d6}
+.decal-soft .locker-decal-tape{left:12%;top:76%;rotate:-10deg;background:#ede2fa;color:#592e51}
+.decal-basket .locker-decal{left:44%;top:62%;rotate:9deg;background:#4a3049;color:#fce6ad}
+.decal-basket .locker-decal-tape{left:11%;top:54%;rotate:-8deg;background:#f2cf98}
+@media(prefers-reduced-motion:reduce){.latch-hardware{transition:none}}
+
+/* Keep the control and its label in HTML; only the folder material is photographic. */
+.cabinet-stage .interior-shelves .shelf-folders{
+ grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.19fr)
+}
+.cabinet-stage .interior-shelves .object-folder{justify-content:end;min-height:44px}
+.cabinet-stage .interior-shelves .object-folder .real-folder{
+ width:100%;max-width:148px;aspect-ratio:1.3;height:auto;display:grid;align-items:center;position:relative;
+ transform:rotate(var(--folder-lean));isolation:isolate
+}
+.folder-paper-cutout{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.cabinet-stage .interior-shelves .real-folder .object-caption{
+ position:absolute;left:8%;right:13%;top:44%;width:max-content;max-width:79%;padding:.28em .42em;
+ writing-mode:horizontal-tb;transform:none;white-space:normal;overflow-wrap:anywhere;text-align:left;
+ color:#282029;border:1px solid #916a62;border-radius:1px;background:#f3e8c8;
+ box-shadow:1px 2px #46273760;font:900 clamp(.64rem,1.35vw,.88rem)/1.05 var(--sans);rotate:-4deg
+}
+@media(max-width:650px){
+ .cabinet-stage .interior-shelves .real-folder .object-caption{font-size:clamp(.62rem,2.6vw,.78rem);left:6%;max-width:88%}
+}
+/* The cavity is decorative by default; enable only this control when open. */
+.cabinet-stage.cabinet-is-open .cabinet-latch{pointer-events:auto}
+.retro-door .cover-namecard{grid-template-rows:1fr}

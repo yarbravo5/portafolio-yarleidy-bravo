@@ -1,0 +1,57 @@
+.stage-retro{background:radial-gradient(ellipse at 50% 20%,#875057,#47232d 57%,#211820)}
+.stage-retro .photo-wall{opacity:.52}
+.stage-retro .photo-wall i{background:repeating-linear-gradient(96deg,#eec6ba08 0 1px,transparent 1px 3px),linear-gradient(110deg,#925257,#6c343a 65%,#4e242c);border-color:#4b2029;box-shadow:inset 4px 0 #d7a7a740,inset -5px 0 #3b182882,3px 8px 10px #27171d8e}
+.stage-retro .photo-wall i::before,.stage-retro .photo-wall i::after{background:repeating-linear-gradient(0deg,#4c202dc9 0 2px,#a873776d 2px 3px,transparent 3px 6px)}
+.stage-retro .locker-frame{width:min(calc((100svh - 34px) * .6666667),620px,100%);box-shadow:0 13px 44px #190e17aa,0 0 0 1px #c085857a}
+.stage-retro .locker-scene{aspect-ratio:2/3;background:#a51c23}
+.stage-retro .locker-photo{visibility:hidden}
+.closed-cover{background:none}
+.retro-door{position:absolute;inset:0;isolation:isolate;container-type:inline-size;transform-origin:right center;background:#a51c23}
+.retro-art{display:block;width:100%;height:100%;object-fit:cover}
+.scene-open .retro-door{animation:retro-swing .39s ease-in both}
+@keyframes retro-swing{from{transform:none}to{transform:perspective(900px) rotateY(76deg)}}
+.cover-title{position:absolute;z-index:1;top:29%;left:6%;right:6%;display:grid;justify-items:center;gap:2.5cqw;margin:0;text-align:center;color:#292929;line-height:.97;letter-spacing:0}
+.cover-line{display:flex;justify-content:center;align-items:center;gap:0;white-space:nowrap}
+.letter-cut{--nudge:0;display:inline-grid;place-items:center;position:relative;min-width:6cqw;padding:.035em .105em .075em;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:11cqw;font-weight:950;line-height:.96;transform:translateY(calc(var(--nudge) * 1cqw)) rotate(var(--tilt));isolation:isolate;filter:drop-shadow(1px 2px 1px #360a0deb)}
+.letter-cut::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(16deg,#42221108 0 1px,transparent 1px 3px),linear-gradient(108deg,#ffffff20,transparent 42%,#421b1010),var(--paper);clip-path:polygon(1% 1%,96% 0,100% 93%,81% 99%,2% 95%,0 68%)}
+.letter-cut:nth-child(2n){font-family:Georgia,'Times New Roman',serif;--nudge:.65}
+.letter-cut:nth-child(3n){font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:10.5cqw;--nudge:-.9}
+.letter-cut:nth-child(5n){font-family:var(--pixel);font-size:11.7cqw;--nudge:.7}
+.letter-cut:nth-child(6){min-width:4.3cqw;padding-inline:.08em}
+.cover-line:nth-child(2) .letter-cut{font-size:13cqw}
+@media(max-width:620px){.stage-retro .locker-frame{width:min(100%,440px,calc((100svh - 24px) * .666667))}}
+.cover-title{top:31%;gap:3cqw}
+.letter-cut{font-size:13cqw}
+.letter-cut:nth-child(3n){font-size:12.5cqw}
+.letter-cut:nth-child(5n){font-size:13.6cqw}
+.cover-line:nth-child(2) .letter-cut{font-size:15.1cqw}
+
+/* Spanish paper labels placed on the clean steel, not embedded in the photo. */
+.retro-door .cover-polaroid{
+ left:70.1%;top:68.1%;width:25.5%;height:21.4%;margin:0;
+ padding:1.75cqw 1.75cqw .85cqw;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.45cqw;
+ overflow:visible;clip-path:none;background:#efe0bd;
+ box-shadow:.7cqw 1cqw 1.2cqw #380e10aa,inset 0 0 .25cqw #a4624d8c;
+ border-radius:.2cqw;transform:translate(-50%,-50%) rotate(12deg);
+}
+.retro-door .cover-polaroid::before{
+ content:"";position:absolute;left:29%;top:-5%;width:46%;height:13%;z-index:1;rotate:-5deg;
+ background:repeating-linear-gradient(92deg,#846c4a18 0 1px,transparent 1px 3px),#d5ae71b9;
+ clip-path:polygon(0 4%,99% 0,97% 25%,100% 44%,96% 66%,100% 92%,2% 100%,4% 73%,0 50%,3% 22%);
+}
+.retro-door .cover-polaroid img{min-height:0;object-position:center 36%;border:1px solid #8b7657}
+.cover-polaroid figcaption{
+ text-align:center;color:#392720;font:700 2.85cqw/.97 var(--hand);white-space:nowrap;
+}
+.cover-namecard{
+ position:absolute;z-index:1;left:31.2%;top:70%;width:31%;height:11.8%;
+ transform:translate(-50%,-50%) rotate(-12deg);display:grid;grid-template-rows:40% 1fr;
+ text-align:center;border-radius:1.6cqw;border:1px solid #ffd9a57e;
+ color:#5b3029;background:linear-gradient(135deg,#fbe2b3,#d4ab79);
+ box-shadow:.7cqw .9cqw .9cqw #390c0eb0,inset 0 0 1.1cqw #945a3a66;overflow:hidden;
+}
+.cover-namecard span{
+ display:grid;place-items:center;background:linear-gradient(122deg,#aa492f,#823024);color:#fff2cf;
+ font:800 3.07cqw/1 Nunito,sans-serif;letter-spacing:.10em;
+}
+.cover-namecard b{display:grid;place-items:center;font:700 7.1cqw/.96 var(--hand);}

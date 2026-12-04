@@ -1,0 +1,42 @@
+/* Fichas de cartulina que salen del archivador. */
+.project-folder-content{max-width:58rem;margin-inline:auto;color:#382b42}
+.project-folder-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem}
+.project-folder-heading h2{margin:0}
+.project-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:0 .2rem}
+.project-index button{min-width:0;min-height:44px;padding:.45rem .3rem;border:1px solid #8a785e;border-bottom:0;border-radius:9px 12px 0 0;background:#ebdfc9;color:#544532;font:700 .88rem/1.12 Nunito,system-ui;text-align:center;box-shadow:inset 0 -3px #654d302e}
+.project-index button[aria-pressed=true]{color:#173f37;background:#a8e3c3;box-shadow:inset 0 3px #ffffff65}
+.project-index button[data-project=tracker][aria-pressed=true]{color:#503560;background:#e1c8f3}
+.project-dossier{--case-tint:#a8e3c3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.7rem 1.1rem;position:relative;padding:.9rem;border:1px solid #ac9b81;border-radius:4px 9px 7px 5px;background:repeating-linear-gradient(0deg,transparent 0 23px,#c5b9a432 24px,#fdf8eb00 25px),#fdf8eb;box-shadow:0 3px #d9ccb6,0 7px 10px #564a3231;animation:case-file-in .4s cubic-bezier(.2,.76,.35,1) both}
+.project-dossier[data-project=tracker]{--case-tint:#e1c8f3}
+.case-heading{grid-column:1/-1;border-left:4px solid var(--case-tint);padding-left:.6rem}
+.case-heading h3{margin:0 0 .3rem;color:#164985;font:700 clamp(1.4rem,4vw,2.3rem)/1.04 var(--pixel);letter-spacing:-.015em}
+.case-heading p{margin:0;font:400 1rem/1.38 Nunito,system-ui}
+.case-heading .case-source{margin:0 0 .25rem;font-weight:700;font-size:.8rem;color:#554460}
+.case-photo{margin:0;min-width:0;align-self:start;padding:.35rem;background:#fffdf4;border:1px solid #baac90;border-radius:3px;box-shadow:1px 3px 5px #564b3647;rotate:-1deg}
+.case-photo button{position:relative;display:block;width:100%;min-height:44px;padding:0;border:0;background:#253a37;color:#fff;border-radius:2px;text-align:left}
+.case-photo button>span{position:absolute;right:4px;top:4px;z-index:1;padding:.25rem .4rem;background:#f9f0db;color:#412d43;border:1px solid #69526b;border-radius:3px;font-size:.76rem;font-weight:700}
+.case-photo .art,.case-photo img{width:100%;display:block;aspect-ratio:1.9;border:2px solid #e7b738;border-radius:2px;overflow:hidden;object-fit:contain}
+.case-photo figcaption,.case-dialog p{padding:.32rem .15rem .04rem;font:700 .8rem/1.22 Nunito,system-ui;color:#5d4b49}
+.case-notes{min-width:0;font:400 1rem/1.45 Nunito,system-ui}
+.case-notes dl{margin:0 0 .6rem}
+.case-notes dt{display:table;margin:0 0 .21rem;padding:0 .28rem;background:var(--case-tint);border-radius:2px;font-weight:700}
+.case-notes dd{margin:0 0 .65rem}
+.case-repo{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .65rem;background:#dfd1fa;color:#412766;border:1px solid #9173b8;border-radius:4px;font-weight:700;text-underline-offset:3px}
+.case-dialog{width:min(90vw,46rem);max-height:90svh;padding:0;border:2px solid #74614d;border-radius:12px;background:#f9f1e0;color:#372943;box-shadow:0 15px 55px #11182790}
+.case-dialog::backdrop{background:#172438cc}
+.case-dialog-frame{padding:clamp(.55rem,3vw,1.15rem)}
+.case-dialog header{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.6rem}
+.case-dialog h3{margin:0;font:700 clamp(1.2rem,5vw,1.8rem) var(--pixel);color:#164985}
+.case-dialog button{min-height:44px;padding:.4rem .7rem;border:1px solid #69526b;border-radius:5px;background:#e2d3f0;font-weight:700}
+.case-dialog .art,.case-dialog img{display:block;width:100%;aspect-ratio:1.85;object-fit:contain}
+@keyframes case-file-in{from{opacity:.45;transform:translateY(8px) rotate(-.6deg)}to{opacity:1;transform:none}}
+@media(max-width:620px){
+ .project-dossier{grid-template-columns:minmax(0,1fr);gap:.5rem;padding:.6rem}
+ .case-photo{rotate:0}
+}
+@media(max-width:560px){
+ .cabinet.opened.cabinet-projects{width:min(96vw,520px);grid-template-columns:minmax(0,1fr) 51px}
+ .cabinet-projects.opened .door-frame{width:51px}
+ .cabinet-projects .paper-stack #sheet-proyectos{height:clamp(320px,calc(100svh - 235px),660px);padding:11px 6px 16px}
+}
+@media(prefers-reduced-motion:reduce){.project-dossier{animation:none}}

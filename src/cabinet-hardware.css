@@ -1,0 +1,65 @@
+/* A bent steel crossbar, inset engraved badge, and a mounted cast bolt. */
+.cabinet-stage .locker-scene .cavity-header{
+ position:relative;isolation:isolate;gap:8px;padding:3px 7px 5px;margin:0 0 4px;align-items:center;
+}
+.cabinet-stage .locker-scene .cavity-header::before{
+ content:"";position:absolute;inset:-1px -3px 1px;z-index:-2;border-radius:2px 2px 0 0;
+ background:
+  linear-gradient(90deg,#350b0e80,transparent 10% 88%,#22070ca8),
+  repeating-linear-gradient(114deg,#fff6df15 0 1px,transparent 1px 4px),
+  linear-gradient(#ffc1a4 0 3%,#ac4736 5%,#751f20 20%,#8d3228 65%,#5c161c 79%,#371014 94%,#d3785e 96%,#381218);
+ box-shadow:inset 1px 1px #e99f7b,0 4px 3px #24090bd0,0 7px 10px #220a0f90;
+}
+.cabinet-stage .locker-scene .cavity-header::after{
+ content:"";position:absolute;z-index:-1;inset:auto -3px -2px;height:6px;clip-path:polygon(0 0,100% 0,98% 100%,2% 100%);
+ background:linear-gradient(#25090d,#742320 78%,#bc6551);box-shadow:0 4px 4px #2a0d10;
+}
+.cabinet-stage .locker-scene .cavity-tag{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;min-width:0;width:max-content;
+ padding:.36em .42em;align-items:center;border:1px solid #bba78d;border-bottom-color:#614b41;
+ background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 3px),linear-gradient(150deg,#9b8979,#72645c 62%,#a39481);
+ border-radius:2px;color:#fff3df;box-shadow:inset 0 1px #e4d3ab,1px 3px #42322e,2px 5px 4px #22090cbf;
+ text-shadow:0 -1px #3e3029;font-size:clamp(.57rem,1.6vw,.84rem);
+}
+.cavity-tag b{font-weight:850}
+.cabinet-stage .cavity-header .cavity-tag i{
+ width:clamp(4px,1.2vw,7px);height:auto;aspect-ratio:1;border-radius:50%;background:
+ linear-gradient(137deg,transparent 38%,#54443b 43% 56%,transparent 62%),
+ radial-gradient(circle at 35% 30%,#e9e0cc,#85776c 70%,#483b36);
+ box-shadow:1px 1px 1px #211614;
+}
+.cabinet-stage .cavity-header .cabinet-latch{
+ min-height:44px;flex:none;color:#fcf0dd;background:
+ linear-gradient(96deg,#d6ad7f1a,transparent 20% 78%,#130a0bb7),linear-gradient(#816754,#4f3a30 22%,#34241f 80%,#271b18);
+ border:1px solid #b49373;border-right-color:#4e2f21;border-bottom-color:#351c17;
+ box-shadow:inset 1px 1px #c6a581,2px 4px #382324,3px 6px 5px #240c11c9;
+}
+.cabinet-stage .cavity-header .latch-hardware{
+ position:relative;background:repeating-linear-gradient(0deg,#4d384323 0 1px,transparent 1px 3px),linear-gradient(130deg,#e5d1a7,#ac8d61 71%,#7a5b45);
+ border-color:#e1c59c #675043 #61463b #cdb48e;box-shadow:inset 1px 1px #fff6dc,2px 3px #3c2c26;
+}
+.cavity-header .latch-hardware::after{
+ content:"";position:absolute;right:-2px;top:13%;bottom:13%;width:3px;border-radius:1px;
+ background:linear-gradient(#2a2524,#e5dad0 24%,#67605a 47%,#c4b8a9 79%,#373030);
+ box-shadow:1px 1px 2px #201414;
+}
+@media(max-width:650px){
+ .cabinet-stage.camera-near{
+  --near-base:min(86.8svh,calc(100svh - 34px));
+  --opened-mobile-w:min(var(--near-w),70vw);
+ }
+ .cabinet-stage.camera-near .locker-frame{top:calc(var(--near-base) - var(--near-w)*.75)}
+ .cabinet-stage.camera-near.cabinet-is-open .locker-frame{top:calc(var(--near-base) - var(--opened-mobile-w)*.75)}
+ .cabinet-stage.camera-near .locker-frame::before{
+  content:"";position:absolute;z-index:-2;bottom:-12px;left:1%;right:-2%;height:16px;
+  border:1px solid #392521;border-top-color:#6e392e;border-radius:2px 2px 4px 4px;
+  background:repeating-linear-gradient(115deg,#b6816720 0 1px,transparent 1px 4px),linear-gradient(#3c2322 0 10%,#5a302a 16%,#3d2423 55%,#1d1514 100%);
+  box-shadow:1px 3px 2px #241917b5,8px 9px 11px #20171079;
+ }
+ .cabinet-stage.camera-near .locker-frame::after{
+  content:"";position:absolute;z-index:-3;bottom:-21px;left:2%;right:-11%;height:19px;border-radius:50%;
+  background:#231717a6;filter:blur(5px);
+ }
+ .cabinet-stage .locker-scene .cavity-header{margin-bottom:3px;padding-inline:4px}
+ .cabinet-stage .cavity-header .cabinet-latch{padding-inline:4px;gap:3px}
+}

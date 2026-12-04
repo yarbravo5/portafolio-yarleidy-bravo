@@ -1,0 +1,33 @@
+/* Optional utilities sit apart from the cabinet's navigation. */
+.portfolio-quick-entry{
+ position:fixed;z-index:4;inset:max(.85rem,env(safe-area-inset-top)) max(.85rem,env(safe-area-inset-right)) auto auto;
+ min-height:44px;display:inline-flex;align-items:center;gap:.42rem;padding:.42rem .8rem;
+ color:#ffebca;background:#392326;border:1px solid #bf9070;border-radius:3px;
+ font:850 .81rem/1.15 var(--sans);text-decoration:none;box-shadow:0 3px 5px #210a0ad1;
+}
+.portfolio-quick-entry:hover{background:#57292c;color:#fff3d9}
+.portfolio-quick-entry:focus-visible{outline:2px solid #ffdfab;outline-offset:3px}
+.portfolio-quick-entry svg,.locker-history svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.locker-header-controls{display:flex;align-items:center;gap:clamp(2px,.75vw,8px)}
+.locker-history{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:3px 7px;
+ color:#ffe8c8;background:#432329;border:1px solid #b07b60;border-radius:3px;
+ font:850 .72rem/1 var(--sans);cursor:pointer;box-shadow:inset 0 1px #e9babe57;
+}
+.locker-history:is(:hover,:focus-visible){background:#62303b;outline-offset:2px}
+.revision-diary .portfolio-editor-header h2{font:800 clamp(1.4rem,3.4vw,2.05rem)/1 Georgia,serif;color:#452321;letter-spacing:-.025em;margin:.18rem 0 0}
+.revision-guidance{margin:.8rem 0 .55rem}
+.revision-list{display:grid;gap:6px;padding:0;margin:.52rem 0;list-style:none}
+.revision-list li{
+ display:flex;justify-content:space-between;align-items:center;gap:.65rem;
+ padding:.4rem .5rem;border-left:3px solid #a16556;background:#fff8e6a8;
+}
+.revision-list li div{display:grid;gap:.26rem;min-width:0}
+.revision-list b,.revision-list span{overflow-wrap:anywhere}
+.revision-list span{font:750 .74rem/1.2 var(--sans);color:#674537}
+.revision-list button{padding:.28rem .44rem;font-size:.79rem;flex:none}
+.revision-diary .revision-notice{padding:.47rem .55rem;background:#e6ead1;color:#283a27;border-left:3px solid #667c4d;font-weight:850}
+@media(max-width:620px){.locker-history span{display:none}.locker-history{min-width:32px;padding:3px}.locker-history svg{width:16px;height:16px}}
+@media(max-width:390px){.portfolio-quick-entry{inset:max(.48rem,env(safe-area-inset-top)) max(.48rem,env(safe-area-inset-right)) auto auto;font-size:.78rem}}
+/* The locker scene is pointer-transparent except for interactive controls. */
+.locker-history,.revision-diary[open]{pointer-events:auto}

@@ -1,0 +1,185 @@
+/* Recortes de fanzine: sin cursiva en los títulos ni en los rótulos del diario. */
+.journal-modal{--journal-ink:Impact,Haettenschweiler,'Arial Narrow','Nunito',sans-serif}
+.journal-modal :is(.journal-book-title,.journal-preview figcaption,.journal-caption){
+ font-family:var(--journal-ink);font-style:normal;font-weight:900;letter-spacing:.035em;text-transform:uppercase;
+}
+.journal-modal .journal-book-title{color:#572021;text-shadow:1px 1px #eed5ad}
+.journal-modal .journal-preview figcaption{line-height:1.13}
+
+@font-face{
+ font-family:ExperienceHand;src:url('/tipografias/experiencia-caveat.woff2') format('woff2');
+ font-style:normal;font-weight:700;font-display:swap;
+}
+/* Volvemos al mismo cuaderno fotografiado de Sobre mí. */
+.experience-journal{--experience-hand:ExperienceHand, cursive;width:min(100%,51rem);margin-inline:auto;--exp-ink:#352722;--exp-rust:#68292e;--exp-paper:#f8e6c3}
+.experience-header{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:0 .15rem .2rem}
+.experience-header h2{font-family:var(--journal-ink);font-size:clamp(1.45rem,5vw,3rem);letter-spacing:.02em;white-space:nowrap;overflow-wrap:normal;margin:0}
+.experience-header .journal-actions{margin:0}
+.experience-header .journal-actions .journal-back{
+ position:relative;isolation:isolate;padding:.35rem .75rem;color:#342620;border:0;border-radius:0;
+ background:none;box-shadow:none;text-shadow:none;font-weight:900;font-size:.87rem;
+}
+.experience-header .journal-back::before{
+ content:"";position:absolute;z-index:-1;inset:4px 1px;transform:rotate(2deg);
+ background:repeating-linear-gradient(100deg,#68492619 0 1px,transparent 1px 5px),linear-gradient(135deg,#f1dab1,#b79468);
+ clip-path:polygon(1% 11%,13% 5%,21% 8%,32% 1%,55% 5%,79% 1%,98% 8%,100% 92%,88% 96%,77% 92%,65% 99%,35% 95%,18% 98%,0 91%);
+}
+.experience-header .journal-back-icon{color:#712e32}
+.experience-perspective{padding:0}
+.experience-perspective .journal-book{aspect-ratio:auto;--book-rest:rotateZ(0deg)}
+.experience-pages{
+ --exp-photo:url('/diario-abierto.webp');position:relative;display:block;
+ block-size:min(clamp(440px,72dvh,510px),calc(100dvh - 102px));padding:0;
+ background:var(--exp-photo) center /100% 100% no-repeat;
+}
+
+/* Pestañas de archivo sujetas al borde, con el logo como único rótulo. */
+.experience-index{
+ position:absolute;z-index:3;display:flex;align-items:end;gap:.42rem;left:9%;top:-3px;
+}
+.experience-tab{
+ --tab-top:#f5ddb0;--tab-base:#c8a273;--tab-angle:-3deg;
+ position:relative;display:grid;place-items:center;width:clamp(62px,9.5vw,85px);
+ height:44px;padding:0 9px 4px;border:0;background:none;isolation:isolate;
+ cursor:pointer;transform:rotate(var(--tab-angle));
+}
+.experience-tab.brand-colsanitas{
+ --tab-top:#eadcbd;--tab-base:#bdab88;--tab-angle:2deg;width:clamp(91px,13vw,118px);
+}
+.experience-tab::before{
+ content:"";position:absolute;inset:2px 0 5px;z-index:-1;border-radius:5px 7px 3px 2px;
+ background:repeating-linear-gradient(105deg,#5c432017 0 1px,transparent 1px 4px),linear-gradient(166deg,var(--tab-top),var(--tab-base));
+ border:1px solid #5f472998;box-shadow:inset 0 1px #fff4d9ad,inset 0 -3px #79563832,1px 3px 4px #2a1a1380;
+}
+.experience-tab::after{
+ content:"";position:absolute;left:75%;top:-2px;width:8px;height:16px;pointer-events:none;
+ border:1.5px solid #5f4f38;border-left-color:#c8b588;border-top-color:#d8c69e;
+ border-radius:5px;transform:rotate(10deg);box-shadow:1px 1px 1px #3c25145e;
+}
+.experience-tab img{width:100%;max-height:23px;object-fit:contain}
+.experience-tab.brand-gse img{max-width:53px}
+.experience-tab[aria-pressed=true]{translate:0 -3px}
+.experience-tab[aria-pressed=true]::before{border-bottom:3px solid #843e39}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .experience-tab{transition:translate .18s ease,transform .18s ease}
+ .experience-tab:hover{translate:0 -7px;transform:rotate(0)}
+}
+
+/* La veta fotográfica se toma del mismo cuaderno, alineada en ambas caras. */
+#experience-current{position:absolute;inset:6% 8.8% 8%;isolation:isolate}
+.experience-spread{position:absolute;inset:0;perspective:1600px;overflow:clip}
+.experience-paper,.experience-leaf{position:absolute;inset-block:0;width:50%}
+.experience-paper{
+ background-image:var(--exp-photo);background-repeat:no-repeat;
+ background-size:242.7184% 116.2791%;background-position:var(--paper-x) 42.8571%;
+}
+.paper-left{left:0;--paper-x:14.966%}
+.paper-right{right:0;--paper-x:85.034%}
+.paper-single{
+ width:100%;left:0;--paper-x:50%;background-size:121.3592% 116.2791%;
+}
+.experience-notes{
+ position:absolute;inset:23px 10% 37px;align-content:center;display:grid;gap:.52rem;
+ min-width:0;color:#352725;font-family:var(--experience-hand);
+}
+.paper-left .experience-notes{left:1.75%;right:10.9%}
+.paper-right .experience-notes{left:10.9%;right:0}
+.experience-company{padding:.05rem .25rem .1rem .32rem;rotate:-2deg}
+.experience-kicker{display:block;margin:0 0 .16rem;color:#77383e;font:700 1.16rem/1.04 var(--experience-hand)}
+.experience-notes h3,.experience-notes h4{
+ font:900 clamp(1.18rem,2.8vw,1.9rem)/1.08 var(--sans);letter-spacing:-.025em;color:#67282e;
+ margin:0 0 .32rem;overflow-wrap:break-word;
+}
+.experience-note-heading h3,.experience-note h4{
+ text-decoration:underline 1px #a56a5c;text-underline-offset:.16em;
+}
+.experience-company p{
+ font:700 clamp(1.15rem,2.42vw,1.51rem)/1.08 var(--experience-hand);margin:.14rem 0;overflow-wrap:break-word;
+}
+.experience-company .experience-date{margin-top:.42rem;color:#6a3935;font-size:1.09rem}
+.experience-note p{
+ color:#352725;font:400 clamp(1rem,2.05vw,1.16rem)/1.29 Georgia,'Times New Roman',serif;
+ margin:0;overflow-wrap:break-word;
+}
+.experience-leaf{
+ z-index:2;transform-style:preserve-3d;pointer-events:none;
+ animation:experience-leaf-turn .66s cubic-bezier(.43,.02,.45,1) both;
+}
+.experience-leaf.leaf-right{left:50%;transform-origin:left center;--leaf-tilt:-180deg}
+.experience-leaf.leaf-left{right:50%;transform-origin:right center;--leaf-tilt:180deg}
+.experience-leaf .experience-paper{width:100%;inset-inline:0;backface-visibility:hidden}
+.experience-leaf .face-back{transform:rotateY(180deg)}
+.experience-leaf .experience-paper::after{
+ content:"";pointer-events:none;position:absolute;inset:0;
+ background:linear-gradient(90deg,#41281f55,transparent 21%,#ffedbd32 74%,#563b2a44);
+ animation:experience-leaf-light .66s ease-in-out both;
+}
+@keyframes experience-leaf-turn{
+ from{transform:rotateY(0)}
+ to{transform:rotateY(var(--leaf-tilt))}
+}
+@keyframes experience-leaf-light{0%,100%{opacity:0}45%,65%{opacity:1}}
+.experience-leaf.leaf-single{width:100%;inset-inline:0}
+.experience-leaf.leaf-single.leaf-right{--leaf-tilt:-107deg}
+.experience-leaf.leaf-single.leaf-left{--leaf-tilt:107deg}
+
+.experience-pager{
+ position:absolute;z-index:3;bottom:4.7%;inset-inline:8.8%;display:grid;grid-template-columns:44px 1fr 44px;
+ align-items:center;color:#4e2f28;
+}
+.experience-pager>span{justify-self:center;font:700 1rem/1.1 var(--experience-hand)}
+.experience-pager button{
+ display:grid;place-items:center;padding:0;width:44px;height:44px;cursor:pointer;
+ border:1px solid #6f3d34;border-radius:50%;font:900 1.8rem/1 var(--sans);color:#611f28;
+ background:radial-gradient(ellipse at 26% 21%,#fff2ce,#e4c492 65%,#c59c66);
+ box-shadow:inset 0 0 0 2px #f5dbaf,inset 0 0 0 3px #9f6e5a,0 2px 3px #4527195e;
+}
+.experience-pager button span{margin-top:-2px;text-shadow:0 1px #fff3cd}
+.experience-pager button[aria-disabled=true]{
+ cursor:default;color:#795b50;border-color:#9a7b66;background:#e1cca5;
+ box-shadow:inset 0 0 0 3px #eeddba,0 1px 2px #4527194d;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .experience-pager button{transition:transform .18s ease,box-shadow .18s ease}
+ .experience-prev:hover:not([aria-disabled=true]){transform:translateY(-2px) rotate(-9deg) scale(1.06)}
+ .experience-next:hover:not([aria-disabled=true]){transform:translateY(-2px) rotate(9deg) scale(1.06)}
+}
+@media(max-width:640px){
+ .journal-modal:has(.experience-journal){padding:8px 6px 10px}
+ .experience-pages{block-size:min(500px,76dvh)}
+ .experience-header h2{font-size:clamp(1.2rem,6.7vw,1.7rem)}
+ .experience-header .journal-actions .journal-back{padding-inline:.44rem;font-size:.74rem;gap:.32rem}
+ .experience-header .journal-back-icon{width:1.09rem;height:1.09rem}
+ .paper-single .experience-notes{inset:28px .24rem 39px;gap:.4rem}
+ .experience-notes h3,.experience-notes h4{font-size:clamp(1.13rem,5vw,1.48rem);margin-bottom:.17rem}
+ .experience-company{rotate:0;padding:0}
+ .experience-company .experience-kicker{display:none}
+ .experience-company p{margin:.04rem 0;line-height:1.04}
+ .experience-company .experience-date{margin-top:.13rem}
+ .experience-index{left:10%}
+}
+@media(max-width:380px){
+ .cabinet-stage .locker-dossier:has(.experience-journal){width:calc(100% - 8px)}
+ .experience-header .journal-close-label-text{display:none}
+ .experience-header .journal-back::after{content:"Cerrar"}
+}
+@media(prefers-reduced-motion:reduce){.experience-leaf{display:none}}
+
+/* The archive heading echoes the serif hot stamp on the leather. */
+.experience-header-mark{
+ margin:0 0 .24rem;color:#f5d79f;font:850 clamp(.57rem,1.8vw,.76rem)/1.15 var(--sans);
+ text-transform:uppercase;letter-spacing:.09em;
+}
+.experience-header h2{
+ font:800 clamp(1.3rem,5.25vw,2.65rem)/.98 Georgia,serif;letter-spacing:-.015em;
+ text-transform:none;white-space:normal;color:#fff1d6;overflow-wrap:normal;
+}
+
+/* Extra employers are clipped to the same paper index, with a scrollable rail if needed. */
+.experience-index:has(.experience-custom-tab){right:7%;overflow-x:auto;overflow-y:hidden;padding:3px 3px 6px;scrollbar-width:none}
+.experience-index:has(.experience-custom-tab)::-webkit-scrollbar{display:none}
+.experience-index .experience-tab{flex-shrink:0}
+.experience-custom-tab{width:clamp(47px,7.6vw,77px);--tab-top:#efdcc1;--tab-base:#cda58b;--tab-angle:-2deg}
+.experience-custom-tab img{max-height:27px;max-width:57px;object-fit:contain}
+.experience-custom-tab span{color:#502733;font:950 .74rem/1 var(--sans);letter-spacing:.075em}
+@media(max-width:430px){.experience-index:has(.experience-custom-tab){left:7%;right:7%;gap:.28rem}.experience-custom-tab{width:45px}.experience-custom-tab img{max-height:22px;max-width:37px}}

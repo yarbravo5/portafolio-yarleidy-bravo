@@ -1,0 +1,57 @@
+/* Optional details. Decals require a positioned locker panel; props sit in a positioned still life. */
+.rock-side-details,.rock-trinket{position:absolute;inset:0;pointer-events:none}
+.rock-side-details{z-index:2}
+.rock-side-details svg,.rock-side-details i,.rock-side-details span{position:absolute;display:block}
+.rock-side-details svg{overflow:visible;filter:drop-shadow(1px 2px 1px #291521d0)}
+.rs-metal-star{width:22%;left:15%;top:24%;rotate:-16deg}
+.rs-mini-star,.rs-foil-stars i{
+ clip-path:polygon(50% 0,63% 33%,100% 37%,73% 61%,80% 100%,50% 81%,18% 100%,25% 63%,0 37%,36% 33%);
+ background:linear-gradient(153deg,#fff1ce 2%,#bd8a52 35%,#fff0b9 44%,#ae7954 64%,#d6a565);
+ width:12%;aspect-ratio:1;
+}
+.rock-side-skate .rs-mini-star{left:35%;top:38%;rotate:16deg}
+.rock-side-soft .rs-foil-stars{position:absolute;inset:0}
+.rock-side-soft .rs-foil-stars i{background:linear-gradient(156deg,#f4e3ca,#a27aa4 42%,#dfc5d5 47%,#f8ebce 58%,#94668f)}
+.rock-side-soft .rs-foil-stars i:nth-child(1){left:23%;top:31%;rotate:18deg}
+.rock-side-soft .rs-foil-stars i:nth-child(2){left:35%;top:36%;width:8%;rotate:9deg}
+.rock-side-soft .rs-foil-stars i:nth-child(3){left:18%;top:43%;width:8%;rotate:-18deg}
+.rs-zine-tape{
+ width:max-content;max-width:77%;padding:2% 4%;clip-path:polygon(3% 0,99% 8%,96% 97%,0 91%);
+ color:#251e26;background:repeating-linear-gradient(155deg,#61214426 0 1px,transparent 2px 4px),#dec397;
+ font:900 clamp(.39rem,.82vw,.74rem)/1 ui-monospace,monospace;text-align:center;
+ box-shadow:1px 2px 1px #21081791;
+}
+.rock-side-soft .rs-zine-tape{left:13%;top:89%;rotate:8deg;background-color:#e6bbd1}
+.rs-web-sticker{width:33%;right:9%;top:31%;rotate:14deg}
+.rock-side-punk .rs-mini-star{right:15%;top:23%;width:9%;rotate:11deg}
+.rock-side-punk .rs-zine-tape{left:14%;top:87%;rotate:-10deg}
+.rock-trinket{
+ inset:auto;width:38%;height:auto;z-index:2;line-height:0;
+ filter:drop-shadow(2px 4px 2px #250914c4);transform-origin:50% 92%;
+}
+.rock-trinket svg{width:100%;height:auto;overflow:visible}
+.rock-cassette{right:1%;bottom:1%;rotate:7deg}
+.rock-pick-tin{right:-3%;bottom:2%;width:37%;rotate:-6deg}
+.rock-chain{right:4%;bottom:-5%;width:30%;rotate:9deg}
+.rock-tape-wheel,.rock-chain-star{transform-box:fill-box;transform-origin:center}
+.rock-chain-star{transform-origin:center top}
+.cabinet-is-open .rock-trinket{animation:rock-trinket-settle .95s cubic-bezier(.2,.7,.18,1) both}
+.cabinet-is-open .rock-pick-tin{animation-delay:.09s}
+.cabinet-is-open .rock-chain{animation-delay:.15s}
+.cabinet-is-open .rock-tape-wheel{animation:rock-tape-turn 1.1s ease-out .3s both}
+.cabinet-is-open .rock-pick{animation:rock-pick-glint .64s ease .48s both}
+.cabinet-is-open .rock-chain-star{animation:rock-chain-swing 1.22s ease-in-out .3s both}
+@keyframes rock-trinket-settle{0%,34%{transform:translateY(-5%) rotate(-5deg)}67%{transform:translateY(1%) rotate(2deg)}100%{transform:none}}
+@keyframes rock-tape-turn{from{transform:rotate(-30deg)}to{transform:rotate(150deg)}}
+@keyframes rock-pick-glint{0%,100%{filter:brightness(1)}56%{filter:brightness(1.37)}}
+@keyframes rock-chain-swing{0%{transform:rotate(-8deg)}28%{transform:rotate(11deg)}54%{transform:rotate(-7deg)}78%{transform:rotate(3deg)}100%{transform:none}}
+@media(max-width:430px){
+ .rock-cassette,.rock-pick-tin{width:41%;right:0}
+ .rock-chain{width:34%;right:1%}
+ .rs-zine-tape{font-size:clamp(.29rem,1.24vw,.48rem)}
+}
+@media(prefers-reduced-motion:reduce){.cabinet-is-open .rock-trinket,.cabinet-is-open .rock-trinket svg *{animation:none!important}}
+.inside-rock-vinyl{position:absolute;inset:54% 7% 17% 9%;pointer-events:none;z-index:3}
+.inside-rock-vinyl .rs-web-sticker{width:51%;left:12%;top:16%;rotate:-13deg}
+.inside-rock-vinyl .rs-mini-star{width:13%;right:9%;top:20%}
+.inside-rock-vinyl .rs-zine-tape{display:none}

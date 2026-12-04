@@ -1,0 +1,57 @@
+/* Two compartments: the noticeboard hangs behind and above the lower shelf contents. */
+.cabinet-stage .shelf-nav.shelves.depth-shelves{
+ grid-template-rows:minmax(0,1fr) minmax(0,1.47fr);
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"]{
+ container-type:size;--steel-interior:url("/locker-photographic/fondo-segunda-repisa.webp");--recess-scale:100%;--recess-position:center;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"] .shelf-folders{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:12%;padding-inline:12%;height:32%;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"] .object-folder{
+ grid-column:auto;width:100%;min-width:0;justify-self:stretch;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"] .bound-archive-folder .archive-cover-art{
+ width:min(92%,112px,32cqh);
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"] .wallet-shelf-button{
+ grid-column:2;
+}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-row[data-row="1"] .wallet-object{
+ width:min(91%,105px,32cqh);
+}
+
+/* Keep the hit area attached to the enlarged photographed screen. */
+.cabinet-stage .pc-shelf-props .pc-shelf-art{width:120%;left:-5.5%}
+@media(max-width:470px){.cabinet-stage .pc-shelf-props .pc-shelf-art{width:117%;left:-5%}}
+.cabinet-stage .pc-shelf-props .pc-hotspot{min-width:44px;min-height:44px}
+
+.low-shelf-still-life{
+ position:absolute;z-index:1;inset:auto 5.5% 6% 5.5%;height:25%;
+ display:flex;justify-content:space-between;align-items:end;pointer-events:none;
+}
+.low-shelf-still-life img{
+ display:block;object-fit:contain;object-position:center bottom;
+ filter:brightness(.62) saturate(.68) drop-shadow(1px 4px 2px #250400d6);opacity:.95;
+}
+.shelf-mini-headphones{width:min(24%,95px);height:90%;translate:2% -3%}
+.shelf-mini-pencils{width:min(27%,104px);height:54%;translate:-2% -10%;rotate:-4deg}
+.cabinet-stage .depth-shelves.interior-shelves .shelf-folders :is(.object-folder,.pc-hotspot):focus-visible{
+ outline:2px solid #ffdb9b;outline-offset:2px;
+}
+@media(prefers-reduced-motion:no-preference){
+ .cabinet-stage .depth-shelves.interior-shelves .shelf-folders .object-folder{
+  transition:translate .23s cubic-bezier(.24,.72,.3,1),filter .24s ease;
+ }
+ .cabinet-stage .depth-shelves.interior-shelves .shelf-folders .object-folder:is(:hover,:focus-visible){
+  translate:0 -4px;filter:brightness(1.16) drop-shadow(0 2px 6px #ffb662a1);
+ }
+ .pc-shelf-art:has(.pc-hotspot:is(:hover,:focus-visible)) img{filter:brightness(1.13) drop-shadow(0 0 5px #ecba86ac)}
+}
+.shelf-mini-pencils{position:absolute;bottom:15%;left:43%;translate:0;rotate:-7deg}
+
+.low-shelf-still-life .shelf-school-kit{
+ position:absolute;bottom:10%;left:50%;translate:-50% 0;width:min(30%,134px);height:97%;
+ filter:brightness(.72) saturate(.79) drop-shadow(1px 4px 3px #260608bd);
+}
+.low-shelf-still-life .shelf-mini-pencils{left:auto;right:1%;bottom:2%;width:min(16%,68px);rotate:-8deg}

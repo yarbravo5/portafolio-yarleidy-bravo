@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101 111">
+ <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#ffe5d3"/><stop offset=".23" stop-color="#e7b0ff"/><stop offset=".44" stop-color="#f6efe7"/><stop offset=".69" stop-color="#88dbcd"/><stop offset="1" stop-color="#ff99c4"/></linearGradient><pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 1h1m1 3h1" stroke="#fff" opacity=".45"/></pattern></defs>
+ <path d="M51 4C81 3 100 15 96 36 91 62 65 104 51 107 36 105 10 62 5 35 2 15 22 4 51 4Z" fill="url(#foil)" stroke="#fff1e5" stroke-width="5"/>
+ <path d="M51 10C77 9 93 20 90 38 84 63 62 96 51 101 39 97 17 61 11 37 8 20 24 10 51 10Z" fill="#351a41" stroke="#8d4c8c" stroke-width="1.5"/>
+ <path d="M51 10C77 9 93 20 90 38 84 63 62 96 51 101 39 97 17 61 11 37 8 20 24 10 51 10Z" fill="url(#grain)"/>
+ <path d="m19 31 16 6m-9 13 12-6m-6 17 5-8m7-35 2 11m-23-9 16 8m44 1-17 7m8 12-12-4m10 14-9-6m-8-34-2 11m25-12-17 9" fill="none" stroke="#eac6ec" stroke-width="1.1" opacity=".7"/>
+ <g stroke="#ffcae6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="m46 49-10-9-4-9m13 21-14-4-8-5m22 12-13 1-6 9m20-7-10 7-3 8"/>
+  <path d="m56 49 10-9 4-9m-13 21 14-4 8-5m-22 12 13 1 6 9m-20-7 10 7 3 8"/>
+ </g>
+ <path d="M51 43c-5 0-8 5-6 9-5 5-2 14 6 14s11-9 6-14c2-4-1-9-6-9Z" fill="#f2a6cd" stroke="#ffdbed" stroke-width="1.5"/>
+ <path d="m50 54-3 4 4 2 4-2-3-4z" fill="#5d254e"/>
+ <text x="51" y="84" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#fce1b5">YB</text>
+</svg>

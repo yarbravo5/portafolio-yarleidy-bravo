@@ -1,0 +1,164 @@
+import React,{useId,useRef,useState} from 'react'
+import {playLockerSound} from './locker-audio.js'
+
+const base=import.meta.env.BASE_URL
+const avancesFrame=base+'proyectos/avances/index.html'
+const gpsLogo=base+'proyectos/gps-logo.svg'
+const recordHue={gps:'coral',tracker:'lime',avances:'violet'}
+const dossierViews=['Proyecto','Mi aporte']
+
+function RealGpsEntry({project,choosePane}){
+ return <div className="gps-entry">
+  <span className="gps-entry-pattern" aria-hidden="true"/>
+  <section className="gps-entry-card" aria-label="Acceso a GPS Control">
+   <img src={gpsLogo} width="47" height="47" alt=""/>
+   <p className="gps-entry-label">APLICACIÓN ORIGINAL</p>
+   <h4>GPS Control</h4>
+   <p>Desarrollé la interfaz de monitoreo de flota y la conecté con la API para consultar vehículos y recorridos.</p>
+   <div className="gps-entry-actions">
+    <a href={project.site} target="_blank" rel="noopener noreferrer">Visitar GPS Control</a>
+    <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha técnica</button>
+   </div>
+   <small>Se abre en otra pestaña. La web incluye su propio inicio de sesión.</small>
+  </section>
+ </div>
+}
+function Workflow({stages}){
+ const [stage,setStage]=useState(0),id=useId()
+ return <div className="case-workflow">
+  <div className="case-workflow-buttons" role="group" aria-label="Etapas del proceso">
+   {stages.map(([label],i)=><button type="button" key={label} aria-pressed={i===stage} aria-controls={id} data-pc-cue="pc-page" onClick={()=>setStage(i)}>{label}</button>)}
+  </div>
+  <div className="case-workflow-detail" id={id} aria-live="polite"><strong>{stages[stage][0]}</strong><p>{stages[stage][1]}</p></div>
+ </div>
+}
+function CaseCaptures({captures,captureRef}){
+ const dialog=useRef(null),[active,setActive]=useState(null),id=useId()
+ return <section className="case-captures" ref={captureRef} tabIndex={-1} aria-label="Capturas de la aplicación">
+  <h5>Así se veía la aplicación</h5>
+  <div className="case-capture-grid">{captures.map(c=><figure key={c.id}>
+   <button type="button" aria-label={'Ampliar '+c.title.toLowerCase()} onClick={()=>{setActive(c);dialog.current?.showModal()}}>
+    <img src={c.src} alt={c.alt} decoding="async"/><span>{c.title}<b aria-hidden="true">⤢</b></span>
+   </button>
+  </figure>)}</div>
+  <dialog ref={dialog} className="case-capture-dialog" aria-labelledby={id} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+   <div className="case-capture-full">
+    <header><h5 id={id}>{active?.title}</h5><button type="button" autoFocus onClick={()=>dialog.current?.close()}>Cerrar captura</button></header>
+    {active&&<img src={active.src} alt={active.alt}/>}
+   </div>
+  </dialog>
+ </section>
+}
+function CaseStudy({project}){
+ const captures=useRef(null)
+ return <section className="case-study" aria-labelledby="case-study-title">
+  <header><p>CASO DE ESTUDIO · APLICACIÓN INTERNA</p><h4 id="case-study-title">Del registro al seguimiento</h4>
+   <p>Construí la interfaz de registro, los filtros y el tablero para seguir actividades desde un solo lugar.</p>
+   <button type="button" className="project-quick-action" onClick={()=>{captures.current?.scrollIntoView({block:'start',behavior:'instant'});captures.current?.focus({preventScroll:true})}}>Ver panel y tablero</button>
+  </header>
+  <CaseCaptures captures={project.captures} captureRef={captures}/>
+  <Workflow stages={project.process}/>
+  <footer>Capturas con registros de prueba. No incluyen acceso a la aplicación interna.</footer>
+ </section>
+}
+
+export function safeProjectSite(candidate){
+ if(typeof candidate!=='string'||!candidate.trim())return null
+ try{
+  const url=new URL(candidate)
+  return url.protocol==='https:'&&!url.username&&!url.password?url:null
+ }catch{return null}
+}
+
+function ExternalProjectPreview({project}){
+ const url=safeProjectSite(project.site)
+ if(!url)return null
+ const embeddable=url.origin!==window.location.origin
+ return <>
+  <div className="pc-custom-app-bar">
+   <div><p>VISTA DEL SITIO</p><small>{embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
+   <a href={url.href} target="_blank" rel="noopener noreferrer">Abrir sitio</a>
+  </div>
+  {embeddable&&<iframe className="pc-app-frame pc-custom-app-frame" sandbox="allow-scripts allow-forms"
+   title={project.name+' · sitio web'} referrerPolicy="no-referrer" src={url.href}/>}
+ </>
+}
+
+function ProjectRecord({project,part,setPart}){
+ const custom=project.id.startsWith('custom-')
+ const stack=typeof project.stack==='string'?[...new Set(project.stack.split(/[,;\n]+/).map(t=>t.trim()).filter(Boolean))]:[]
+ const site=custom?safeProjectSite(project.site)?.href:project.site
+ const repo=custom?safeProjectSite(project.url)?.href:project.url
+ const pages=[
+  [['En qué consiste',project.summary],['El reto y qué resuelve',project.problem],['Para quién es útil',project.audience]],
+  [['Lo que hice',project.contribution],['Qué permite hacer',project.outcome]],
+ ]
+ return <div className="pc-dossier" data-tone={recordHue[project.id]||'cyan'}>
+  <nav className="pc-dossier-index" aria-label="Pantallas de la ficha">
+   {dossierViews.map((label,i)=><button type="button" key={label} aria-pressed={part===i} data-pc-cue="pc-page" onClick={()=>setPart(i)}><span aria-hidden="true">0{i+1}</span>{label}</button>)}
+  </nav>
+  <section className="pc-dossier-sheet" key={part} aria-label={dossierViews[part]}>
+   <div className="pc-dossier-eyebrow"><span>{project.type}</span><span aria-hidden="true">0{part+1} / 02</span></div>
+   <h4>{part===0?'El proyecto':'Mi aporte y resultado'}</h4>
+   <dl>{pages[part].filter(([,value])=>value).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+   {part===0&&custom&&stack.length>0&&<section className="pc-tech" aria-label="Tecnologías utilizadas"><h5>Stack tecnológico</h5>
+    <div className="pc-tech-group pc-tech-group-flat"><ul aria-label="Stack tecnológico">{stack.map(item=><li key={item}>{item}</li>)}</ul></div>
+   </section>}
+   {part===0&&project.techGroups?.length>0&&<section className="pc-tech" aria-label="Tecnologías utilizadas"><h5>Tecnologías</h5>
+    {project.techGroups.map(([label,...tech])=><div className="pc-tech-group" key={label}><strong>{label}</strong><ul aria-label={label}>{tech.map(item=><li key={item}>{item}</li>)}</ul></div>)}
+    {project.stackSources&&<details className="pc-stack-sources"><summary>Manifiestos y dependencias de apoyo</summary>
+     <p>Consulta las versiones y dependencias auxiliares en el repositorio:</p>
+     <ul>{project.stackSources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
+    </details>}
+   </section>}
+   {part===1&&project.process?.length>0&&<section className="pc-process" aria-label="Proceso de trabajo"><h5>Proceso</h5>
+    <ol>{project.process.map(([label,detail])=><li key={label}><details><summary>{label}</summary><p>{detail}</p></details></li>)}</ol>
+   </section>}
+   {part===1&&(repo||site)&&<div className="pc-dossier-links">
+    {repo&&<a className="pc-dossier-repo" href={repo} target="_blank" rel="noopener noreferrer">{custom?'Ver repositorio':'Ver proyecto en GitHub'}</a>}
+    {site&&<a className="pc-dossier-repo pc-dossier-site" href={site} target="_blank" rel="noopener noreferrer">Visitar sitio original</a>}
+   </div>}
+  </section>
+ </div>
+}
+const wiredDocuments=new WeakSet()
+function wireApplicationAudio(event){
+ const doc=event.currentTarget.contentDocument
+ if(!doc||wiredDocuments.has(doc))return
+ wiredDocuments.add(doc)
+ doc.addEventListener('click',e=>{
+  if(e.target.closest?.('button:not(:disabled), a[href], summary, label, input:not(:disabled), select:not(:disabled)'))playLockerSound('pc-click')
+ },true)
+}
+
+function EditorialPreview({project}){
+ const frame=useRef(null),[opened,setOpened]=useState(false)
+ return <>
+  <div className="editorial-quick-intro">
+   <p>Diseñé una revista digital con una línea de tiempo, filtros por disciplina y enlaces a las fuentes.</p>
+   <button type="button" className="project-quick-action" onClick={()=>{setOpened(v=>!v);requestAnimationFrame(()=>frame.current?.focus({preventScroll:true}))}}>{opened?'Volver al inicio':'Explorar la revista'}</button>
+  </div>
+  <iframe className="pc-app-frame" ref={frame} src={opened?avancesFrame+'#mujeres':avancesFrame}
+   onLoad={wireApplicationAudio} title={project.name+' · aplicación'} />
+ </>
+}
+
+export default function ProjectWindow({project,pane,choosePane,home,appFocus,part,setPart,icon,hasWorkspace}){
+ const body=useRef(null)
+ const switchPart=i=>{setPart(i);if(body.current)body.current.scrollTop=0}
+ const view={gps:'Sitio web',tracker:'Caso de estudio',avances:'Revista'}[project.id]||'Sitio web'
+ return <section className={'pc-window pc-'+project.id} aria-labelledby="pc-project-title" ref={appFocus} tabIndex={-1}>
+  <header className="pc-window-title"><h3 id="pc-project-title">{icon}{project.name}</h3><button type="button" aria-label="Cerrar carpeta" onClick={home}>×</button></header>
+  <nav className="pc-panes" aria-label="Vistas del proyecto">
+   {hasWorkspace&&<button type="button" aria-pressed={pane==='app'} data-pc-cue="pc-open" onClick={()=>choosePane('app')}>{view}</button>}
+   <button type="button" aria-pressed={pane==='ficha'} data-pc-cue="pc-page" onClick={()=>choosePane('ficha')}>Ficha</button>
+  </nav>
+  <div className={'pc-window-body'+(pane==='app'?' pc-app-body':'')} key={pane} ref={body}>
+   {pane==='app'&&project.id==='gps'&&<RealGpsEntry project={project} choosePane={choosePane}/>}
+   {pane==='app'&&project.id==='tracker'&&<CaseStudy project={project}/>}
+   {pane==='app'&&project.id==='avances'&&<EditorialPreview project={project}/>}
+   {pane==='app'&&project.id.startsWith('custom-')&&<ExternalProjectPreview project={project}/>}
+   {pane==='ficha'&&<ProjectRecord project={project} part={part} setPart={switchPart}/>}
+  </div>
+ </section>
+}

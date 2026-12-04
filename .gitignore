@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+
+# También ignora enlaces locales a dependencias.
+/node_modules
+.env
+.env.*
+!.env.example

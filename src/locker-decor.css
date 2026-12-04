@@ -1,0 +1,29 @@
+/* Recuerdos de papel sobre la cara interior de la puerta. */
+.door-back .locker-keepsakes {
+ display:block;
+ width:min(100%, 178px);
+ height:auto;
+ flex:0 1 auto;
+ min-height:0;
+ filter:drop-shadow(1px 3px 3px #183c7455);
+}
+.door-back > .vents {
+ position:absolute;
+ inset:auto 0 7% 0;
+}
+.scrapbook-page .scrap-top {
+ align-items:center;
+ gap:clamp(9px,2vw,22px);
+}
+.scrapbook-page .profile-side {
+ padding-bottom:10px;
+}
+.scrapbook-page .camera-cutout {
+ right:0;
+ top:0;
+ width:clamp(37px,5vw,72px);
+}
+@media(max-width:560px) {
+ .door-back .locker-keepsakes {width:100%}
+ .scrapbook-page .scrap-top {gap:7px}
+}
