@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 5 de diciembre de 2026 · Acceso de propietaria
+
+- Se corrigió la compatibilidad del inicio de sesión con GitHub en Cloudflare Pages. El servidor no sigue redirecciones en las solicitudes que llevan credenciales y solo acepta la identidad configurada.
+- Se añadieron códigos de diagnóstico sin revelar credenciales ni datos de cuenta. Las pruebas cubren el acceso válido y el rechazo de cuentas ajenas, redirecciones y sesiones caducadas.
+
 ## 5 de diciembre de 2026 · Revista y documentación
 
 - La pantalla compacta del portátil abre la edición navegable de Avances con memoria directamente. La portada se adapta al alto útil de la pantalla, sin agrandar la carcasa.

@@ -1,6 +1,15 @@
 const GH_AUTHORIZE='https://github.com/login/oauth/authorize'
 const GH_TOKEN='https://github.com/login/oauth/access_token'
 const GH_USER='https://api.github.com/user'
+// Compatible with Pages runtimes that do not support redirect:'error'.
+// Never follow a redirect carrying client credentials or an Authorization header.
+const githubRequest={redirect:'manual'}
+const isRedirect=r=>r.status>=300&&r.status<400
+const providerSignal=()=>{
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),10000)
+ return {signal:controller.signal,stop:()=>clearTimeout(timer)}
+}
 const route='/admin/github'
 const stateCookie='__Host-yb-oauth'
 const sessionCookie='__Host-yb-owner'
@@ -76,29 +85,43 @@ export async function githubLogin(request,env,{fetcher=fetch,now=Date.now()}={})
   return response(302,null,to.toString(),[setCookie(stateCookie,value,stateAge)])
  }
  const clear=[setCookie(stateCookie,'',0)]
- const reject=()=>response(403,'No se pudo verificar la cuenta de la propietaria.',null,clear)
+ // Only report fixed diagnostic codes: never expose callback parameters, tokens or account IDs.
+ const reject=(code,message)=>response(403,'No se pudo verificar la cuenta de la propietaria. '+message+'\n\nCódigo: '+code+'.',null,clear)
  const state=url.searchParams.getAll('state'), code=url.searchParams.getAll('code')
  const saved=await read(c,cookie(request,stateCookie),'state',time)
- if(url.searchParams.has('error')||!saved||state.length!==1||state[0]!==saved.state||
-    !/^[\w-]{43}$/.test(saved.verifier||'')||code.length!==1||!(/^[a-zA-Z0-9_-]{1,280}$/).test(code[0]))return reject()
+ if(url.searchParams.has('error'))return reject('G1','GitHub no completó la autorización.')
+ if(!saved||state.length!==1||state[0]!==saved.state|| !/^[\w-]{43}$/.test(saved.verifier||''))return reject('G2','No se pudo recuperar la sesión de inicio. Vuelve a abrir /admin en el mismo navegador.')
+ if(code.length!==1||!(/^[a-zA-Z0-9_-]{1,280}$/).test(code[0]))return reject('G3','GitHub no devolvió una autorización válida.')
+ let stage='G4a'
+ const upstream=()=>reject(stage,'No se pudo completar la verificación con GitHub.')
+ const deadline=providerSignal()
  try{
   const exchange=await fetcher(GH_TOKEN,{
-   method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
-   headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},
-   body:new URLSearchParams({client_id:c.client,client_secret:c.secret,code:code[0],redirect_uri:c.callback,code_verifier:saved.verifier})
+   ...githubRequest,method:'POST',signal:deadline.signal,
+   headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded','User-Agent':'Yarleidy-Portfolio-Owner-Login'},
+   body:new URLSearchParams({client_id:c.client,client_secret:c.secret,code:code[0],redirect_uri:c.callback,code_verifier:saved.verifier}).toString()
   })
-  if(!exchange.ok)return reject()
+  if(isRedirect(exchange))return reject('G4r','GitHub devolvió una redirección inesperada al verificar el acceso.')
+  stage='G4b'
+  if(!exchange.headers.get('Content-Type')?.toLowerCase().includes('application/json'))return upstream()
   const data=await exchange.json()
+  if(data?.error==='incorrect_client_credentials')return reject('G7','Hay un problema con la configuración del acceso. No necesitas cambiar tu contraseña.')
+  if(data?.error==='redirect_uri_mismatch')return reject('G4u','La dirección de regreso no coincide con la configuración de GitHub.')
+  if(data?.error==='bad_verification_code')return reject('G4c','GitHub rechazó la autorización de este intento.')
+  if(!exchange.ok||data?.error)return upstream()
   // This dedicated app must not have granted scopes, including previously approved scopes.
   if(data.scope!==''||!(/^bearer$/i).test(data.token_type||'')||
-     !(/^[\w.-]{12,500}$/).test(data.access_token||''))return reject()
-  const who=await fetcher(GH_USER,{redirect:'error',signal:AbortSignal.timeout(8000),
+     !(/^[\w.-]{12,500}$/).test(data.access_token||''))return reject('G5','La autorización recibida no cumple los requisitos del portafolio.')
+  stage='G6'
+  const who=await fetcher(GH_USER,{...githubRequest,signal:deadline.signal,
    headers:{Accept:'application/vnd.github+json','User-Agent':'Yarleidy-Portfolio-Owner-Login',Authorization:'Bearer '+data.access_token}})
-  if(!who.ok||who.headers.get('X-OAuth-Scopes')?.trim())return reject()
+  if(isRedirect(who)||!who.ok)return upstream()
+  if(who.headers.get('X-OAuth-Scopes')?.trim())return reject('G5','La autorización recibida no cumple los requisitos del portafolio.')
   const user=await who.json()
-  if(!Number.isSafeInteger(user.id)||String(user.id)!==c.id)return reject()
+  if(!Number.isSafeInteger(user.id)||String(user.id)!==c.id)return reject('G8','No se reconoció la cuenta autorizada para editar.')
+  stage='G9'
   const value=await sign(c,{t:'session',origin:c.origin,app:c.client,sub:c.id,sid:random(),exp:time+sessionAge})
   // Persist only an application session, never a GitHub token/profile.
   return response(303,null,'/?vista=rapida',[...clear,setCookie(sessionCookie,value,sessionAge)])
- }catch{return reject()}
+ }catch{return upstream()}finally{deadline.stop()}
 }

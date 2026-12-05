@@ -18,19 +18,23 @@ async function start(){
  assert.match(cookies[0],/__Host-yb-oauth=.*; Path=\/; Max-Age=600; Secure; HttpOnly; SameSite=Lax/)
  return {url,cookies}
 }
-async function finish({state,url,cookies,id=1234567,scope='',apiScope='',when=now}={}){
+async function finish({state,url,cookies,id=1234567,scope='',apiScope='',when=now,tokenResponse}={}){
  let calls=0
  const fetcher=async(urlTo,options)=>{
   calls++
   if(calls===1){
    assert.equal(urlTo,'https://github.com/login/oauth/access_token')
    assert.equal(options.method,'POST')
-   assert.equal(options.body.get('redirect_uri'),origin+'/admin/github/callback')
-   const challenge=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(options.body.get('code_verifier')))).toString('base64url')
+   assert.equal(options.redirect,'manual')
+   const body=new URLSearchParams(options.body)
+   assert.equal(body.get('redirect_uri'),origin+'/admin/github/callback')
+   const challenge=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.get('code_verifier')))).toString('base64url')
    assert.equal(challenge,url.searchParams.get('code_challenge'))
+   if(tokenResponse)return tokenResponse
    return Response.json({access_token:'test_mock_token',token_type:'bearer',scope})
   }
   assert.equal(urlTo,'https://api.github.com/user')
+  assert.equal(options.redirect,'manual')
   assert.equal(options.headers.Authorization,'Bearer test_mock_token')
   return Response.json({id,login:'some-login-name'},{headers:{'X-OAuth-Scopes':apiScope}})
  }
@@ -69,4 +73,30 @@ test('no inicia si falta configuración y el cierre de sesión requiere POST de 
  const logout=await githubLogin(req('/admin/github/logout',{method:'POST',headers:{Origin:origin}}),env,{now})
  assert.equal(logout.status,303)
  assert.ok(logout.headers.getSetCookie().every(c=>c.includes('Max-Age=0')))
+})
+test('distingue la sesión perdida de una identidad no autorizada sin revelar datos',async()=>{
+ const x=await start()
+ const stale=await finish({...x,cookies:[]})
+ assert.match(await stale.r.text(),/Código: G2\./)
+ const wrong=await finish({...x,id:5555})
+ const message=await wrong.r.text()
+ assert.match(message,/Código: G8\./)
+ assert.doesNotMatch(message,/5555|test_mock_token|mock-code/)
+ assert.doesNotMatch(wrong.r.headers.getSetCookie().join(' '),/__Host-yb-owner/)
+})
+
+test('no reenvía credenciales si el proveedor redirige y distingue errores de GitHub',async()=>{
+ const x=await start()
+ for(const [tokenResponse,reason] of [
+  [Response.redirect('https://elsewhere.example'), 'G4r'],
+  [new Response('No disponible',{status:503}), 'G4b'],
+  [Response.json({error:'incorrect_client_credentials'},{status:401}), 'G7'],
+  [Response.json({error:'bad_verification_code'}), 'G4c']
+ ]){
+  const {r,calls}=await finish({...x,tokenResponse})
+  assert.equal(r.status,403)
+  assert.equal(calls,1)
+  assert.ok((await r.text()).includes('Código: '+reason+'.'))
+  assert.doesNotMatch(r.headers.getSetCookie().join(' '),/__Host-yb-owner/)
+ }
 })
