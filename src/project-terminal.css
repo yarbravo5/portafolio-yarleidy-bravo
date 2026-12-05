@@ -656,3 +656,5 @@
 .pc-photo-machine .pc-start-menu > nav > button{
  color:#faf4e7;font-size:.87rem;line-height:1.19;
 }
+
+.pc-photo-machine .pc-window-title .pc-view-zoom{display:none}

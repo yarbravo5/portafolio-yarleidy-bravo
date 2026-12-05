@@ -18,6 +18,14 @@ La verificación propuesta en GitHub Actions instala dependencias reproducibles 
 - Incluir fuentes de fotografías, ilustraciones o logos cuando aplique. Conservar [las fuentes registradas de experiencia](../FUENTES-EXPERIENCIA.md).
 - No subir `node_modules/`, compilados, archivos de editor, datos de pruebas privadas, configuración secreta ni información que solo sirva para el hosting anterior.
 
+## Trazabilidad de versiones
+
+- [Historial de la rama principal](https://github.com/yarbravo5/portafolio-yarleidy-bravo/commits/main/): cambios de fuente integrados en GitHub.
+- [Registro de cambios](../CHANGELOG.md): descripción de cambios visibles y mejoras técnicas.
+- [Sitio público](https://portafolio-yarleidy-bravo.pages.dev/): versión servida a visitantes. Para cotejarla con el código, anotar el commit al publicar y comprobar el resultado en el proveedor de alojamiento.
+
+Para revertir un cambio de código, usar un commit de reversión; para un fallo de alojamiento, recuperar el último despliegue sano. Los cambios guardados por el editor y los respaldos de la base se manejan aparte de ambas operaciones.
+
 ## Qué demuestra cada tipo de transferencia
 
 | Elemento | Qué conserva |

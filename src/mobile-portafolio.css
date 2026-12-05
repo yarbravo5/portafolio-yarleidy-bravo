@@ -15,9 +15,9 @@
  }
 }
 @media (max-width: 620px){
- .pc-dialog:has(.pc-photo-machine){width:min(calc(100vw - 12px),530px)}
+ .pc-dialog:has(.pc-photo-machine){width:min(calc(100vw - 12px),calc((100dvh - 20px)*1.04),530px)}
  .pc-photo-machine{
-  width:100%;aspect-ratio:auto;height:min(91dvh,605px);container-type:inline-size;
+  width:100%;aspect-ratio:1.04;height:auto;container-type:inline-size;
   background:#050913;--glass-top:7.75cqw;--glass-bottom:31cqw;--glass-left:13.2%;--glass-right:13.05%;
  }
  .pc-photo-machine::before {
@@ -32,7 +32,45 @@
  .pc-photo-machine .pc-folders button {min-width:0;min-height:68px;overflow-wrap:anywhere}
  .pc-photo-machine .pc-folders button > span:not(.pc-folder-icon) {font-size:clamp(.65rem,2.6vw,.81rem);padding-inline:.14rem}
  .pc-photo-machine .pc-folders button > small {font-size:clamp(.55rem,2.45vw,.69rem);overflow-wrap:normal}
- .pc-photo-machine .pc-taskbar :is(.pc-start,.pc-exit){min-height:39px}
+ .pc-photo-machine .pc-taskbar button{min-height:40px}
+ .pc-photo-machine .pc-taskbar .pc-exit{width:44px}
+ .pc-photo-machine .pc-window-title{padding-block:0}
+ .pc-photo-machine .pc-window-title button{min-height:38px;min-width:40px}
+ .pc-photo-machine .pc-window-title .pc-window-controls{display:flex;align-items:center;gap:.28rem}
+ .pc-photo-machine .pc-window-title .pc-view-zoom{display:grid;place-items:center}
+ .pc-view-zoom svg{width:18px;height:18px}
+ .pc-photo-machine .pc-panes button{min-height:36px}
+ .pc-photo-machine .pc-window-body{scrollbar-width:thin}
+ .pc-dialog.pc-reading{width:min(calc(100vw - 16px),530px)}
+ .pc-reading .pc-photo-machine{
+  aspect-ratio:auto;height:min(calc(100dvh - 26px),720px);
+  --glass-top:0;--glass-right:0;--glass-bottom:0;--glass-left:0;
+  border:2px solid #5074b6;border-radius:10px;
+ }
+ .pc-reading .pc-photo-machine::before,.pc-reading .pc-physical-decals{display:none}
+ .pc-reading .pc-screen{border-radius:8px}
+ /* Keep the photographed shell, give the project its entire glass panel. */
+ .pc-dialog:not(.pc-reading) .pc-avances .editorial-quick-intro{display:none}
+ .pc-dialog:not(.pc-reading) .pc-avances .pc-app-body{overflow:hidden}
+ .pc-dialog:not(.pc-reading) .editorial-frame{display:block;block-size:100%;flex:1 0 100%}
+ .pc-dialog:not(.pc-reading) .pc-window-title h3{min-width:0;overflow-wrap:anywhere}
+ .pc-dialog:not(.pc-reading) .pc-window-title h3 .pc-folder-icon{flex:none}
+ .pc-dialog:not(.pc-reading) .pc-active-app{flex:1 1 auto}
+ .pc-dialog:not(.pc-reading) .pc-active-app>span{overflow:hidden;text-overflow:ellipsis}
+ .pc-dialog:not(.pc-reading) .pc-folders button{
+  align-content:start;min-height:76px;padding:.15rem .08rem;
+ }
+ .pc-dialog:not(.pc-reading) .pc-folders button>span:not(.pc-folder-icon){
+  font-size:clamp(.69rem,3vw,.84rem);overflow-wrap:normal;
+ }
+ .pc-dialog:not(.pc-reading) .pc-folders .pc-folder-icon{width:clamp(35px,11vw,49px)}
+ .pc-dialog:not(.pc-reading) .gps-entry{padding:.3rem;place-items:start stretch;align-content:start}
+ .pc-dialog:not(.pc-reading) .gps-entry-card{padding:.42rem .47rem}
+ .pc-dialog:not(.pc-reading) .gps-entry-card :is(img,.gps-entry-label,h4){display:none}
+ .pc-dialog:not(.pc-reading) .gps-entry-card p{font-size:.81rem;line-height:1.2;margin:0}
+ .pc-dialog:not(.pc-reading) .gps-entry-actions{margin:.32rem 0}
+ .pc-dialog:not(.pc-reading) .gps-entry-actions button{display:none}
+ .pc-dialog:not(.pc-reading) .gps-entry-actions a{min-height:40px}
 }
 @media (max-width: 360px) {
  .pc-photo-machine .pc-folders button>small{display:none}
@@ -45,28 +83,32 @@
   background-size:100% 100%;background-position:center;
  }
  #experience-current {inset:8.5% 9% 10%}
- .experience-spread{overflow:visible;perspective:none}
+ .experience-spread{overflow:visible;perspective:1200px;perspective-origin:left center}
  .paper-single{background:none}
- .paper-single .experience-notes{inset:24px .12rem 35px}
- .experience-leaf.leaf-single {
-  overflow:hidden;transform-origin:center left;will-change:clip-path;
-  animation:mobile-leaf-turn .44s cubic-bezier(.42,.06,.57,.93) both;
+ .paper-single .experience-notes{inset:24px .12rem 39px}
+ .experience-leaf.leaf-single:is(.leaf-right,.leaf-left) {
+  inset-inline:0;transform-origin:left center;overflow:visible;
+  animation:mobile-leaf-turn .52s cubic-bezier(.42,.04,.5,.96) both;
  }
- .experience-leaf.leaf-single.leaf-left {animation-name:mobile-leaf-return}
- .leaf-single .face-back{display:none}
- .leaf-single .face-front{background:#e8d6ae url('/libro-hoja-movil.webp') center/122% 123% no-repeat;background-clip:border-box}
- .leaf-single .face-front::after{animation:none;background:linear-gradient(90deg,transparent 86%,#694a3370);box-shadow:inset -2px 0 #ad8858}
- .leaf-single.leaf-left .face-front::after{background:linear-gradient(270deg,transparent 86%,#694a3370);box-shadow:inset 2px 0 #ad8858}
+ .experience-leaf.leaf-single.leaf-left{animation-name:mobile-leaf-return}
+ .leaf-single .face-front{
+  /* The moving paper uses the matching crop of the notebook, not a second cover. */
+  background:var(--exp-photo) 50% 45.9459% / 121.9512% 122.6994% no-repeat;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:1px 0 3px #4b301660;
+ }
+ .leaf-single .face-front::after{
+  background:linear-gradient(90deg,#6d4f3360,transparent 25%,transparent 70%,#87604340);
+  animation-duration:.52s;
+ }
 }
 @keyframes mobile-leaf-turn {
- from{clip-path:inset(0)}
- 62%{clip-path:polygon(0 0,45% 0,38% 100%,0 100%)}
- to{clip-path:inset(0 100% 0 0)}
+ from{transform:rotateY(0deg)}
+ to{transform:rotateY(-91deg)}
 }
 @keyframes mobile-leaf-return {
- from{clip-path:inset(0)}
- 62%{clip-path:polygon(55% 0,100% 0,100% 100%,62% 100%)}
- to{clip-path:inset(0 0 0 100%)}
+ from{transform:rotateY(-91deg)}
+ to{transform:rotateY(0deg)}
 }
 @media (max-width: 485px) {
  .locker-dossier[data-bound-book="formacion"] .study-pages {

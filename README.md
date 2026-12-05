@@ -1,5 +1,7 @@
 # Portafolio de Yarleidy Bravo
 
+[**Abrir el portafolio**](https://portafolio-yarleidy-bravo.pages.dev/) · [**Vista rápida**](https://portafolio-yarleidy-bravo.pages.dev/?vista=rapida) · [Código fuente](https://github.com/yarbravo5/portafolio-yarleidy-bravo)
+
 Portafolio web de Ingeniería de Sistemas, desarrollo web, datos y soluciones TI. La navegación convierte un casillero escolar en una interfaz física: para leer se abren cuadernos, los proyectos viven en un portátil, las tecnologías se recorren en un tablero y los contactos salen de una billetera. **Vista rápida** ofrece, por separado, una lectura editorial con perfil, experiencia, estudios, certificaciones, habilidades y proyectos.
 
 ## Tecnologías
@@ -14,6 +16,14 @@ Portafolio web de Ingeniería de Sistemas, desarrollo web, datos y soluciones TI
 | Calidad y versiones | Node Test Runner, SQLite local para probar persistencia, Git y GitHub. Las pruebas locales no equivalen a una ejecución comprobada en GitHub Actions. |
 
 Las tecnologías que aparecen en las fichas, como FastAPI o PostgreSQL en GPS Control, pertenecen al proyecto descrito: **no** son dependencias del portafolio.
+
+## Cómo funciona
+
+1. **Frontend:** React renderiza el pasillo y sus objetos interactivos, el portátil con las fichas y la Vista rápida. Vite prepara los archivos estáticos para el navegador.
+2. **Backend:** el Worker de Cloudflare atiende las solicitudes de datos. D1 guarda los cambios cuando se configura la base; el build puede servir el contenido público inicial sin ella.
+3. **Publicación:** la dirección pública usa Cloudflare Pages. La publicación del frontend no habilita funciones de administración: el servidor debe comprobar permisos de escritura. Los datos de producción no forman parte del código fuente.
+
+El portafolio presenta proyectos propios; cuando una aplicación de terceros no admite mostrarse dentro del portátil, su ficha puede dirigir al sitio externo sin depender de integraciones privadas.
 
 ## Desarrollo local
 
@@ -56,6 +66,6 @@ El build separa los recursos del navegador (`dist/client`) del Worker (`dist/ser
 
 GitHub versiona el código, los recursos redistribuibles y los documentos técnicos. La base con las ediciones hechas desde la página se respalda por separado. No se incluyen en el repositorio ni en ZIP compartibles el PDF original, el texto privado del CV, credenciales, secretos, datos internos de terceros ni exportaciones de la base. La lectura pública que se autorice no concede acceso para agregar, editar o eliminar contenido.
 
-## Historial de esta copia
+## Versiones y contribuciones
 
-Este repositorio conserva sus commits de integración. Las versiones originales previas quedan en un respaldo privado no publicado; no se agregaron a `main`. El CV original y los archivos privados del alojamiento no forman parte de este repositorio.
+Consulta el [registro de cambios](CHANGELOG.md) y el [historial de commits](https://github.com/yarbravo5/portafolio-yarleidy-bravo/commits/main/). El historial muestra lo que se integró en este repositorio; no equivale al historial de despliegues ni a un respaldo de la base. Las versiones originales previas quedan en un respaldo privado no publicado: no se agregaron a `main`. Para cambios propios, trabaja en una rama, prueba antes de integrar y describe qué cambió y cómo lo verificaste. Consulta la [guía de Git y mantenimiento](docs/mantenimiento-y-git.md).

@@ -88,7 +88,7 @@ function ExperienceSpread({entry,outgoing,reverse,narrow,turn,onFinish}){
  const front=reverse?'left':'right'
  const back=reverse?'right':'left'
  return <div className="experience-spread">
-  {narrow?<ExperiencePaper entry={entry} side="single"/>:<>
+  {narrow?<ExperiencePaper entry={outgoing&&reverse?outgoing:entry} side="single"/>:<>
    {/* Mientras gira la hoja, las dos hojas fijas muestran el lado que les corresponde. */}
    <ExperiencePaper entry={outgoing&&!reverse?outgoing:entry} side="left"/>
    <ExperiencePaper entry={outgoing&&reverse?outgoing:entry} side="right"/>
@@ -96,8 +96,8 @@ function ExperienceSpread({entry,outgoing,reverse,narrow,turn,onFinish}){
   {outgoing&&<div aria-hidden="true" key={turn} className={`experience-leaf leaf-${front}${narrow?' leaf-single':''}`} onAnimationEnd={e=>{
    if(e.target===e.currentTarget)onFinish()
   }}>
-   <ExperiencePaper entry={outgoing} side={narrow?'single':front} face="face-front"/>
-   <ExperiencePaper entry={entry} side={narrow?'single':back} face="face-back"/>
+   <ExperiencePaper entry={narrow&&reverse?entry:outgoing} side={narrow?'single':front} face="face-front"/>
+   {!narrow&&<ExperiencePaper entry={entry} side={back} face="face-back"/>}
   </div>}
  </div>
 }
@@ -126,6 +126,12 @@ function ExperienceJournal({onBack,backRef,onBrowse,canEdit,entries={},onEntryCh
  const selected=companies[view.company]
  const sheets=experienceSheets(selected,compact,narrow)
  const total=sheets.length
+ React.useEffect(()=>{
+  if(!view.from)return
+  // A browser may cancel a composited animation when its viewport changes.
+  const timer=window.setTimeout(()=>setView(v=>v.turn===view.turn?{...v,from:null}:v),850)
+  return ()=>window.clearTimeout(timer)
+ },[view.from,view.turn])
  const outgoing=view.from
  const entry={job:selected,page:view.page,sheet:sheets[view.page]}
  function turnTo(company,page){
@@ -162,9 +168,9 @@ function ExperienceJournal({onBack,backRef,onBrowse,canEdit,entries={},onEntryCh
       }}/>
      </section>
      <nav className="experience-pager" aria-label="Pasar hoja">
-      <button type="button" className="experience-prev" aria-label="Hoja anterior" aria-disabled={view.page===0} onClick={()=>{if(view.page>0)turnTo(view.company,view.page-1)}}><span aria-hidden="true">{'<'}</span></button>
+      <button type="button" className="experience-prev" aria-label="Hoja anterior" aria-disabled={view.page===0} onClick={()=>{if(view.page>0)turnTo(view.company,view.page-1)}}><span className="pager-arrow" aria-hidden="true">‹</span><span className="pager-label" aria-hidden="true">Anterior</span></button>
       <span aria-live="polite">Hoja {view.page+1} de {total}</span>
-      <button type="button" className="experience-next" aria-label="Hoja siguiente" aria-disabled={view.page===total-1} onClick={()=>{if(view.page<total-1)turnTo(view.company,view.page+1)}}><span aria-hidden="true">{'>'}</span></button>
+      <button type="button" className="experience-next" aria-label="Hoja siguiente" aria-disabled={view.page===total-1} onClick={()=>{if(view.page<total-1)turnTo(view.company,view.page+1)}}><span className="pager-label" aria-hidden="true">Siguiente</span><span className="pager-arrow" aria-hidden="true">›</span></button>
      </nav>
     </div>
    </div>

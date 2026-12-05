@@ -124,25 +124,29 @@
 .experience-leaf.leaf-single.leaf-left{--leaf-tilt:107deg}
 
 .experience-pager{
- position:absolute;z-index:3;bottom:4.7%;inset-inline:8.8%;display:grid;grid-template-columns:44px 1fr 44px;
+ position:absolute;z-index:3;bottom:4.7%;inset-inline:8.8%;display:grid;grid-template-columns:auto 1fr auto;gap:.3rem;
  align-items:center;color:#4e2f28;
 }
 .experience-pager>span{justify-self:center;font:700 1rem/1.1 var(--experience-hand)}
-.experience-pager button{
- display:grid;place-items:center;padding:0;width:44px;height:44px;cursor:pointer;
- border:1px solid #6f3d34;border-radius:50%;font:900 1.8rem/1 var(--sans);color:#611f28;
- background:radial-gradient(ellipse at 26% 21%,#fff2ce,#e4c492 65%,#c59c66);
- box-shadow:inset 0 0 0 2px #f5dbaf,inset 0 0 0 3px #9f6e5a,0 2px 3px #4527195e;
+ .experience-pager button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.32rem;
+ padding:.31rem .66rem;min-width:44px;min-height:44px;cursor:pointer;
+ border:1px solid #50222a;border-radius:8px;color:#fff4d9;
+ background:linear-gradient(160deg,#813f43,#5e242d);
+ box-shadow:inset 0 0 0 1px #f2ce9160,0 2px 4px #45271966;
+ font:850 clamp(.68rem,2.4vw,.88rem)/1.1 var(--sans);
 }
-.experience-pager button span{margin-top:-2px;text-shadow:0 1px #fff3cd}
+.experience-pager .pager-arrow{font:900 1.55rem/.8 var(--sans)}
+.experience-pager button:focus-visible{outline:2px solid #54252d;outline-offset:3px}
 .experience-pager button[aria-disabled=true]{
- cursor:default;color:#795b50;border-color:#9a7b66;background:#e1cca5;
- box-shadow:inset 0 0 0 3px #eeddba,0 1px 2px #4527194d;
+ cursor:default;color:#61483c;border-color:#856550;background:#e8d1a9;
+ box-shadow:inset 0 0 0 1px #f9e8c7;
 }
+@media(max-width:350px){.experience-pager button{padding-inline:.42rem;gap:.18rem}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .experience-pager button{transition:transform .18s ease,box-shadow .18s ease}
- .experience-prev:hover:not([aria-disabled=true]){transform:translateY(-2px) rotate(-9deg) scale(1.06)}
- .experience-next:hover:not([aria-disabled=true]){transform:translateY(-2px) rotate(9deg) scale(1.06)}
+ .experience-prev:hover:not([aria-disabled=true]){transform:translateY(-2px);box-shadow:0 4px 6px #45271966}
+ .experience-next:hover:not([aria-disabled=true]){transform:translateY(-2px);box-shadow:0 4px 6px #45271966}
 }
 @media(max-width:640px){
  .journal-modal:has(.experience-journal){padding:8px 6px 10px}

@@ -2,7 +2,7 @@ import React,{useId,useRef,useState} from 'react'
 import {playLockerSound} from './locker-audio.js'
 
 const base=import.meta.env.BASE_URL
-const avancesFrame=base+'proyectos/avances/index.html'
+const avancesFrame=base+'proyectos/avances/index.html?vista=portatil'
 const gpsLogo=base+'proyectos/gps-logo.svg'
 const recordHue={gps:'coral',tracker:'lime',avances:'violet'}
 const dossierViews=['Proyecto','Mi aporte']
@@ -138,17 +138,22 @@ function EditorialPreview({project}){
    <p>Diseñé una revista digital con una línea de tiempo, filtros por disciplina y enlaces a las fuentes.</p>
    <button type="button" className="project-quick-action" onClick={()=>{setOpened(v=>!v);requestAnimationFrame(()=>frame.current?.focus({preventScroll:true}))}}>{opened?'Volver al inicio':'Explorar la revista'}</button>
   </div>
-  <iframe className="pc-app-frame" ref={frame} src={opened?avancesFrame+'#mujeres':avancesFrame}
+  <iframe className="pc-app-frame editorial-frame" ref={frame} src={opened?avancesFrame+'#mujeres':avancesFrame}
    onLoad={wireApplicationAudio} title={project.name+' · aplicación'} />
  </>
 }
 
-export default function ProjectWindow({project,pane,choosePane,home,appFocus,part,setPart,icon,hasWorkspace}){
+export default function ProjectWindow({project,pane,choosePane,home,appFocus,part,setPart,icon,hasWorkspace,reading,onZoom}){
  const body=useRef(null)
  const switchPart=i=>{setPart(i);if(body.current)body.current.scrollTop=0}
  const view={gps:'Sitio web',tracker:'Caso de estudio',avances:'Revista'}[project.id]||'Sitio web'
  return <section className={'pc-window pc-'+project.id} aria-labelledby="pc-project-title" ref={appFocus} tabIndex={-1}>
-  <header className="pc-window-title"><h3 id="pc-project-title">{icon}{project.name}</h3><button type="button" aria-label="Cerrar carpeta" onClick={home}>×</button></header>
+  <header className="pc-window-title"><h3 id="pc-project-title">{icon}{project.name}</h3><div className="pc-window-controls">
+   <button type="button" className="pc-view-zoom" aria-label={reading?'Volver al portátil':'Ampliar pantalla'} title={reading?'Volver al portátil':'Ampliar pantalla'} onClick={onZoom}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={reading?'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5'}/></svg>
+   </button>
+   <button type="button" aria-label="Cerrar carpeta" onClick={home}>×</button>
+  </div></header>
   <nav className="pc-panes" aria-label="Vistas del proyecto">
    {hasWorkspace&&<button type="button" aria-pressed={pane==='app'} data-pc-cue="pc-open" onClick={()=>choosePane('app')}>{view}</button>}
    <button type="button" aria-pressed={pane==='ficha'} data-pc-cue="pc-page" onClick={()=>choosePane('ficha')}>Ficha</button>

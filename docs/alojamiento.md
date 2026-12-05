@@ -1,6 +1,23 @@
-# Publicación pública sin marca de la plataforma original
+# Publicación, dominio y alojamiento
 
-La opción propuesta es **Cloudflare Workers Free con un subdominio `workers.dev`**, un enlace web con HTTPS que no depende de una computadora encendida. El nombre definitivo depende de la cuenta y disponibilidad. Véase [la configuración portable y el inicio privado sin permisos del repositorio](../cloudflare/README.md). Es un subdominio gratuito, no una compra de un dominio propio ni una promesa de disponibilidad permanente. Consulta [precios y límites](https://developers.cloudflare.com/workers/platform/pricing/) y [subdominios](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/).
+- **Sitio público:** [portafolio-yarleidy-bravo.pages.dev](https://portafolio-yarleidy-bravo.pages.dev/).
+- **Vista de lectura rápida:** [perfil y proyectos](https://portafolio-yarleidy-bravo.pages.dev/?vista=rapida).
+- **Código y documentación:** [repositorio en GitHub](https://github.com/yarbravo5/portafolio-yarleidy-bravo).
+
+El enlace usa el subdominio de Cloudflare Pages, no un dominio comprado. La dirección pública, la rama principal y los datos persistentes son cosas distintas: publicar el código en GitHub no despliega una versión ni migra sus datos por sí solo.
+
+## Verificación de una publicación
+
+1. Ejecutar las pruebas y el build. Comprobar que el paquete público no incluye PDF privado, volcados de base de datos, secretos ni archivos locales.
+2. Abrir la URL de Pages en una ventana sin sesión. Revisar el casillero, Vista rápida, enlaces, imágenes y navegación por teclado en escritorio y móvil. Cualquier función de edición debe verificarse por separado con la cuenta autorizada.
+3. Confirmar que lecturas públicas no muestran información privada y que peticiones de escritura sin permiso se rechazan. No habilitar una opción de administración ni descargar un CV privado para completar esta comprobación.
+4. Dejar constancia del commit y del resultado del despliegue. Si aparece una regresión, volver al último despliegue sano sin sobrescribir el historial de Git.
+
+[Documentación de Cloudflare Pages](https://developers.cloudflare.com/pages/) · [Arquitectura y datos](datos-y-permisos.md).
+
+## Opción portable con Cloudflare Workers
+
+Cloudflare Workers ofrece un subdominio `workers.dev` como alternativa de alojamiento. Los pasos para un posible traslado están en la [documentación de Cloudflare del repositorio](../cloudflare/README.md). No implican que esa alternativa esté desplegada ni que se haya comprado un dominio.
 
 ## Antes de migrar
 
@@ -9,4 +26,4 @@ La opción propuesta es **Cloudflare Workers Free con un subdominio `workers.dev
 3. Separar la lectura pública del editor. Configurar identidad verificable para las rutas de administración (por ejemplo, [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) si la cuenta lo permite) y limitarla a la propietaria. **No usar encabezados de identidad de Sites como autenticación en un Worker público fuera de Sites.** Si no hay identidad verificable, no habilitar escrituras en el nuevo alojamiento. Zero Trust Free puede requerir datos de pago en su alta; no se debe elegir un plan de pago para este proyecto.
 4. Migrar y probar antes del cambio: carga sin iniciar sesión, experiencia móvil, navegación y enlaces, ausencia de controles de edición para visitantes, rechazo de escrituras anónimas, y edición persistente con la cuenta propietaria. Mantener el PDF original y los datos de contacto privados fuera de GitHub y de la publicación; revisar cualquier PDF público por separado.
 
-El enlace actual de Sites es privado. Esta guía no implica que se haya comprado un dominio, creado una cuenta Cloudflare o activado ya un despliegue público.
+Si se conserva una instancia privada anterior, no publicar su dirección ni sus archivos como parte de una migración. Consulta las condiciones y cuotas de alojamiento antes de activar servicios nuevos.

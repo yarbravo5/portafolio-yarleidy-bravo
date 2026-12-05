@@ -1,5 +1,17 @@
 # Registro de cambios
 
+## 5 de diciembre de 2026 · Revista y documentación
+
+- La pantalla compacta del portátil abre la edición navegable de Avances con memoria directamente. La portada se adapta al alto útil de la pantalla, sin agrandar la carcasa.
+- Se conservan las fichas, los controles del portátil y el modo de lectura ampliado. Se verificó el recorrido en dos anchos de teléfono y en escritorio.
+- El README enlaza el sitio público y explica el frontend, el backend, la base de datos y dónde consultar el historial. Las guías detallan la verificación, el despliegue y la recuperación.
+
+## 4 de diciembre de 2026 · Cuaderno y portátil móviles
+
+- En pantallas estrechas la hoja gira desde el lomo al avanzar y retroceder; se respeta la preferencia de movimiento reducido.
+- Botones Anterior y Siguiente con texto visible y mayor contraste.
+- La carcasa del portátil conserva sus proporciones en móvil y el lector ampliado queda disponible con un control independiente.
+
 ## Iteración 72
 
 - Reemplazo del PDF desde Vista rápida, con validación y permiso exclusivo de propietaria.

@@ -1,3 +1,7 @@
+// Only the embedded application uses the compact cover styles.
+if (window.self !== window.top && new URLSearchParams(location.search).get("vista") === "portatil") {
+  document.documentElement.dataset.vista = "portatil";
+}
 const filters = document.querySelector(".filters");
 const cards = [...document.querySelectorAll(".profiles article")];
 const status = document.querySelector("#resultados");

@@ -38,13 +38,13 @@ function MetalFolder({id,logo}) {
 
 export default function ProjectTerminal({dialogRef,machineRef,returnRef,cycle,project,allProjects,canEdit,onProject,onRecordChange,customProjects,onExit}){
  const [pane,setPane]=useState(()=>firstPane(project)),[part,setPart]=useState(0)
- const [desktop,setDesktop]=useState(true),[start,setStart]=useState(false),[running,setRunning]=useState(false)
+ const [desktop,setDesktop]=useState(true),[start,setStart]=useState(false),[running,setRunning]=useState(false),[reading,setReading]=useState(false)
  const [projectKey,setProjectKey]=useState(project.id),[lastCycle,setLastCycle]=useState(cycle)
- if(lastCycle!==cycle){setLastCycle(cycle);setDesktop(true);setStart(false);setRunning(false)}
+ if(lastCycle!==cycle){setLastCycle(cycle);setDesktop(true);setStart(false);setRunning(false);setReading(false)}
  if(projectKey!==project.id){setProjectKey(project.id);setPane(firstPane(project));setPart(0)}
  const isGps=project.id==='gps'
  const deskFocus=useRef(null),appFocus=useRef(null),startButton=useRef(null),startMenu=useRef(null)
- function home(){setDesktop(true);setStart(false);requestAnimationFrame(()=>deskFocus.current?.focus({preventScroll:true}))}
+ function home(){setReading(false);setDesktop(true);setStart(false);requestAnimationFrame(()=>deskFocus.current?.focus({preventScroll:true}))}
  function launch(next){
   onProject(next.id);setPane(firstPane(next));setPart(0)
   setDesktop(false);setStart(false);setRunning(true)
@@ -55,7 +55,7 @@ export default function ProjectTerminal({dialogRef,machineRef,returnRef,cycle,pr
   setStart(true);requestAnimationFrame(()=>startMenu.current?.querySelector('nav button')?.focus({preventScroll:true}))
  }
  function choosePane(next){if(next!==pane){setPane(next);setPart(0)}}
- return <dialog className="pc-dialog" ref={dialogRef} aria-label="Portátil de proyectos"
+ return <dialog className={'pc-dialog'+(reading&&!desktop?' pc-reading':'')} ref={dialogRef} aria-label="Portátil de proyectos"
   onCancel={e=>{if(e.target===e.currentTarget){e.preventDefault();if(start||!desktop){playLockerSound('pc-click');if(start)toggleStart();else home()}else onExit()}}}
   onClickCapture={e=>{const target=e.target.closest?.('button:not(:disabled), a[href], summary, label, input:not(:disabled), select:not(:disabled)');if(target&&!target.matches('.pc-exit'))playLockerSound(target.dataset.pcCue||'pc-click')}}
   onClick={e=>{if(e.target===e.currentTarget)onExit()}}>
@@ -73,7 +73,7 @@ export default function ProjectTerminal({dialogRef,machineRef,returnRef,cycle,pr
        <nav className="pc-folders" aria-label="Carpetas de proyectos">
         {allProjects.map(p=><button type="button" key={p.id} data-pc-cue="pc-open" onClick={()=>launch(p)}><MetalFolder id={p.id} logo={p.logo}/><span className={p.id.startsWith('custom-')?'pc-folder-custom-name':undefined}>{p.name}</span>{projectKinds[p.id]&&<small>{projectKinds[p.id]}</small>}</button>)}
        </nav>
-      </div>:<ProjectWindow key={project.id} project={project} pane={pane} choosePane={choosePane} home={home} appFocus={appFocus} part={part} setPart={setPart} hasWorkspace={hasWorkspace(project)} icon={isGps?<img src={gpsLogo} alt="" width="27" height="27"/>:<MetalFolder id={project.id} logo={project.logo}/>} />}
+      </div>:<ProjectWindow key={project.id} project={project} pane={pane} choosePane={choosePane} home={home} appFocus={appFocus} part={part} setPart={setPart} hasWorkspace={hasWorkspace(project)} reading={reading} onZoom={()=>setReading(v=>!v)} icon={isGps?<img src={gpsLogo} alt="" width="27" height="27"/>:<MetalFolder id={project.id} logo={project.logo}/>} />}
       {start&&<div className="pc-start-menu" id="pc-start-menu" ref={startMenu}>
        <strong className="pc-menu-heading">PORTAFOLIO</strong>
        <nav aria-label="Aplicaciones del menú Inicio">{allProjects.map(p=><button type="button" key={p.id} data-pc-cue="pc-open" onClick={()=>launch(p)}><MetalFolder id={p.id} logo={p.logo}/><span className={p.id.startsWith('custom-')?'pc-folder-custom-name':undefined}>{p.name}</span></button>)}</nav>
