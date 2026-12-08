@@ -73,20 +73,43 @@ export function safeProjectSite(candidate){
 const motoSite='https://mi-moto-al-dia.pages.dev/'
 function isMotoSite(url){return url?.origin==='https://mi-moto-al-dia.pages.dev'&&url.pathname==='/'}
 function MotoProjectCover({choosePane}){
- return <div className="gps-entry moto-project-entry">
-  <span className="gps-entry-pattern" aria-hidden="true"/>
-  <section className="gps-entry-card" aria-label="Acceso a Mi moto al día">
-   <img src={base+'proyectos/mi-moto-logo.svg'} width="47" height="47" alt=""/>
-   <p className="gps-entry-label">PROYECTO PERSONAL · GARAJE DIGITAL</p>
-   <h4>Mi moto al día</h4>
-   <p>Nació con mi Yamaha FZ 150. Hoy reúne lo que antes buscaba en manuales, tiendas y mensajes: qué necesita tu moto, cuándo le toca y cuánto podría costar.</p>
-   <div className="gps-entry-actions">
-    <a href={motoSite} target="_blank" rel="noopener noreferrer">Visitar Mi moto al día ↗</a>
-    <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha del proyecto</button>
+ return <section className="moto-project-entry" aria-label="Acceso a Mi moto al día">
+  <div className="moto-cover-grid">
+   <figure className="moto-cover-showcase">
+    <svg className="moto-cover-bike" viewBox="0 0 376 248" fill="none" aria-hidden="true" focusable="false">
+     <defs><linearGradient id="bike-metal" x1="88" y1="178" x2="281" y2="71" gradientUnits="userSpaceOnUse"><stop stopColor="#2b2527"/><stop offset=".54" stopColor="#6f534c"/><stop offset="1" stopColor="#d29673"/></linearGradient></defs>
+     <ellipse cx="187" cy="195" rx="157" ry="28" fill="#171b20" stroke="#be846755"/>
+     <ellipse cx="187" cy="195" rx="142" ry="21" stroke="#c5896c" strokeOpacity=".55"/>
+     <ellipse cx="187" cy="195" rx="123" ry="15" stroke="#dca485" strokeOpacity=".33" strokeDasharray="2 5"/>
+     <path d="M47 197c52 25 228 27 281-1" stroke="#e0a581" strokeOpacity=".72" strokeWidth="2"/>
+     <g fill="#181a20" stroke="#c59276" strokeWidth="2">
+      <circle cx="91" cy="165" r="35"/><circle cx="281" cy="165" r="35"/>
+      <circle cx="91" cy="165" r="25" fill="#25282d"/><circle cx="281" cy="165" r="25" fill="#25282d"/>
+     </g>
+     <path d="m91 141 1 47m-20-36 37 25m-38 1 40-26m170-11v48m-20-35 39 23m-40 1 41-25" stroke="#ac8880" strokeOpacity=".58" strokeWidth="2"/>
+     <path d="m63 111 44-2 26 9 26-10 21-18 26-7 26 7 15 16-12 16-18 4-13 42-51 8-62-5-4-12 45-11-24-17-41-6-13-7 9-7Z" fill="url(#bike-metal)" stroke="#dca487" strokeWidth="2" strokeLinejoin="round"/>
+     <path d="m71 112 39-3 29 10 27-12 10 7-30 14-32-6-42-3-12-4 11-3Z" fill="#221e24" stroke="#b78267"/>
+     <path d="m162 126 47-4-15 38-36 6-17-14 21-26Z" fill="#262129" stroke="#bd8973" strokeWidth="1.5"/>
+     <path d="m236 112 9-18 19 3 11 13-13 13-26-11Z" fill="#463942" stroke="#dda789" strokeWidth="2"/>
+     <path d="m248 112 33 53m-22-49 28 46m-48-65 2-21-23-7m27 8 17-17 11 2" stroke="#c38c6f" strokeWidth="5" strokeLinecap="round"/>
+     <path d="m262 60 8-8 10 1-2 8-15 2M250 139q30-17 51 3M74 173l37-3 23-9 17 1" stroke="#bd876b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+     <path d="m182 91 22-3 19 7m-89 45 28-13 49-8m-48 29 20-3m-22 12 24-3m62-51 14 3" stroke="#f9bd98" strokeOpacity=".82" strokeWidth="2" strokeLinecap="round"/>
+     <circle cx="91" cy="165" r="5" fill="#bd8b73"/><circle cx="281" cy="165" r="5" fill="#bd8b73"/>
+    </svg>
+    <figcaption>INSPIRADA EN MI YAMAHA FZ 150 <span>· 2018</span></figcaption>
+   </figure>
+   <div className="moto-cover-copy">
+    <p className="moto-cover-kicker">PROYECTO PERSONAL <span>·</span> GARAJE DIGITAL</p>
+    <h4>Mi moto <em>al día</em></h4>
+    <p>Qué necesita tu moto, cuándo le toca y cuánto puede costar. Una web que nació con mi Yamaha FZ 150 para no tener que buscar entre manuales, tiendas y mensajes.</p>
+    <div className="moto-cover-actions">
+     <a href={motoSite} target="_blank" rel="noopener noreferrer">Visitar Mi moto al día <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+     <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha del proyecto</button>
+    </div>
+    <small>La web abre en otra pestaña. No necesitas cuenta.</small>
    </div>
-   <small>La aplicación original se abre en otra pestaña y no pide crear una cuenta.</small>
-  </section>
- </div>
+  </div>
+ </section>
 }
 function ExternalProjectPreview({project,choosePane}){
  const url=safeProjectSite(project.site)

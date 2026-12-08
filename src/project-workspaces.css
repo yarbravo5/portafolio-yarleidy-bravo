@@ -52,16 +52,35 @@
 .gps-entry-actions a:hover{background:#641329;color:#fff}
 .gps-entry-actions button{background:#ffedf1;color:#692236}
 .gps-entry-card small{display:block;color:#654b53;font:750 .78rem/1.26 var(--sans)}
-/* Portada del garaje: la misma estructura de GPS, con los tonos de Mi moto. */
-.moto-project-entry{background:linear-gradient(124deg,#f2e1d2,#fff7ec 61%,#decbb9);color:#35251c}
-.moto-project-entry .gps-entry-pattern{background:repeating-radial-gradient(ellipse at 93% 112%,transparent 0 19px,#81533733 20px 21px,transparent 22px 43px)}
-.moto-project-entry .gps-entry-card{background:#fff7ed;border-color:#dcb89b;border-left-color:#a65332}
-.moto-project-entry .gps-entry-card :is(h4,.gps-entry-label){color:#73371f}
-.moto-project-entry .gps-entry-card small{color:#634534}
-.moto-project-entry .gps-entry-actions :is(a,button){border-color:#a66947}
-.moto-project-entry .gps-entry-actions a{background:#7d381e;color:#fff}
-.moto-project-entry .gps-entry-actions a:is(:hover,:focus-visible){background:#5d2915}
-.moto-project-entry .gps-entry-actions button{background:#f9e5d2;color:#56331f}
+/* Portada propia de Mi moto, en el mismo marco del portátil. */
+.moto-project-entry{
+ container:moto-cover / inline-size;flex:1;min-height:min-content;display:grid;align-items:center;
+ background:radial-gradient(ellipse at 81% 44%,#89604c75,transparent 49%),radial-gradient(ellipse at 12% 107%,#325652,transparent 63%),#201b20;
+ color:#fbede2;padding:clamp(.65rem,2vw,1.45rem);
+}
+.moto-cover-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(.7rem,2.8vw,2rem);width:min(100%,58rem);margin:auto}
+.moto-cover-copy{grid-column:1;grid-row:1;min-width:0}
+.moto-cover-copy h4{font:750 clamp(1.72rem,4.4vw,3.3rem)/.99 Georgia,serif;letter-spacing:-.045em;margin:.2rem 0 .56rem;color:#fff0df}
+.moto-cover-copy h4 em{color:#f8b891}
+.moto-cover-copy p{font:600 clamp(.81rem,1.65vw,1rem)/1.45 var(--sans);margin:.45rem 0;color:#eee0d5;max-width:44ch}
+.moto-cover-copy .moto-cover-kicker{color:#f6b895;font:850 .66rem/1.3 var(--sans);letter-spacing:.11em}
+.moto-cover-kicker span{margin-inline:.16em}
+.moto-cover-copy small{display:block;color:#e4cbbd;font:630 .69rem/1.45 var(--sans)}
+.moto-cover-showcase{grid-column:2;grid-row:1;margin:0;min-width:0;text-align:center}
+.moto-cover-bike{display:block;width:100%;height:auto;max-width:26rem;margin:auto;filter:drop-shadow(0 .55rem .8rem #0c0d1390)}
+.moto-cover-showcase figcaption{color:#ffd5bc;font:800 .61rem/1.4 var(--sans);letter-spacing:.08em;margin-top:-.35rem}
+.moto-cover-showcase figcaption span{white-space:nowrap}
+.moto-cover-actions{display:flex;gap:.38rem;flex-wrap:wrap;margin:.7rem 0 .35rem}
+.moto-cover-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.44rem .66rem;border:1px solid #c98c70;border-radius:7px;text-decoration:none;font:820 .76rem/1.2 var(--sans);text-align:center;white-space:normal;max-width:100%}
+.moto-cover-actions a{background:#f4bd98;color:#2c1d1c}
+.moto-cover-actions button{background:#31242a;color:#fce5d6}
+.moto-cover-actions a:hover{background:#ffdcc4}
+.moto-cover-actions :is(a,button):focus-visible{outline:2px solid #fff2d9;outline-offset:2px}
+@container moto-cover (max-width:470px){
+ .moto-cover-grid{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .moto-cover-showcase{grid-column:1;grid-row:2}
+ .moto-cover-bike{max-height:8.75rem}
+}
 .case-study{
  min-height:100%;padding:clamp(.75rem,3vw,1.55rem);color:#eafbed;
  background:radial-gradient(ellipse at 90% 5%,#41857055,transparent 72%),#101d28;
