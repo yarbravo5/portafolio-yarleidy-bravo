@@ -52,6 +52,16 @@
 .gps-entry-actions a:hover{background:#641329;color:#fff}
 .gps-entry-actions button{background:#ffedf1;color:#692236}
 .gps-entry-card small{display:block;color:#654b53;font:750 .78rem/1.26 var(--sans)}
+/* Portada del garaje: la misma estructura de GPS, con los tonos de Mi moto. */
+.moto-project-entry{background:linear-gradient(124deg,#f2e1d2,#fff7ec 61%,#decbb9);color:#35251c}
+.moto-project-entry .gps-entry-pattern{background:repeating-radial-gradient(ellipse at 93% 112%,transparent 0 19px,#81533733 20px 21px,transparent 22px 43px)}
+.moto-project-entry .gps-entry-card{background:#fff7ed;border-color:#dcb89b;border-left-color:#a65332}
+.moto-project-entry .gps-entry-card :is(h4,.gps-entry-label){color:#73371f}
+.moto-project-entry .gps-entry-card small{color:#634534}
+.moto-project-entry .gps-entry-actions :is(a,button){border-color:#a66947}
+.moto-project-entry .gps-entry-actions a{background:#7d381e;color:#fff}
+.moto-project-entry .gps-entry-actions a:is(:hover,:focus-visible){background:#5d2915}
+.moto-project-entry .gps-entry-actions button{background:#f9e5d2;color:#56331f}
 .case-study{
  min-height:100%;padding:clamp(.75rem,3vw,1.55rem);color:#eafbed;
  background:radial-gradient(ellipse at 90% 5%,#41857055,transparent 72%),#101d28;

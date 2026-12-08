@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useRef,useState} from 'react'
+import React,{useId,useRef,useState} from 'react'
 import {playLockerSound} from './locker-audio.js'
 
 const base=import.meta.env.BASE_URL
@@ -70,44 +70,36 @@ export function safeProjectSite(candidate){
  }catch{return null}
 }
 
-const yamahaViewers=new Set([
- '2112350ffa8e475bb65327ccbdc62866',
- 'ffb3431a8e3b4c258614494f77780364',
- '655cfc764cd041909d7afda81ff686dd',
- 'fac71ca9644d4c0b95836328a6819e6f',
-])
-function ExternalProjectPreview({project}){
- const app=useRef(null),back=useRef(null)
- const [model,setModel]=useState(null)
+const motoSite='https://mi-moto-al-dia.pages.dev/'
+function isMotoSite(url){return url?.origin==='https://mi-moto-al-dia.pages.dev'&&url.pathname==='/'}
+function MotoProjectCover({choosePane}){
+ return <div className="gps-entry moto-project-entry">
+  <span className="gps-entry-pattern" aria-hidden="true"/>
+  <section className="gps-entry-card" aria-label="Acceso a Mi moto al día">
+   <img src={base+'proyectos/mi-moto-logo.svg'} width="47" height="47" alt=""/>
+   <p className="gps-entry-label">PROYECTO PERSONAL · GARAJE DIGITAL</p>
+   <h4>Mi moto al día</h4>
+   <p>Nació con mi Yamaha FZ 150. Hoy reúne lo que antes buscaba en manuales, tiendas y mensajes: qué necesita tu moto, cuándo le toca y cuánto podría costar.</p>
+   <div className="gps-entry-actions">
+    <a href={motoSite} target="_blank" rel="noopener noreferrer">Visitar Mi moto al día ↗</a>
+    <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha del proyecto</button>
+   </div>
+   <small>La aplicación original se abre en otra pestaña y no pide crear una cuenta.</small>
+  </section>
+ </div>
+}
+function ExternalProjectPreview({project,choosePane}){
  const url=safeProjectSite(project.site)
- const isMotoPreview=url?.origin==='https://mi-moto-al-dia.pages.dev'&&url.pathname==='/'
- const embeddable=Boolean(url&&url.origin!==window.location.origin)
- const sandbox=isMotoPreview?'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox':'allow-scripts allow-forms'
- useEffect(()=>{
-  if(!isMotoPreview)return
-  function openViewer(e){
-   if(e.origin!=='null'||e.source!==app.current?.contentWindow||e.data?.type!=='mi-moto:ver-yamaha-3d'||!yamahaViewers.has(e.data.id))return
-   setModel(e.data.id)
-  }
-  window.addEventListener('message',openViewer)
-  return ()=>window.removeEventListener('message',openViewer)
- },[isMotoPreview])
- useEffect(()=>{if(model)back.current?.focus()},[model])
  if(!url)return null
- const original=url.href
- if(isMotoPreview)url.searchParams.set('visor','portafolio')
- const viewer=model&&isMotoPreview?'https://sketchfab.com/models/'+model+'/embed?autostart=1':null
+ if(isMotoSite(url))return <MotoProjectCover choosePane={choosePane}/>
+ const embeddable=url.origin!==window.location.origin
  return <>
   <div className="pc-custom-app-bar">
-   {viewer?<><div><p>VISOR 3D OFICIAL · YAMAHA</p><button type="button" ref={back} className="project-quick-action" onClick={()=>{setModel(null);requestAnimationFrame(()=>app.current?.focus())}}>← Volver al catálogo</button></div>
-   <a href={viewer} target="_blank" rel="noopener noreferrer">Abrir aparte</a></>:<>
-   <div><p>VISTA DEL SITIO</p><small>{isMotoPreview?'Explora el catálogo aquí y abre el visor 3D cuando esté disponible.':embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
-   <a href={original} target="_blank" rel="noopener noreferrer">Abrir sitio</a></>}
+   <div><p>VISTA DEL SITIO</p><small>{embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
+   <a href={url.href} target="_blank" rel="noopener noreferrer">Abrir sitio</a>
   </div>
-  {embeddable&&<iframe ref={app} className="pc-app-frame pc-custom-app-frame" style={viewer?{display:'none'}:undefined} sandbox={sandbox}
+  {embeddable&&<iframe className="pc-app-frame pc-custom-app-frame" sandbox="allow-scripts allow-forms"
    title={project.name+' · sitio web'} referrerPolicy="no-referrer" src={url.href}/>}
-  {viewer&&<iframe className="pc-app-frame pc-custom-app-frame" title="Visor 3D oficial de Yamaha" src={viewer}
-    sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay; fullscreen" allowFullScreen/>}
  </>
 }
 
@@ -173,7 +165,7 @@ function EditorialPreview({project}){
 export default function ProjectWindow({project,pane,choosePane,home,appFocus,part,setPart,icon,hasWorkspace,reading,onZoom}){
  const body=useRef(null)
  const switchPart=i=>{setPart(i);if(body.current)body.current.scrollTop=0}
- const view={gps:'Sitio web',tracker:'Caso de estudio',avances:'Revista'}[project.id]||'Sitio web'
+ const view={gps:'Sitio web',tracker:'Caso de estudio',avances:'Revista'}[project.id]||(isMotoSite(safeProjectSite(project.site))?'Portada':'Sitio web')
  return <section className={'pc-window pc-'+project.id} aria-labelledby="pc-project-title" ref={appFocus} tabIndex={-1}>
   <header className="pc-window-title"><h3 id="pc-project-title">{icon}{project.name}</h3><div className="pc-window-controls">
    <button type="button" className="pc-view-zoom" aria-label={reading?'Volver al portátil':'Ampliar pantalla'} title={reading?'Volver al portátil':'Ampliar pantalla'} onClick={onZoom}>
@@ -189,7 +181,7 @@ export default function ProjectWindow({project,pane,choosePane,home,appFocus,par
    {pane==='app'&&project.id==='gps'&&<RealGpsEntry project={project} choosePane={choosePane}/>}
    {pane==='app'&&project.id==='tracker'&&<CaseStudy project={project}/>}
    {pane==='app'&&project.id==='avances'&&<EditorialPreview project={project}/>}
-   {pane==='app'&&project.id.startsWith('custom-')&&<ExternalProjectPreview project={project}/>}
+   {pane==='app'&&project.id.startsWith('custom-')&&<ExternalProjectPreview project={project} choosePane={choosePane}/>}
    {pane==='ficha'&&<ProjectRecord project={project} part={part} setPart={switchPart}/>}
   </div>
  </section>
