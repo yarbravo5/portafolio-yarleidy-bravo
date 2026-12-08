@@ -1,4 +1,4 @@
-import React,{useId,useRef,useState} from 'react'
+import React,{useEffect,useId,useRef,useState} from 'react'
 import {playLockerSound} from './locker-audio.js'
 
 const base=import.meta.env.BASE_URL
@@ -70,19 +70,44 @@ export function safeProjectSite(candidate){
  }catch{return null}
 }
 
+const yamahaViewers=new Set([
+ '2112350ffa8e475bb65327ccbdc62866',
+ 'ffb3431a8e3b4c258614494f77780364',
+ '655cfc764cd041909d7afda81ff686dd',
+ 'fac71ca9644d4c0b95836328a6819e6f',
+])
 function ExternalProjectPreview({project}){
+ const app=useRef(null),back=useRef(null)
+ const [model,setModel]=useState(null)
  const url=safeProjectSite(project.site)
- if(!url)return null
- const embeddable=url.origin!==window.location.origin
- const isMotoPreview=url.origin==='https://mi-moto-al-dia.pages.dev'
+ const isMotoPreview=url?.origin==='https://mi-moto-al-dia.pages.dev'&&url.pathname==='/'
+ const embeddable=Boolean(url&&url.origin!==window.location.origin)
  const sandbox=isMotoPreview?'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox':'allow-scripts allow-forms'
+ useEffect(()=>{
+  if(!isMotoPreview)return
+  function openViewer(e){
+   if(e.origin!=='null'||e.source!==app.current?.contentWindow||e.data?.type!=='mi-moto:ver-yamaha-3d'||!yamahaViewers.has(e.data.id))return
+   setModel(e.data.id)
+  }
+  window.addEventListener('message',openViewer)
+  return ()=>window.removeEventListener('message',openViewer)
+ },[isMotoPreview])
+ useEffect(()=>{if(model)back.current?.focus()},[model])
+ if(!url)return null
+ const original=url.href
+ if(isMotoPreview)url.searchParams.set('visor','portafolio')
+ const viewer=model&&isMotoPreview?'https://sketchfab.com/models/'+model+'/embed?autostart=1':null
  return <>
   <div className="pc-custom-app-bar">
-   <div><p>VISTA DEL SITIO</p><small>{isMotoPreview?'Explora el catálogo aquí. El visor 3D oficial se abre en otra pestaña.':embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
-   <a href={url.href} target="_blank" rel="noopener noreferrer">Abrir sitio</a>
+   {viewer?<><div><p>VISOR 3D OFICIAL · YAMAHA</p><button type="button" ref={back} className="project-quick-action" onClick={()=>{setModel(null);requestAnimationFrame(()=>app.current?.focus())}}>← Volver al catálogo</button></div>
+   <a href={viewer} target="_blank" rel="noopener noreferrer">Abrir aparte</a></>:<>
+   <div><p>VISTA DEL SITIO</p><small>{isMotoPreview?'Explora el catálogo aquí y abre el visor 3D cuando esté disponible.':embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
+   <a href={original} target="_blank" rel="noopener noreferrer">Abrir sitio</a></>}
   </div>
-  {embeddable&&<iframe className="pc-app-frame pc-custom-app-frame" sandbox={sandbox}
+  {embeddable&&<iframe ref={app} className="pc-app-frame pc-custom-app-frame" style={viewer?{display:'none'}:undefined} sandbox={sandbox}
    title={project.name+' · sitio web'} referrerPolicy="no-referrer" src={url.href}/>}
+  {viewer&&<iframe className="pc-app-frame pc-custom-app-frame" title="Visor 3D oficial de Yamaha" src={viewer}
+    sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay; fullscreen" allowFullScreen/>}
  </>
 }
 
