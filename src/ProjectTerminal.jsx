@@ -1,5 +1,6 @@
 import React,{useId,useRef,useState} from 'react'
 import ProjectEditor from './ProjectEditor.jsx'
+import DraggableProjectFolders from './DraggableProjectFolders.jsx'
 import ProjectWindow,{safeProjectSite} from './ProjectWindow.jsx'
 import {playLockerSound} from './locker-audio.js'
 
@@ -70,9 +71,7 @@ export default function ProjectTerminal({dialogRef,machineRef,returnRef,cycle,pr
       {desktop?<div className="pc-home">
        <h2 className="pc-home-title" ref={deskFocus} tabIndex={-1}>Proyectos</h2>
        <p className="pc-home-guide">Elige una carpeta para explorar.</p>
-       <nav className="pc-folders" aria-label="Carpetas de proyectos">
-        {allProjects.map(p=><button type="button" key={p.id} data-pc-cue="pc-open" onClick={()=>launch(p)}><MetalFolder id={p.id} logo={p.logo}/><span className={p.id.startsWith('custom-')?'pc-folder-custom-name':undefined}>{p.name}</span>{projectKinds[p.id]&&<small>{projectKinds[p.id]}</small>}</button>)}
-       </nav>
+       <DraggableProjectFolders projects={allProjects} onOpen={launch} renderFolder={p=><><MetalFolder id={p.id} logo={p.logo}/><span className={p.id.startsWith('custom-')?'pc-folder-custom-name':undefined}>{p.name}</span>{projectKinds[p.id]&&<small>{projectKinds[p.id]}</small>}</>}/>
       </div>:<ProjectWindow key={project.id} project={project} pane={pane} choosePane={choosePane} home={home} appFocus={appFocus} part={part} setPart={setPart} hasWorkspace={hasWorkspace(project)} reading={reading} onZoom={()=>setReading(v=>!v)} icon={isGps?<img src={gpsLogo} alt="" width="27" height="27"/>:<MetalFolder id={project.id} logo={project.logo}/>} />}
       {start&&<div className="pc-start-menu" id="pc-start-menu" ref={startMenu}>
        <strong className="pc-menu-heading">PORTAFOLIO</strong>

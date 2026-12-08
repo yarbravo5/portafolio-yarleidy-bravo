@@ -658,3 +658,16 @@
 }
 
 .pc-photo-machine .pc-window-title .pc-view-zoom{display:none}
+
+.pc-folder-slot{min-width:0}
+.pc-folder-slot>button{width:100%}
+@media(min-width:621px) and (any-pointer:fine){
+ .pc-desktop .pc-home{display:flex;flex-direction:column}
+ .pc-folders-movable{flex:1 0 auto;align-content:start}
+ .pc-folder-slot>button{
+  position:relative;translate:var(--folder-x,0px) var(--folder-y,0px);
+  cursor:grab;user-select:none;
+ }
+ .pc-folder-slot>button[data-dragging]{z-index:3;cursor:grabbing}
+ .pc-folder-slot>button:focus-visible{z-index:2;outline:2px solid #bddaff;outline-offset:-2px;border-radius:6px}
+}
