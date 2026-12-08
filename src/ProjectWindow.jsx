@@ -74,12 +74,14 @@ function ExternalProjectPreview({project}){
  const url=safeProjectSite(project.site)
  if(!url)return null
  const embeddable=url.origin!==window.location.origin
+ const isMotoPreview=url.origin==='https://mi-moto-al-dia.pages.dev'
+ const sandbox=isMotoPreview?'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox':'allow-scripts allow-forms'
  return <>
   <div className="pc-custom-app-bar">
-   <div><p>VISTA DEL SITIO</p><small>{embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
+   <div><p>VISTA DEL SITIO</p><small>{isMotoPreview?'Explora el catálogo aquí. El visor 3D oficial se abre en otra pestaña.':embeddable?'Si el sitio no aparece aquí, ábrelo en otra pestaña.':'Este enlace apunta al mismo portafolio y se abre aparte.'}</small></div>
    <a href={url.href} target="_blank" rel="noopener noreferrer">Abrir sitio</a>
   </div>
-  {embeddable&&<iframe className="pc-app-frame pc-custom-app-frame" sandbox="allow-scripts allow-forms"
+  {embeddable&&<iframe className="pc-app-frame pc-custom-app-frame" sandbox={sandbox}
    title={project.name+' · sitio web'} referrerPolicy="no-referrer" src={url.href}/>}
  </>
 }
