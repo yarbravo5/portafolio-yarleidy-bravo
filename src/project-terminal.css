@@ -671,3 +671,14 @@
  .pc-folder-slot>button[data-dragging]{z-index:3;cursor:grabbing}
  .pc-folder-slot>button:focus-visible{z-index:2;outline:2px solid #bddaff;outline-offset:-2px;border-radius:6px}
 }
+
+
+/* Owner-only project management is visible without opening the Start menu. */
+.pc-taskbar .pc-owner{flex:0 0 auto;margin:0;min-width:0}
+.pc-photo-machine .pc-taskbar .project-manage-trigger{
+ padding:.18rem .44rem;color:#fcf2cd;background:#32446c;border-color:#8299bc;font-size:.72rem;white-space:normal;line-height:1.1;
+}
+@media(max-width:440px){
+ .pc-taskbar .pc-owner{max-width:min(43%,8rem)}
+ .pc-photo-machine .pc-taskbar .project-manage-trigger{padding-inline:.29rem}
+}

@@ -76,15 +76,16 @@ export default function ProjectTerminal({dialogRef,machineRef,returnRef,cycle,pr
       {start&&<div className="pc-start-menu" id="pc-start-menu" ref={startMenu}>
        <strong className="pc-menu-heading">PORTAFOLIO</strong>
        <nav aria-label="Aplicaciones del menú Inicio">{allProjects.map(p=><button type="button" key={p.id} data-pc-cue="pc-open" onClick={()=>launch(p)}><MetalFolder id={p.id} logo={p.logo}/><span className={p.id.startsWith('custom-')?'pc-folder-custom-name':undefined}>{p.name}</span></button>)}</nav>
-       {canEdit&&<div className="pc-owner"><ProjectEditor records={customProjects}
-        onAdded={item=>{onRecordChange('add',item);launch(item)}}
-        onUpdated={item=>{onRecordChange('edit',item);launch(item)}}
-        onRemoved={id=>{onRecordChange('remove',id);if(project.id===id){setRunning(false);home()}}}/></div>}
+
       </div>}
      </div>
      <nav className="pc-taskbar" aria-label="Barra de aplicaciones">
       <button className="pc-start" type="button" ref={startButton} aria-expanded={start} aria-controls={start?'pc-start-menu':undefined} onClick={toggleStart}><SystemIcon kind="start"/> <span className="pc-task-label">Inicio</span></button>
       {running&&<button className="pc-active-app" type="button" aria-pressed={!desktop} onClick={()=>{if(!desktop){home();return}setDesktop(false);setStart(false);requestAnimationFrame(()=>appFocus.current?.focus({preventScroll:true}))}}>{isGps?<img className="pc-task-logo" src={gpsLogo} alt=""/>:<MetalFolder id={project.id} logo={project.logo}/>}<span>{project.name}</span></button>}
+       {canEdit&&<div className="pc-owner"><ProjectEditor records={customProjects}
+        onAdded={item=>{onRecordChange('add',item);launch(item)}}
+        onUpdated={item=>{onRecordChange('edit',item);launch(item)}}
+        onRemoved={id=>{onRecordChange('remove',id);if(project.id===id){setRunning(false);home()}}}/></div>}
       <button className="pc-exit" type="button" ref={returnRef} onClick={onExit} aria-label="Apagar portátil y volver al casillero" title="Apagar portátil"><SystemIcon kind="power"/></button>
      </nav>
     </div>

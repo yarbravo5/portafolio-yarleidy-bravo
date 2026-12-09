@@ -1,4 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
+import ProjectEditor from './ProjectEditor.jsx'
+import EntryEditor from './EntryEditor.jsx'
 import {profile} from './data.js'
 import QuickCvEditor from './QuickCvEditor.jsx'
 import QuickCvPdfUpload from './QuickCvPdfUpload.jsx'
@@ -42,7 +44,7 @@ function Record({entry}){
   <ul className="cv-notes">{entry.items.map((item,index)=><li key={item+index}>{item}</li>)}</ul>
  </li>
 }
-export default function RecruiterView({projects=[],extraExperience=[],onBack}){
+export default function RecruiterView({projects=[],extraExperience=[],canManageProjects=false,customProjects=[],onProjectChange,editableEntries={},onEntryChange,onBack}){
  const title=useRef(null)
  const [record,setRecord]=useState(null)
  const cv=record?.profile
@@ -61,6 +63,19 @@ export default function RecruiterView({projects=[],extraExperience=[],onBack}){
  return <main className="recruiter-view" aria-labelledby="cv-title">
   <div className="cv-shell">
    <div className="cv-toolbar">{record?.canEdit&&<><QuickCvEditor record={record} onSaved={setRecord}/><QuickCvPdfUpload record={record} onChanged={result=>setRecord(previous=>({...previous,...result}))}/></>}<button type="button" className="cv-return" onClick={onBack}>Volver al casillero</button></div>
+   {canManageProjects&&<section className="portfolio-admin-panel" aria-labelledby="private-management-title">
+    <h2 id="private-management-title">Administración privada</h2>
+    <p>Agrega, edita o elimina las fichas que creaste desde el portafolio.</p>
+    <div className="portfolio-admin-actions">
+     <ProjectEditor records={customProjects} onAdded={item=>onProjectChange('add',item)}
+      onUpdated={item=>onProjectChange('edit',item)} onRemoved={id=>onProjectChange('remove',id)}/>
+     {[['experiencia','Experiencia'],['estudios','Estudios'],['tecnologias','Tecnologías'],['areas','Áreas de tecnologías']].map(([section,label])=>
+      <EntryEditor key={section} section={section} triggerLabel={label} initialMode="list"
+       records={editableEntries[section]} areaOptions={editableEntries.areas}
+       onAdded={item=>onEntryChange(section,'add',item)} onUpdated={item=>onEntryChange(section,'edit',item)}
+       onRemoved={id=>onEntryChange(section,'remove',id)}/>)}
+    </div>
+   </section>}
    <header className="cv-masthead">
     <h1 id="cv-title" tabIndex={-1} ref={title}><em>Hoja</em> de vida</h1>
     <span>Vista rápida · Portafolio</span>

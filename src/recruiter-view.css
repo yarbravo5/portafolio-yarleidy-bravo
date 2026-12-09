@@ -166,3 +166,17 @@
 .cv-pdf-upload{max-width:610px}
 .cv-pdf-upload .cv-pdf-publish{display:flex;align-items:center;gap:.58rem;margin:.75rem 0 .35rem}
 .cv-pdf-publish input[type=checkbox]{width:1.18rem;height:1.18rem;flex:none;accent-color:#735b17;margin:0}
+
+/* Owner controls share the existing signed-in landing route. */
+.portfolio-admin-panel{
+ margin:.8rem 0 1rem;padding:.8rem 1rem;border:1px solid #c4a899;border-radius:.55rem;background:#fff3e8;color:#43282a;
+}
+.portfolio-admin-panel h2{margin:0 0 .28rem;font:900 1.1rem/1.15 var(--sans)}
+.portfolio-admin-panel p{margin:0 0 .55rem;font-size:.89rem}
+.portfolio-admin-actions{display:flex;gap:.38rem;flex-wrap:wrap;align-items:center}
+.portfolio-admin-actions :is(.project-manage-trigger,.portfolio-owner-add){
+ margin:0;min-height:44px;text-align:center;border:1px solid #9c5260;border-radius:.35rem;background:#72273b;color:white;padding:.42rem .64rem;font-weight:800;
+}
+.portfolio-admin-actions :is(.project-manage-trigger,.portfolio-owner-add):focus-visible{outline:2px solid #59202e;outline-offset:2px}
+.portfolio-admin-actions .portfolio-editor-status:empty{display:none}
+@media print{.portfolio-admin-panel{display:none}}

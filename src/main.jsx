@@ -218,6 +218,8 @@ function Portfolio(){
    window.setTimeout(finish,shared?680:640)
  }
  if(route.quick)return <RecruiterView projects={allProjects} extraExperience={projectFeed.entries.experiencia}
+   canManageProjects={projectFeed.canEdit} customProjects={projectFeed.projects} onProjectChange={changeProject}
+   editableEntries={projectFeed.entries} onEntryChange={changeEntry}
    onBack={()=>window.location.assign(portfolioHref())}/>
  return <main className={'photo-stage cabinet-stage'+(near?' camera-near':' camera-wide')+(open?' cabinet-is-open':'')} aria-label="Casillero de Yarleidy Bravo" onClick={respondToControl}>
    <div className="school-locker-wall" aria-hidden="true"/>

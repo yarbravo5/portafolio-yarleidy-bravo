@@ -21,7 +21,7 @@ async function prepareLogo(file){
  }finally{URL.revokeObjectURL(blob)}
 }
 
-export default function RecordEditor({label,section,fields,endpoint,resultKey,records=[],onAdded,onUpdated,onRemoved,triggerClass='portfolio-owner-add'}){
+export default function RecordEditor({label,section,fields,endpoint,resultKey,records=[],onAdded,onUpdated,onRemoved,triggerClass='portfolio-owner-add',triggerLabel=label,initialMode='new'}){
  const title=useId(),modal=useRef(null),trigger=useRef(null),first=useRef(null),busy=useRef(false)
  const [mode,setMode]=useState('new'),[selected,setSelected]=useState(null)
  const [saving,setSaving]=useState(false),[confirmDelete,setConfirmDelete]=useState(false),[error,setError]=useState('')
@@ -37,7 +37,7 @@ export default function RecordEditor({label,section,fields,endpoint,resultKey,re
   requestAnimationFrame(()=>first.current?.focus({preventScroll:true}))
  }
  function show(){
-  setNotice('');switchTo('new');modal.current?.showModal()
+  setNotice('');switchTo(initialMode);modal.current?.showModal()
  }
  async function choosePhoto(event){
   const file=event.currentTarget.files?.[0]
@@ -76,7 +76,7 @@ export default function RecordEditor({label,section,fields,endpoint,resultKey,re
   finally{busy.current=false;setSaving(false)}
  }
  return <>
-  <button ref={trigger} type="button" className={triggerClass} onClick={show}>{label}</button>
+  <button ref={trigger} type="button" className={triggerClass} onClick={show}>{triggerLabel}</button>
   <span className="portfolio-editor-status" role="status">{notice}</span>
   <dialog ref={modal} className="project-editor archive-edit-dialog" aria-labelledby={title}
     onClick={e=>e.stopPropagation()} onCancel={e=>{e.stopPropagation();if(busy.current)e.preventDefault()}}

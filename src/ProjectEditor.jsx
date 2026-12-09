@@ -9,5 +9,5 @@ const fields=[
  ['url','Enlace al código',400,false,'url'],['site','Enlace al sitio o aplicación',400,false,'url'],
 ]
 export default function ProjectEditor(props){
- return <RecordEditor {...props} label="Nueva ficha de proyecto" section="Proyectos" fields={fields} endpoint="/api/projects" resultKey="project" triggerClass="archive-add-project"/>
+ return <RecordEditor {...props} label="Nueva ficha de proyecto" triggerLabel="Administrar proyectos" initialMode="list" section="Proyectos" fields={fields} endpoint="/api/projects" resultKey="project" triggerClass="archive-add-project project-manage-trigger"/>
 }
