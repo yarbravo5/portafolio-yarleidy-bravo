@@ -87,7 +87,7 @@ function MotoProjectCover({choosePane}){
    <footer className="moto-editorial-footer">
     <div className="moto-editorial-summary"><p>¿Qué necesita tu moto, cuándo le toca y cuánto puede costar?</p><small>Cuidados, repuestos y vencimientos en un solo lugar. Sin cuenta.</small></div>
     <div className="moto-editorial-actions">
-     <a href={motoSite} target="_blank" rel="noopener noreferrer" aria-label="Visitar Mi moto al día (nueva pestaña)">Visitar la web <span aria-hidden="true">↗</span></a>
+     <a href={motoSite} target="_blank" rel="noopener noreferrer" aria-label="Visitar Mi moto al día (nueva pestaña)">Visitar la web <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
      <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha</button>
     </div>
    </footer>
