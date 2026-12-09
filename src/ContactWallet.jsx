@@ -24,6 +24,33 @@ function CardArtwork({id}){
 }
 
 function ContactCard({card,detail}){
+ const [copyStatus,setCopyStatus]=useState('')
+ const emailText=useRef(null),copyButton=useRef(null)
+ async function copyEmail(){
+  try{
+   await navigator.clipboard.writeText(card.value)
+   setCopyStatus('Correo copiado.')
+   return
+  }catch{
+   // Clipboard permission can be unavailable in an embedded browser.
+   const selection=window.getSelection()
+   if(selection&&emailText.current){
+    const range=document.createRange()
+    range.selectNodeContents(emailText.current)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    let copied=false
+    try{copied=document.execCommand('copy')}catch{}
+    if(copied){
+     selection.removeAllRanges()
+     copyButton.current?.focus({preventScroll:true})
+     setCopyStatus('Correo copiado.')
+     return
+    }
+   }
+   setCopyStatus('Selecciona y copia la dirección.')
+  }
+ }
  return <article className="wallet-card id-card" data-card={card.id} ref={detail} aria-labelledby="contact-card-title">
   <div className={'id-side'+(card.photo?' has-photo':'')}>
    <span className="id-minimark" aria-hidden="true">YB / {card.mark}</span>
@@ -35,8 +62,14 @@ function ContactCard({card,detail}){
   </div>
   <div className="id-main">
    <header className="id-heading"><h3 id="contact-card-title" aria-label={card.name}><span>{card.first}</span> <em>{card.second}</em></h3><p>{card.spec}</p></header>
-   <div className="id-field"><span>{card.field}</span><p className="wallet-value">{card.value}</p></div>
-   <div className="id-bottom"><p>{card.note}</p>{card.href&&<a href={card.href} target="_blank" rel="noopener noreferrer">{card.action}</a>}</div>
+   <div className="id-field"><span>{card.field}</span><p ref={emailText} className="wallet-value">{card.value}</p></div>
+   <div className="id-bottom">{card.id==='correo'?<>
+    <button type="button" className="id-copy-email" ref={copyButton} onClick={copyEmail}>
+     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="7" y="7" width="9" height="9" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg>
+     Copiar correo
+    </button>
+    <p className="id-copy-status" role="status">{copyStatus}</p>
+   </>:<><p>{card.note}</p>{card.href&&<a href={card.href} target="_blank" rel="noopener noreferrer">{card.action}</a>}</>}</div>
    <div className="id-microprint"><span>{card.code}</span><span>BOGOTÁ · CO</span></div>
   </div>
   <span className="id-watermark" aria-hidden="true">Yarleidy B.</span>

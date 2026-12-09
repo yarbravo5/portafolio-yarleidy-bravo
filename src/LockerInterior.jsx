@@ -26,7 +26,7 @@ export function LockerShelves({sections,onOpen,onOpenTerminal,techAreas}){
   {rows.map(({label,ids},row)=><div className="shelf-row" data-row={row} key={label}>
    {row===0&&<div className="shelf-warm-light" aria-hidden="true"><i/></div>}
    <div className="shelf-name" aria-hidden="true">{label}</div>
-   {row===1&&<button type="button" className="tech-trigger" aria-label="Tecnologías" aria-haspopup="dialog" onClick={e=>onOpen('stack',e)}><TechBoardObject areas={techAreas}/></button>}
+   {row===1&&<button type="button" className="tech-trigger" aria-label="Tecnologías que uso" aria-haspopup="dialog" onClick={e=>onOpen('stack',e)}><TechBoardObject areas={techAreas}/></button>}
    {row===1&&<div className="low-shelf-still-life" aria-hidden="true">
     <img className="shelf-mini-headphones" src={photoAsset('utileria-audifonos')} alt="" draggable="false"/>
     <img className="shelf-school-kit" src={photoAsset('utileria-escolar')} alt="" draggable="false"/>

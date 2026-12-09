@@ -84,13 +84,13 @@ export const experience=[
  ]},
 ]
 export const stack=[
- {name:'Desarrollo',values:['JavaScript','HTML5','CSS3','Java','C++','Python','Google Apps Script','React','Angular','Flutter']},
- {name:'Bases de datos y gestión de datos',values:['SQL','MySQL','PostgreSQL','MongoDB','BigQuery','Modelamiento de datos','Normalización','Calidad de datos']},
- {name:'Herramientas de IA',values:['OpenCode','Claude AI']},
+ {name:'Desarrollo',values:['JavaScript','TypeScript','HTML5','CSS3','Java','C++','Python','Google Apps Script','React','Angular','Flutter']},
+ {name:'Bases de datos y gestión de datos',values:['SQL','MySQL','PostgreSQL','MongoDB','Redis','BigQuery','Modelamiento de datos','Normalización','Calidad de datos']},
+ {name:'Herramientas de IA',values:['OpenCode','Claude AI','GitHub Copilot','Codex','ChatGPT']},
  {name:'Analítica y BI',values:['Power BI','Análisis y validación de datos','Reporting']},
- {name:'Cloud y herramientas',values:['Google Cloud Storage','Google Sheets','Google Workspace','Microsoft Office','Figma']},
+ {name:'Cloud y herramientas',values:['Google Cloud (Cloud Storage)','Google Sheets','Google Workspace','Microsoft Office','Figma','Obsidian']},
  {name:'Control de versiones',values:['Git','Azure DevOps']},
- {name:'Sistemas y redes',values:['Linux','Sistemas operativos','Hardware de computadores','Cisco Networking','Cisco Packet Tracer','Omarchy']},
+ {name:'Sistemas y redes',values:['Linux','Sistemas operativos','Hardware de computadores','Cisco Networking','Cisco Packet Tracer','Omarchy','PowerShell (comandos)','Bash/Shell (comandos)']},
 ]
 export const training=[
  ['11 jun 2026','Introducción a Linux (LFS101)','The Linux Foundation'],

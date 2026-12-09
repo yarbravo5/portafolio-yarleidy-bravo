@@ -12,16 +12,16 @@ const briefs={
  perfil:['Sobre mí','Un poco de mí, dentro y fuera del código.'],
  exp:['Experiencia','Aplicaciones internas, interfaces y datos en equipos reales.'],
  proyectos:['Proyectos','Del papel a la pantalla: software, datos y contenido digital.'],
- stack:['Tecnologías','Las herramientas que elijo según el problema.'],
+ stack:['Tecnologías que uso','Las herramientas que elijo según el problema.'],
 }
 const colors=['#a3b0a5','#647584','#b2a277','#6f6c8d','#819279','#9f7971']
 function journalEntries(section){
  switch(section){
   case 'perfil':return [
    {title:'Quién soy',image:profile.photo,portrait:true,framing:'portrait',body:'Soy Yarleidy Bravo, tengo 21 años y vivo en Bogotá. Estoy terminando Ingeniería de Sistemas y trabajando en mi tesis. He trabajado en desarrollo web, análisis de datos, automatización y soporte a aplicaciones. Lo que más disfruto es escuchar a quien usa una herramienta y convertir lo que necesita en algo que le facilite el trabajo.'},
-   {title:'Fuera del código',image:asset('sobre-mi/una-escapada.webp'),framing:'landscape',body:'Me gusta salir, escuchar música y tomar fotos de lo que me llama la atención. También disfruto conocer lugares nuevos en mi moto, una FZ 150. También me da curiosidad ver cómo la gente usa la tecnología en su día a día y qué se le podría hacer más fácil. Armé este casillero para mostrarte cómo pienso y qué hago, sin que se sienta como leer otra hoja de vida.'},
-   {title:'Cómo aprendo',image:asset('sobre-mi/como-aprendo.webp'),framing:'desk',body:'Aprendo rápido cuando puedo llevar algo nuevo a la práctica. Empiezo por un ejemplo pequeño, lo pruebo y me aseguro de entender por qué funciona antes de usarlo en el proyecto. Me gusta trabajar en equipo: pregunto si algo no está claro, escucho otras formas de resolverlo y comparto lo que encontré para que podamos avanzar juntos.'},
-   {title:'Qué busco',textOnly:true,body:'Busco un rol junior donde pueda aportar probando cambios y convirtiendo requerimientos en mejoras. Aprendo rápido cuando puedo probar y preguntar. Quiero crecer hasta hacerme cargo de soluciones completas.',
+   {title:'Fuera del código',image:asset('sobre-mi/una-escapada.webp'),framing:'landscape',body:'Me gusta salir, escuchar música y tomar fotos de lo que me llama la atención. Disfruto conocer lugares nuevos en mi moto, una FZ 150, y me da curiosidad ver cómo la gente usa la tecnología en su día a día y qué se le podría hacer más fácil. Armé este casillero para mostrarte cómo pienso y qué hago, sin que se sienta como leer otra hoja de vida.'},
+   {title:'Cómo trabajo',image:asset('sobre-mi/como-aprendo.webp'),framing:'desk',body:'Soy responsable con lo que entrego y cuidadosa con los detalles. En Colsanitas eso se veía en algo concreto: validaba los datos antes de publicar el tablero de citas. Aprendo rápido probando ejemplos pequeños. Cuando algo no está claro, pregunto, escucho otras ideas y comparto lo que encontré para que el equipo pueda decidir cómo seguir.'},
+   {title:'Qué busco',textOnly:true,body:'Busco un rol junior donde pueda entender lo que necesita un equipo, probar los cambios y convertirlos en mejoras concretas. Quiero seguir creciendo en desarrollo, datos, automatización o soporte de aplicaciones.',
     areas:[
      ['Desarrollo web full stack','En GPS Control conecté React con una API para consultar vehículos y recorridos.'],
      ['Datos y BI','He validado datos con SQL y actualizado tableros Power BI.'],

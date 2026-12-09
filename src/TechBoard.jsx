@@ -60,7 +60,7 @@ function BoardFace({select,active,trail,areaRefs,pins,sheet=0}){
  const classic=sheet===0&&pins.length===7
  const allYarn=yarnBetween(pins,0,pins.length-1,classic)
  return <span className={'tech-face'+(classic?'':' tech-reflow')} aria-hidden={select?undefined:true}>
-  <span className="tech-board-label"><b>Tecnologías</b><small>MAPA DE HERRAMIENTAS</small></span>
+  <span className="tech-board-label"><b>Tecnologías</b><small>QUE USO</small></span>
   <svg className="tech-yarn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <path className="tech-yarn-shadow" d={allYarn} vectorEffect="non-scaling-stroke"/>
    <path className="tech-yarn-thread" d={allYarn} vectorEffect="non-scaling-stroke"/>
@@ -121,7 +121,7 @@ export default function TechBoard({onBack,backRef,onBrowse,canEdit,entries={},on
   setActive(item.id);setToolPage(0);setTrail(null);onBrowse()
  }
  return <section className="tech-view">
-  <div className="tech-view-grid">
+  <div className="tech-view-grid" aria-label="Tecnologías que uso">
    <div className="tech-physical">
     <div className="tech-flight shared-book-flight" aria-hidden="true"><TechBoardObject areas={areas}/></div>
     <div className="tech-interactive" aria-label="Áreas en el tablero" role="group" onKeyDown={e=>{
