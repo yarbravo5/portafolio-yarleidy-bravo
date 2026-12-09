@@ -4,7 +4,7 @@
 
 - **Git:** interfaz, recursos visuales redistribuibles, documentación y contenido inicial. Un commit no respalda lo escrito después desde la página.
 - **Cloudflare D1:** ediciones hechas desde la interfaz de administración y su historial cuando corresponda. Es una base administrada con SQL compatible con SQLite. No corre en el navegador y no requiere el portátil de la propietaria encendido.
-- **Archivos y datos privados:** no subir el PDF original del CV, texto privado de perfil, credenciales, tokens, copias de D1, sesiones ni archivos de trabajo a GitHub. Si se publica un PDF para reclutadores, usar una copia explicitamente aprobada para ese público. Los visitantes no deben poder acceder a datos privados simplemente porque conocen una URL.
+- **Archivos y datos privados:** no subir el PDF original del CV, texto privado de perfil, credenciales, tokens, copias de D1, sesiones ni archivos de trabajo a GitHub. Si se publica un PDF para reclutadores, usar una copia explícitamente aprobada para ese público. Los visitantes no deben poder acceder a datos privados simplemente porque conocen una URL.
 
 El contenido mutable de las fichas se guarda con identificadores estables. Las revisiones guardan el estado necesario para deshacer sin reemplazar cambios posteriores y no forman parte de la respuesta pública. Una transacción de D1 vincula la mutación y su revisión. Las fichas base incluidas en código y el contenido editable de la Vista rápida tienen propósitos distintos; modificar una sección no debe cambiar otra por accidente.
 
@@ -20,7 +20,9 @@ El contenido mutable de las fichas se guarda con identificadores estables. Las r
 
 El servidor es quien aplica el permiso. Mostrar u ocultar botones en React no reemplaza la autenticación. Verificar identidad en el servidor, comparar con la única propietaria autorizada y rechazar escrituras sin ese permiso o de otro origen. Mantener las respuestas privadas sin caché y no registrar cuerpos de peticiones con datos personales.
 
-En Sites se puede usar la identidad que inyecta y verifica la plataforma. **Al mover el Worker a una cuenta externa de Cloudflare, no confiar en encabezados de identidad recibidos del cliente**. Usar un proveedor de identidad verificado por el servidor, comprobar su audiencia y expiración, y definir explícitamente la propietaria permitida. Hasta hacerlo, las escrituras deben rechazarse. No implementar la verificación en el frontend ni reutilizar una cookie o contraseña del proyecto GPS Control.
+En el **despliegue de Cloudflare Pages**, se entra por `/admin`. GitHub confirma la identidad con OAuth, sin permisos sobre los repositorios; el Worker compara el identificador numérico estable de esa cuenta con el valor configurado. Abrir GitHub por separado no habilita edición. El navegador recibe una sesión firmada y de duración limitada; las escrituras vuelven a verificar identidad y origen. Consulta la [configuración de esta opción](../cloudflare/github-owner.md); no guardes sus secretos en Git.
+
+La variante en **ChatGPT Sites** usa la identidad verificada por esa plataforma. El adaptador de Cloudflare, por separado, descarta encabezados de identidad de Sites enviados desde Internet. Si se cambia de alojamiento, no se deben habilitar escrituras hasta configurar y probar un verificador de identidad en el servidor. No reutilizar credenciales del proyecto GPS Control.
 
 ## Copias y recuperación
 

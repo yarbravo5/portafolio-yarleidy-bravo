@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 8 de diciembre de 2026 · Escritorio y Mi moto al día
+
+- Se incorporó el movimiento de las carpetas del portátil ([cambio de interacción](https://github.com/yarbravo5/portafolio-yarleidy-bravo/commit/9ae9dd3)).
+- La ficha de **Mi moto al día** presenta una portada propia, un enlace para abrir la aplicación y una vista del visor oficial de Yamaha cuando está disponible ([integración del visor](https://github.com/yarbravo5/portafolio-yarleidy-bravo/commit/c4514b1), [portada de garaje](https://github.com/yarbravo5/portafolio-yarleidy-bravo/commit/62074fe)). El garaje y sus registros pertenecen a la aplicación externa, no al portafolio.
+
+
 ## 5 de diciembre de 2026 · Acceso de propietaria
 
 - Se corrigió la compatibilidad del inicio de sesión con GitHub en Cloudflare Pages. El servidor no sigue redirecciones en las solicitudes que llevan credenciales y solo acepta la identidad configurada.

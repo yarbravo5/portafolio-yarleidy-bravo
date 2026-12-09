@@ -12,7 +12,7 @@ Portafolio web de Ingeniería de Sistemas, desarrollo web, datos y soluciones TI
 | Diseño visual | Fotografía en WebP, ilustraciones, texturas y elementos vectoriales SVG; composición con CSS Grid y Flexbox. Animaciones CSS en perspectiva, sombras, filtros, recortes y variables CSS. Tipografías locales Nunito, Caveat y Pixelify Sans. |
 | Interacción | Diálogos nativos de HTML para el portátil, los cuadernos y las herramientas privadas; Web Audio API para efectos activados por la persona; controles accesibles por teclado y alternativas con movimiento reducido. |
 | Construcción | Vite 6 y npm; script Node para empaquetar el sitio y el Worker. |
-| Servidor y datos | Cloudflare Workers con endpoints JSON y Cloudflare D1, una base administrada compatible con SQLite, para las fichas, revisiones y el texto de Vista rápida. El PDF reemplazable también se guarda en D1, fragmentado para respetar límites por valor; R2 es una alternativa opcional, no necesaria para el plan gratuito. La versión alojada en Sites usa su identidad de sesión; el servidor verifica quién puede editar. |
+| Servidor y datos | Cloudflare Workers con endpoints JSON y Cloudflare D1, una base administrada compatible con SQLite, para las fichas, revisiones y el texto de Vista rápida. El PDF reemplazable también se guarda en D1, fragmentado para respetar límites por valor; R2 es una alternativa opcional, no necesaria para el plan gratuito. Cloudflare Pages verifica la cuenta de propietaria mediante OAuth de GitHub. La variante alojada en Sites verifica la sesión de esa plataforma. En ambos despliegues el permiso se aplica en el servidor. |
 | Calidad y versiones | Node Test Runner, SQLite local para probar persistencia, Git y GitHub. Las pruebas locales no equivalen a una ejecución comprobada en GitHub Actions. |
 
 Las tecnologías que aparecen en las fichas, como FastAPI o PostgreSQL en GPS Control, pertenecen al proyecto descrito: **no** son dependencias del portafolio.
@@ -21,7 +21,7 @@ Las tecnologías que aparecen en las fichas, como FastAPI o PostgreSQL en GPS Co
 
 1. **Frontend:** React renderiza el pasillo y sus objetos interactivos, el portátil con las fichas y la Vista rápida. Vite prepara los archivos estáticos para el navegador.
 2. **Backend:** el Worker de Cloudflare atiende las solicitudes de datos. D1 guarda los cambios cuando se configura la base; el build puede servir el contenido público inicial sin ella.
-3. **Publicación:** la dirección pública usa Cloudflare Pages. La publicación del frontend no habilita funciones de administración: el servidor debe comprobar permisos de escritura. Los datos de producción no forman parte del código fuente.
+3. **Publicación:** la dirección pública usa Cloudflare Pages. En Pages, la ruta `/admin` ofrece un inicio de sesión de propietaria independiente de la lectura pública. El servidor aplica ese permiso también a la API. Los datos de producción no forman parte del código fuente.
 
 El portafolio presenta proyectos propios; cuando una aplicación de terceros no admite mostrarse dentro del portátil, su ficha puede dirigir al sitio externo sin depender de integraciones privadas.
 

@@ -8,7 +8,9 @@
 4. Crear commits descriptivos y pequeños. Actualizar `CHANGELOG.md` si cambia lo que ve la persona. En el pull request, describir el motivo, la decisión visual/técnica y las pruebas. Adjuntar capturas sin datos personales o usar datos de ejemplo.
 5. No usar `git push --force` sobre `main`. Si una versión publicada causa un problema, usar `git revert` o reactivar el despliegue anterior y dejar constancia en el registro.
 
-La verificación propuesta en GitHub Actions instala dependencias reproducibles y ejecuta pruebas y build con Node 22. No contiene credenciales de despliegue. No asumir que el flujo se ejecutó: comprobar que existe un resultado para el commit cotejado.
+El [flujo de verificación de GitHub Actions](../.github/workflows/verify.yml) se activa en pull requests y en pushes a `main`; instala con lockfile, ejecuta las pruebas y compila con Node 22. No despliega ni contiene credenciales de despliegue. Verificar el resultado real del commit antes de afirmar que se ejecutó.
+
+A partir de ahora, usar `tipo(ámbito): resumen` para cambios nuevos, por ejemplo `feat(portafolio): añade una portada de proyecto`, `fix(acceso): rechaza una sesión caducada`, `docs(alojamiento): explica la publicación`. Conservar intactos los mensajes anteriores. Enlazar el commit real o la publicación, sin hacer pasar las etapas previas por commits públicos.
 
 ## Archivos y prácticas
 
