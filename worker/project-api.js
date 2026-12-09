@@ -1,4 +1,6 @@
-const specs=[['name',100,1],['type',90,1],['problem',400,1],['contribution',600,1],['outcome',400,1],['url',400,0],['site',400,0],['stack',800,0],['logo',55000,0]]
+import {publicRepositoryUrl} from '../shared/github-repository.js'
+
+const specs=[['name',100,1],['type',90,1],['summary',400,0],['audience',350,0],['problem',400,1],['contribution',600,1],['outcome',400,1],['url',400,0],['site',400,0],['stack',800,0],['logo',55000,0]]
 const entrySpecs={
  experiencia:[['company',55,1],['role',60,1],['period',38,1],['note',550,1],['logo',55000,0]],
  estudios:[['name',78,1],['institution',72,1],['period',30,1]],
@@ -23,7 +25,12 @@ async function form(req,fields=specs){
   if(data[key]!=null&&typeof data[key]!=='string')throw Error('Formulario inválido.')
   const value=data[key]?.trim()||''
   if((required&&!value)||value.length>max)throw Error('Revisa los campos obligatorios y su longitud.')
-  if(value&&['url','site'].includes(key)){let u;try{u=new URL(value)}catch{throw Error('Usa enlaces HTTPS válidos.')}if(u.protocol!=='https:'||u.username||u.password)throw Error('Usa enlaces HTTPS válidos.')}
+  if(key==='url'&&value){
+   const repo=publicRepositoryUrl(value)
+   if(!repo)throw Error('Usa el enlace HTTPS a la raíz de un repositorio público de GitHub, sin secciones ni parámetros.')
+   result[key]=repo;continue
+  }
+  if(value&&key==='site'){let u;try{u=new URL(value)}catch{throw Error('Usa enlaces HTTPS válidos.')}if(u.protocol!=='https:'||u.username||u.password)throw Error('Usa enlaces HTTPS válidos.')}
   if(key==='logo'&&value&&!raster(value))throw Error('Sube una imagen PNG, JPG o WebP válida.')
   if(value)result[key]=value
  }

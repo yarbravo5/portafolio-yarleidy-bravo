@@ -64,13 +64,6 @@
   font-size:clamp(.69rem,3vw,.84rem);overflow-wrap:normal;
  }
  .pc-dialog:not(.pc-reading) .pc-folders .pc-folder-icon{width:clamp(35px,11vw,49px)}
- .pc-dialog:not(.pc-reading) .gps-entry{padding:.3rem;place-items:start stretch;align-content:start}
- .pc-dialog:not(.pc-reading) .gps-entry-card{padding:.42rem .47rem}
- .pc-dialog:not(.pc-reading) .gps-entry-card :is(img,.gps-entry-label,h4){display:none}
- .pc-dialog:not(.pc-reading) .gps-entry-card p{font-size:.81rem;line-height:1.2;margin:0}
- .pc-dialog:not(.pc-reading) .gps-entry-actions{margin:.32rem 0}
- .pc-dialog:not(.pc-reading) .gps-entry-actions button{display:none}
- .pc-dialog:not(.pc-reading) .gps-entry-actions a{min-height:40px}
 }
 @media (max-width: 360px) {
  .pc-photo-machine .pc-folders button>small{display:none}

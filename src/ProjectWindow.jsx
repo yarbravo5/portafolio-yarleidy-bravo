@@ -1,25 +1,30 @@
 import React,{useId,useRef,useState} from 'react'
 import {playLockerSound} from './locker-audio.js'
+import {publicRepositoryUrl} from '../shared/github-repository.js'
 
 const base=import.meta.env.BASE_URL
 const avancesFrame=base+'proyectos/avances/index.html?vista=portatil'
-const gpsLogo=base+'proyectos/gps-logo.svg'
 const recordHue={gps:'coral',tracker:'lime',avances:'violet'}
 const dossierViews=['Proyecto','Mi aporte']
 
+function ExternalArrow(){
+ return <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
+}
+
 function RealGpsEntry({project,choosePane}){
- return <div className="gps-entry">
-  <span className="gps-entry-pattern" aria-hidden="true"/>
-  <section className="gps-entry-card" aria-label="Acceso a GPS Control">
-   <img src={gpsLogo} width="47" height="47" alt=""/>
-   <p className="gps-entry-label">APLICACIÓN ORIGINAL</p>
-   <h4>GPS Control</h4>
-   <p>Desarrollé la interfaz de monitoreo de flota y la conecté con la API para consultar vehículos y recorridos.</p>
-   <div className="gps-entry-actions">
-    <a href={project.site} target="_blank" rel="noopener noreferrer">Visitar GPS Control</a>
-    <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha técnica</button>
+ return <div className="gps-route-cover">
+  <section className="gps-route-card" aria-label="Acceso a GPS Control">
+   <div className="gps-route-copy">
+    <span className="gps-route-kicker">Proyecto destacado</span>
+    <h4>GPS Control</h4>
+    <p>Consulta tu flota, revisa recorridos y administra conductores y pasajeros en una plataforma.</p>
+    <div className="gps-route-actions">
+     <a href={project.site} target="_blank" rel="noopener noreferrer">Visitar GPS Control <ExternalArrow/></a>
+     <button type="button" onClick={()=>choosePane('ficha')} data-pc-cue="pc-page">Ver ficha</button>
+    </div>
+    <small>El sitio abre en otra pestaña y tiene su propio inicio de sesión.</small>
    </div>
-   <small>Se abre en otra pestaña. La web incluye su propio inicio de sesión.</small>
+   <img className="gps-route-art" src={base+'proyectos/gps-mapa.svg'} width="400" height="340" alt="" decoding="async"/>
   </section>
  </div>
 }
@@ -113,10 +118,14 @@ function ProjectRecord({project,part,setPart}){
  const custom=project.id.startsWith('custom-')
  const stack=typeof project.stack==='string'?[...new Set(project.stack.split(/[,;\n]+/).map(t=>t.trim()).filter(Boolean))]:[]
  const site=custom?safeProjectSite(project.site)?.href:project.site
- const repo=custom?safeProjectSite(project.url)?.href:project.url
+ const moto=custom&&isMotoSite(safeProjectSite(site))
+ const repo=publicRepositoryUrl(project.url)
+ const repoNote=moto?'Repositorio privado. La aplicación sí está abierta al público.':project.repoNote||'No hay un repositorio público vinculado a esta ficha.'
+ const summary=project.summary||(moto?'Guía y garaje digital para consultar los cuidados de una moto por versión y organizar su mantenimiento.':null)
+ const audience=project.audience||(moto?'Personas en Colombia que quieren elegir una moto o llevar al día la que ya tienen.':null)
  const pages=[
-  [['En qué consiste',project.summary],['El reto y qué resuelve',project.problem],['Para quién es útil',project.audience]],
-  [['Lo que hice',project.contribution],['Qué permite hacer',project.outcome]],
+  [['En qué consiste',summary],['El reto y qué resuelve',project.problem],['Para quién es útil',audience]],
+  [['Qué permite hacer',project.outcome],['Mi aporte',project.contribution]],
  ]
  return <div className="pc-dossier" data-tone={recordHue[project.id]||'cyan'}>
   <nav className="pc-dossier-index" aria-label="Pantallas de la ficha">
@@ -124,7 +133,15 @@ function ProjectRecord({project,part,setPart}){
   </nav>
   <section className="pc-dossier-sheet" key={part} aria-label={dossierViews[part]}>
    <div className="pc-dossier-eyebrow"><span>{project.type}</span><span aria-hidden="true">0{part+1} / 02</span></div>
-   <h4>{part===0?'El proyecto':'Mi aporte y resultado'}</h4>
+   <h4>{part===0?project.name:'Mi aporte y resultado'}</h4>
+   {part===0&&<section className="pc-dossier-resources" aria-label="Código y sitio del proyecto">
+    <h5>Repositorio y sitio</h5>
+    {!repo&&<p>{repoNote}</p>}
+    <div className="pc-dossier-links">
+     {repo&&<a className="pc-dossier-repo" href={repo} target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub <ExternalArrow/></a>}
+     {site&&<a className="pc-dossier-repo pc-dossier-site" href={site} target="_blank" rel="noopener noreferrer">Visitar sitio original <ExternalArrow/></a>}
+    </div>
+   </section>}
    <dl>{pages[part].filter(([,value])=>value).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    {part===0&&custom&&stack.length>0&&<section className="pc-tech" aria-label="Tecnologías utilizadas"><h5>Stack tecnológico</h5>
     <div className="pc-tech-group pc-tech-group-flat"><ul aria-label="Stack tecnológico">{stack.map(item=><li key={item}>{item}</li>)}</ul></div>
@@ -139,10 +156,6 @@ function ProjectRecord({project,part,setPart}){
    {part===1&&project.process?.length>0&&<section className="pc-process" aria-label="Proceso de trabajo"><h5>Proceso</h5>
     <ol>{project.process.map(([label,detail])=><li key={label}><details><summary>{label}</summary><p>{detail}</p></details></li>)}</ol>
    </section>}
-   {part===1&&(repo||site)&&<div className="pc-dossier-links">
-    {repo&&<a className="pc-dossier-repo" href={repo} target="_blank" rel="noopener noreferrer">{custom?'Ver repositorio':'Ver proyecto en GitHub'}</a>}
-    {site&&<a className="pc-dossier-repo pc-dossier-site" href={site} target="_blank" rel="noopener noreferrer">Visitar sitio original</a>}
-   </div>}
   </section>
  </div>
 }
@@ -171,7 +184,7 @@ function EditorialPreview({project}){
 export default function ProjectWindow({project,pane,choosePane,home,appFocus,part,setPart,icon,hasWorkspace,reading,onZoom}){
  const body=useRef(null)
  const switchPart=i=>{setPart(i);if(body.current)body.current.scrollTop=0}
- const view={gps:'Sitio web',tracker:'Caso de estudio',avances:'Revista'}[project.id]||(isMotoSite(safeProjectSite(project.site))?'Portada':'Sitio web')
+ const view={gps:'Portada',tracker:'Caso de estudio',avances:'Revista'}[project.id]||(isMotoSite(safeProjectSite(project.site))?'Portada':'Sitio web')
  return <section className={'pc-window pc-'+project.id} aria-labelledby="pc-project-title" ref={appFocus} tabIndex={-1}>
   <header className="pc-window-title"><h3 id="pc-project-title">{icon}{project.name}</h3><div className="pc-window-controls">
    <button type="button" className="pc-view-zoom" aria-label={reading?'Volver al portátil':'Ampliar pantalla'} title={reading?'Volver al portátil':'Ampliar pantalla'} onClick={onZoom}>

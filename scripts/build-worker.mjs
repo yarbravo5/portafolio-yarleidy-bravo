@@ -1,5 +1,6 @@
-import {readdirSync,readFileSync,mkdirSync,writeFileSync,existsSync} from 'node:fs'
-import {join,extname} from 'node:path'
+import {readdirSync,readFileSync,mkdirSync,existsSync} from 'node:fs'
+import {join,extname,resolve} from 'node:path'
+import {buildSync} from 'esbuild'
 const types={'.pdf':'application/pdf','.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff':'font/woff','.woff2':'font/woff2'}
 const assets={}
 function walk(dir,prefix=''){
@@ -19,4 +20,10 @@ for(const [key,path,type] of [
  if(existsSync(path))assets[key]=[type,readFileSync(path).toString('base64')]
 }
 mkdirSync('dist/server',{recursive:true})
-writeFileSync('dist/server/index.js','const ASSETS='+JSON.stringify(assets)+';\n'+readFileSync('worker/project-api.js','utf8')+'\nexport default {fetch:(request,env)=>handle(request,env,ASSETS)}\n')
+buildSync({
+ stdin:{
+  contents:"import {handle} from './project-api.js';\nconst ASSETS="+JSON.stringify(assets)+";\nexport default {fetch:(request,env)=>handle(request,env,ASSETS)}\n",
+  resolveDir:resolve('worker'),
+ },
+ outfile:'dist/server/index.js',bundle:true,format:'esm',platform:'browser',target:'es2022',
+})

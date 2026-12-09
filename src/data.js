@@ -9,11 +9,11 @@ export const profile = {
 const media=name=>import.meta.env.BASE_URL+name
 export const projects=[
  {id:'gps',name:'GPS Control',type:'Plataforma web · Monitoreo de flota',
- summary:'Reúne en una sola plataforma el estado de la flota, los recorridos y la gestión de conductores y pasajeros.',
+ summary:'Aplicación web de monitoreo de flotas que conecta información de Wialon con un mapa y herramientas de gestión.',
  problem:'El reto fue convertir los datos de Wialon en información fácil de consultar y decidir qué podía ver o hacer cada perfil.',
  audience:'Equipos de logística y transporte que necesitan seguir vehículos y reconstruir recorridos.',
  contribution:'Desarrollé la interfaz, la integré con la API e implementé el inicio de sesión y la búsqueda de vehículos.',
- outcome:'Consultar posiciones y reproducir un recorrido por rango de fechas en hora de Bogotá.',
+ outcome:'Consultar vehículos en el mapa, reproducir recorridos por fechas en hora de Bogotá y gestionar conductores y pasajeros según el rol.',
  techGroups:[
   ['Interfaz','React','React DOM','TypeScript','Tailwind CSS','React Router','TanStack Query','Axios','React Hook Form','Hook Form Resolvers','Zod'],
   ['Mapas y flota','Wialon API','OpenStreetMap','Leaflet','React Leaflet','React Leaflet Cluster'],
@@ -33,7 +33,7 @@ export const projects=[
   ['Dependencias del servidor','https://github.com/yarbravo5/gps-control/blob/main/backend/requirements.txt'],
  ],
  url:'https://github.com/yarbravo5/gps-control',site:'https://gps-control-mu.vercel.app/'},
- {id:'tracker',name:'Gestión de Proyectos',type:'Caso de estudio · Aplicación interna',
+ {id:'tracker',name:'Gestión de Proyectos',type:'Caso de estudio · Aplicación interna',repoNote:'Repositorio no público. El caso de estudio muestra el trabajo con registros de prueba.',
  summary:'Aplicación interna para organizar proyectos, subproyectos y actividades en un solo lugar.',
  audience:'Equipos que necesitan saber quién es responsable de cada actividad, en qué estado está y cómo avanza el proyecto.',
  problem:'Los responsables, estados y avances estaban repartidos entre varias fuentes, lo que dificultaba el seguimiento.',
@@ -58,7 +58,7 @@ export const projects=[
  audience:'Estudiantes, docentes y lectores que quieren explorar esos aportes y contrastar las fuentes.',
  url:'https://github.com/yarbravo5/avances-con-memoria',
  problem:'Visibilizar los aportes de las mujeres a la ciencia, la música y la literatura con información que se pueda verificar.',
- contribution:'Sitio adaptable con HTML, CSS y JavaScript, una línea de tiempo y filtros por disciplina. Incluye retratos con créditos y enlaces a fuentes.',
+ contribution:'Organicé la investigación, maqueté la revista adaptable y desarrollé la línea de tiempo y los filtros. Acredité los retratos y enlacé las fuentes de cada perfil.',
  outcome:'Explorar hitos históricos, conocer a sus protagonistas y consultar las fuentes de cada logro.',
  techGroups:[['Desarrollo','HTML5','CSS3','JavaScript'],['Publicación','GitHub Pages']],
  process:[

@@ -329,3 +329,23 @@ sqlTest('la alternativa D1 guarda un PDF fragmentado sin incorporarlo al listado
  assert.equal((await handle(upload('%PDF-1.5\nnuevo\n%%EOF\n'),env)).status,200)
  assert.equal(db.prepare("SELECT COUNT(*) n FROM portfolio_projects WHERE id LIKE 'cv-pdf:%'").get().n,2)
 })
+
+sqlTest('las fichas aceptan textos editoriales y solo enlazan a la raíz de un repositorio de GitHub',async()=>{
+ const {env}=fixture()
+ for (const url of [
+  'https://example.org/alguien/proyecto',
+  'http://github.com/alguien/proyecto',
+  'https://github.com/alguien/proyecto/issues',
+  'https://github.com/alguien/proyecto?token=privado',
+  'https://github.com/alguien',
+  'https://github.com/alguien/..',
+  'https://github.com@otro.example/alguien/proyecto',
+ ]) assert.equal((await handle(make('POST',owner,{...draft,url}),env)).status,400,url)
+ const data={...draft,summary:'Resumen de prueba',audience:'Público de prueba',url:'https://github.com/alguien/proyecto.git/'}
+ const created=await handle(make('POST',owner,data),env)
+ assert.equal(created.status,201)
+ const {projects}=await (await handle(make('GET'),env)).json()
+ assert.equal(projects[0].summary,data.summary)
+ assert.equal(projects[0].audience,data.audience)
+ assert.equal(projects[0].url,'https://github.com/alguien/proyecto')
+})
