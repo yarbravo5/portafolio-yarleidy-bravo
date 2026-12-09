@@ -52,34 +52,61 @@
 .gps-entry-actions a:hover{background:#641329;color:#fff}
 .gps-entry-actions button{background:#ffedf1;color:#692236}
 .gps-entry-card small{display:block;color:#654b53;font:750 .78rem/1.26 var(--sans)}
-/* Portada propia de Mi moto, en el mismo marco del portátil. */
+/* Portada editorial de Mi moto al día. La app completa abre fuera del portátil. */
 .moto-project-entry{
- container:moto-cover / inline-size;flex:1;min-height:min-content;display:grid;align-items:center;
- background:radial-gradient(ellipse at 81% 44%,#89604c75,transparent 49%),radial-gradient(ellipse at 12% 107%,#325652,transparent 63%),#201b20;
- color:#fbede2;padding:clamp(.65rem,2vw,1.45rem);
+ container:moto-cover / inline-size;flex:1;min-inline-size:0;display:grid;align-content:center;
+ background:#090909;color:#ededeb;
 }
-.moto-cover-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(.7rem,2.8vw,2rem);width:min(100%,58rem);margin:auto}
-.moto-cover-copy{grid-column:1;grid-row:1;min-width:0}
-.moto-cover-copy h4{font:750 clamp(1.72rem,4.4vw,3.3rem)/.99 Georgia,serif;letter-spacing:-.045em;margin:.2rem 0 .56rem;color:#fff0df}
-.moto-cover-copy h4 em{color:#f8b891}
-.moto-cover-copy p{font:600 clamp(.81rem,1.65vw,1rem)/1.45 var(--sans);margin:.45rem 0;color:#eee0d5;max-width:44ch}
-.moto-cover-copy .moto-cover-kicker{color:#f6b895;font:850 .66rem/1.3 var(--sans);letter-spacing:.11em}
-.moto-cover-kicker span{margin-inline:.16em}
-.moto-cover-copy small{display:block;color:#e4cbbd;font:630 .69rem/1.45 var(--sans)}
-.moto-cover-showcase{grid-column:2;grid-row:1;margin:0;min-width:0;text-align:center}
-.moto-cover-bike{display:block;width:100%;height:auto;max-width:26rem;margin:auto;filter:drop-shadow(0 .55rem .8rem #0c0d1390)}
-.moto-cover-showcase figcaption{color:#ffd5bc;font:800 .61rem/1.4 var(--sans);letter-spacing:.08em;margin-top:-.35rem}
-.moto-cover-showcase figcaption span{white-space:nowrap}
-.moto-cover-actions{display:flex;gap:.38rem;flex-wrap:wrap;margin:.7rem 0 .35rem}
-.moto-cover-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.44rem .66rem;border:1px solid #c98c70;border-radius:7px;text-decoration:none;font:820 .76rem/1.2 var(--sans);text-align:center;white-space:normal;max-width:100%}
-.moto-cover-actions a{background:#f4bd98;color:#2c1d1c}
-.moto-cover-actions button{background:#31242a;color:#fce5d6}
-.moto-cover-actions a:hover{background:#ffdcc4}
-.moto-cover-actions :is(a,button):focus-visible{outline:2px solid #fff2d9;outline-offset:2px}
-@container moto-cover (max-width:470px){
- .moto-cover-grid{grid-template-columns:minmax(0,1fr);gap:.5rem}
- .moto-cover-showcase{grid-column:1;grid-row:2}
- .moto-cover-bike{max-height:8.75rem}
+.moto-editorial{
+ width:min(100%,65rem);margin:auto;padding:clamp(.6rem,2.6cqi,1.45rem);
+ background:repeating-linear-gradient(119deg,#fff01500 0 3px,#ffffff04 3px 4px) bottom / 100% 24% no-repeat,
+ radial-gradient(ellipse at 48% 39%,#262627 0 4%,#101011 36%,transparent 72%);
+}
+.moto-editorial-header,.moto-editorial-footer{display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+.moto-editorial-header{
+ position:relative;z-index:3;padding-bottom:.4rem;border-bottom:1px solid #fff3;color:#c4c4c1;
+ font:800 clamp(.54rem,1.4cqi,.72rem)/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+}
+.moto-editorial-header span:last-child{text-align:right}
+.moto-editorial-stage{isolation:isolate;display:grid;place-items:center;position:relative;min-height:clamp(8rem,35cqi,22rem)}
+.moto-editorial-title{
+ margin:.33em 0 0;white-space:nowrap;color:#737373;line-height:1;font-family:var(--sans);font-weight:950;
+ font-size:clamp(1.28rem,10.4cqi,6.15rem);letter-spacing:-.068em;
+}
+.moto-editorial-helmet{
+ position:absolute;inset:0;margin:auto;z-index:1;width:min(58%,29rem);height:100%;object-fit:contain;pointer-events:none;
+ filter:grayscale(1) drop-shadow(.1rem .45rem .55rem #0009);
+}
+.moto-editorial-note{
+ position:absolute;z-index:2;right:0;top:13%;margin:0;text-align:right;color:#e1e1dd;line-height:1.3;
+ font-size:clamp(.56rem,1.35cqi,.69rem);font-weight:740;
+}
+.moto-editorial-note span{display:block;font-size:.88em;letter-spacing:.08em;color:#bcbcb8}
+.moto-editorial-footer{position:relative;z-index:3;align-items:flex-end;border-top:1px solid #fff3;padding-top:.52rem}
+.moto-editorial-summary{min-width:0;max-width:34ch}
+.moto-editorial-summary p{margin:0 0 .2rem;color:#f4f4ef;font:850 clamp(.78rem,1.9cqi,1.05rem)/1.2 var(--sans)}
+.moto-editorial-summary small{display:block;color:#cbcbc7;font:670 clamp(.64rem,1.48cqi,.8rem)/1.27 var(--sans)}
+.moto-editorial-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.28rem;flex:none}
+.moto-editorial-actions a,.pc-photo-machine .moto-editorial-actions button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;padding:.35rem .63rem;border:1px solid #888;
+ border-radius:2rem;text-decoration:none;text-align:center;font:850 clamp(.65rem,1.65cqi,.82rem)/1.14 var(--sans);
+}
+.moto-editorial-actions a{background:#ecece7;color:#121212;border-color:#ecece7}
+.pc-photo-machine .moto-editorial-actions button{background:#151515;color:#e9e9e7}
+.moto-editorial-actions a:hover{background:#fff}
+.pc-photo-machine .moto-editorial-actions button:hover{background:#383838}
+.moto-editorial-actions :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:2px}
+@container moto-cover (max-width:420px){
+ .moto-editorial-footer{align-items:flex-start;flex-direction:column}
+ .moto-editorial-actions{justify-content:flex-start;max-width:100%}
+ .moto-editorial-stage{min-height:clamp(7.6rem,44cqi,11rem)}
+ .moto-editorial-helmet{width:66%}
+ .moto-editorial-note{top:initial;bottom:3%}
+}
+@container moto-cover (max-width:265px){
+ .moto-editorial-header{letter-spacing:.035em}
+ .moto-editorial-stage{min-height:6.4rem}
+ .moto-editorial-note{display:none}
 }
 .case-study{
  min-height:100%;padding:clamp(.75rem,3vw,1.55rem);color:#eafbed;
