@@ -25,6 +25,14 @@ Las tecnologías que aparecen en las fichas, como FastAPI o PostgreSQL en GPS Co
 
 El portafolio presenta proyectos propios; cuando una aplicación de terceros no admite mostrarse dentro del portátil, su ficha puede dirigir al sitio externo sin depender de integraciones privadas.
 
+## Editar el portafolio
+
+1. Abre la [entrada privada](https://portafolio-yarleidy-bravo.pages.dev/admin) del dominio publicado e inicia sesión con tu cuenta propietaria de GitHub.
+2. En **Administración privada** elige Proyectos, Experiencia, Estudios, Tecnologías o Áreas de tecnologías. En Proyectos se abre **Editar o eliminar**, y al lado está **Nueva ficha**. Las fichas incorporadas al código no se borran desde este panel.
+3. La **Vista rápida** tiene su propio botón de edición para el texto y el PDF. No hace falta volver al casillero ni publicar de nuevo el sitio por cada cambio de contenido.
+
+Los visitantes no ven el panel y el servidor vuelve a comprobar el permiso antes de guardar. Usa registros de prueba en una base separada si vas a verificar creación, edición o borrado.
+
 ## Desarrollo local
 
 Requisitos: Node.js 22.13 o superior y npm. Esta versión de Node permite ejecutar las pruebas con SQLite sin omitirlas.
